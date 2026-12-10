@@ -37,13 +37,13 @@ const stages=[
  {kind:'none',type:'Кейс 5 · Проверь ограничения',title:'Бывает, что решения нет',mission:'Необходимо разместить <u>не менее 25 комплектов</u>, но бюджет снова ограничили <u>5000 тенге</u>. Какой вариант допустим?',answer:'none',budget:5000,min:25,why:'А и Б слишком малы, а В стоит 5200 тг и превышает бюджет. Ни один вариант не удовлетворяет обоим условиям.'}
 ];
 let picked='',budget=5000;
-function cards(){return '<div class="grid">'+offers.map(o=>'<button class="option" data-pick="'+o.id+'"><div class="emoji">'+o.icon+'</div><h3>'+o.name+'</h3><p><b>'+o.price+' тг</b></p><small>Вмещает '+o.cap+' комплектов</small></button>').join('')+'</div>';}
+function cards(showCapacity=true){return '<div class="grid">'+offers.map(o=>'<button class="option" data-pick="'+o.id+'"><div class="emoji">'+o.icon+'</div><h3>'+o.name+'</h3><p><b>'+o.price+' тг</b></p>'+(showCapacity?'<small>Вмещает '+o.cap+' комплектов</small>':'')+'</button>').join('')+'</div>';}
 function updateBudget(){el('budget-num').textContent=budget+' тг';el('extra').textContent='Дополнительно к 5000 тг: '+(budget-5000)+' тг';}
 function render(){
  const s=stages[step];picked='';budget=5000;
  el('type').textContent=s.type;el('title').textContent=s.title;el('mission').innerHTML=s.mission;
  let h='';
- if(s.kind==='choose'){h='<p class="taskhint"><b>Что делать:</b> сравни цену и вместимость. Нажми один контейнер, который лучше всего отвечает указанному критерию.</p><div class="statrow"><div class="stat"><span>Бюджет</span><b>5000 тг</b></div><div class="stat"><span>Критерий</span><b>'+(step===0?'Низкая цена':'Вместимость')+'</b></div></div>'+cards();}
+ if(s.kind==='choose'){h='<p class="taskhint"><b>Что делать:</b> '+(step===0?'сравни только цены. Вместимость сейчас не имеет значения. Выбери самый дешёвый контейнер, который можно купить за 5000 тг.':'сравни вместимость и цену. Сначала исключи контейнеры дороже 5000 тг, затем выбери самый вместительный из оставшихся.')+'</p><div class="statrow"><div class="stat"><span>Бюджет</span><b>5000 тг</b></div><div class="stat"><span>Критерий</span><b>'+(step===0?'Минимальная цена':'Максимальная вместимость')+'</b></div></div>'+cards(step!==0);}
  if(s.kind==='budget'){
   h='<p class="taskhint"><b>Что делать:</b> передвинь ползунок бюджета. Найди наименьшую сумму, при которой хватит денег на подходящий контейнер.</p><div class="grid">'+offers.map(o=>'<div class="box"><h3>'+o.name+'</h3><b class="big">'+o.price+' тг</b><p>Вмещает '+o.cap+' комплектов</p></div>').join('')+'</div><div class="box"><div class="row"><label for="budget-range"><b>Выделяем деньги:</b></label><b id="budget-num">5000 тг</b></div><input type="range" id="budget-range" min="5000" max="5500" step="100" value="5000" style="width:100%;accent-color:#6658df"><p class="numbers" id="extra"></p></div>';
  }
@@ -60,7 +60,7 @@ function check(){
  const s=stages[step];
  if(s.kind==='budget'){feedback(budget===5200,budget===5200?s.why:(budget<5200?'На 25 комплектов подходит только самый вместительный контейнер. Проверь его цену.':'Покупка возможна, но ты выделил больше денег, чем необходимо.'));return;}
  if(!picked){feedback(false,'Сначала выбери ответ.');return;}
- feedback(picked===s.answer,picked===s.answer?s.why:'Проверь цену и вместимость одновременно. Выбранный вариант должен соответствовать условию.');
+ feedback(picked===s.answer,picked===s.answer?s.why:(step===0?'Проверь только цены: выбери самый дешёвый контейнер в пределах 5000 тг.':'Проверь цену и вместимость. Учитывай все ограничения в условии.'));
 }
 init(stages.length);
 </script></body></html>
