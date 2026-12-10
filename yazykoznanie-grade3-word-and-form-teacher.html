@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет учителя — Слово и форма, 3 класс</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ff;color:#233357;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{padding:23px 16px;background:linear-gradient(110deg,#4b3bd1,#357dd1);color:white;text-align:center}header h1{margin:2px 0}header a{color:white}
+main{max-width:1050px;margin:20px auto;padding:0 15px}section{background:white;border-radius:17px;box-shadow:0 7px 26px #415aa018;padding:20px;margin:17px 0}
+label{display:block;font-weight:700;margin:8px 0}input,select{font:inherit;border:1px solid #bdc9de;padding:10px 12px;border-radius:9px;max-width:100%;background:white}
+button{font:inherit;background:#5440c9;color:white;border:0;border-radius:9px;padding:11px 17px;cursor:pointer}button:hover{background:#4230a8}
+button:disabled{opacity:.45;cursor:not-allowed}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:13px 0}
+.controls label{margin:0}.controls label input,.controls label select{display:block}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px}td,th{border-bottom:1px solid #e0e6f0;padding:10px;text-align:left;font-size:14px}th{background:#edf2ff}td{vertical-align:top}.note{color:#5c6881}#notice{padding:10px;min-height:25px;white-space:pre-wrap}[hidden]{display:none!important}
+@media(max-width:600px){section{padding:15px}.controls{display:grid}.controls input,.controls select{width:100%}}
+</style></head><body>
+<header><h1>Кабинет учителя</h1><div>Основы языкознания · 3 класс · Слово и форма</div><a href="yazykoznanie-grade3-word-and-form.html">К заданию</a></header>
+<main><section id="login"><form id="loginForm"><label for="email">Электронная почта учителя</label><input type="email" id="email" autocomplete="username" required><label for="password">Пароль</label><input type="password" id="password" autocomplete="current-password" required><p><button type="submit" id="enter">Войти</button></p></form></section>
+<section id="journal" hidden><div class="controls"><label>Класс<select id="classFilter"><option value="ALL">Все классы</option></select></label><label>Поиск по коду<input id="search" type="search" placeholder="Имя или код"></label><button id="csv" type="button">Скачать CSV</button><button id="logout" type="button">Выйти</button></div>
+<p id="summary" class="note"></p><div class="tablewrap"><table><thead><tr><th>Ученик / код</th><th>Класс</th><th>Диагностика</th><th>Самостоятельно</th><th>Итог</th><th>Процент</th><th>Попыток</th><th>Затруднения</th><th>Дата</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Показаны результаты только задания «Слово и форма». Каждое прохождение сохраняется отдельной записью.</p></section>
+<p id="notice" role="status"></p></main>
+<script type="module">
+import {createTrainer} from "./firebase-common.js";
+const $=id=>document.getElementById(id);
+const api=createTrainer({trainer:"yazykoznanie-grade3-word-and-form",grade:3,subject:"Основы языкознания",topic:"Слово и форма"});
+let records=[];let authorized=false;const SKILLS={compare:"Формы и новые слова",context:"Поиск в тексте",proof:"Аргументация",editor:"Ложные выводы"};
+const str=x=>String(x??"");const num=x=>Number(x)||0;
+function filtered(){const clazz=$("classFilter").value,term=$("search").value.trim().toLowerCase();return records.filter(x=>(clazz==="ALL"||str(x.studentClass)===clazz)&&(!term||str(x.studentName).toLowerCase().includes(term)))}
+function safeDate(x){return str(x.dateFormatted)||new Date(num(x.timestamp)).toLocaleString("ru-RU")}
+function badSkills(x){const set=new Set((Array.isArray(x.mistakes)?x.mistakes:[]).map(y=>SKILLS[y.skill]||y.skill).filter(Boolean));return [...set].join(", ")}
+function render(){const arr=filtered(),body=$("rows");body.replaceChildren();for(const r of arr){const tr=document.createElement("tr");[r.studentName,r.studentClass,str(r.diagnosticScore)+"/4",str(r.trainingIndependent)+"/4",str(r.score)+"/"+str(r.maxScore),str(r.accuracy)+"%",r.totalAttempts,badSkills(r)||"—",safeDate(r)].forEach(x=>{const td=document.createElement("td");td.textContent=str(x);tr.appendChild(td)});body.appendChild(tr)}
+$("summary").textContent="Работ: "+arr.length+" · Средний итог: "+(arr.length?Math.round(arr.reduce((s,r)=>s+num(r.accuracy),0)/arr.length)+"%":"—");}
+function receive(arr){records=arr;const old=$("classFilter").value,sel=$("classFilter");sel.replaceChildren(new Option("Все классы","ALL"));[...new Set(records.map(r=>str(r.studentClass)).filter(Boolean))].sort().forEach(c=>sel.add(new Option(c,c)));if([...sel.options].some(x=>x.value===old))sel.value=old;render();$("notice").textContent="Журнал обновлён.";}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("enter").disabled=true;$("notice").textContent="Проверка доступа…";try{await api.loginTeacher($("email").value,$("password").value);$("password").value="";authorized=true;api.watchResults(receive,e=>$("notice").textContent="Ошибка чтения журнала: "+e.message);$("login").hidden=true;$("journal").hidden=false;$("notice").textContent="Доступ к журналу открыт."}catch(e){$("notice").textContent="Войти не удалось: "+e.message}finally{$("enter").disabled=false}});
+$("classFilter").addEventListener("change",render);$("search").addEventListener("input",render);
+$("logout").addEventListener("click",async()=>{try{await api.logoutTeacher();authorized=false;records=[];$("rows").replaceChildren();$("summary").textContent="";$("journal").hidden=true;$("login").hidden=false;$("notice").textContent="Вы вышли из кабинета."}catch(e){$("notice").textContent=e.message}});
+function esc(x){let s=str(x).replace(/^[=+\-@\t\r]/,m=>"'"+m);return '"'+s.replaceAll('"','""')+'"'}
+$("csv").addEventListener("click",()=>{if(!authorized)return;const cols=[["Ученик","Класс","Диагностика","Самостоятельно","Итог","Максимум","Процент","Попыток","Сложности","Дата"],...filtered().map(r=>[r.studentName,r.studentClass,r.diagnosticScore,r.trainingIndependent,r.score,r.maxScore,r.accuracy,r.totalAttempts,badSkills(r),safeDate(r)])];const csv="\ufeff"+cols.map(r=>r.map(esc).join(";")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="yazykoznanie-3-slovo-i-forma-results.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)});
+</script></body></html>
