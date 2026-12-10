@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Слово и форма — Языкознание, 3 класс</title>
+<style>
+:root{--ink:#1d2851;--muted:#66748e;--blue:#5642d5;--light:#eff2ff;--line:#dce1f1;--ok:#0d8169;--bad:#ad3f35}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(125deg,#edf1ff,#f9f9ff 60%,#e9f9fb);font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.shell{max-width:940px;margin:20px auto 50px;padding:0 14px}.hero{background:linear-gradient(112deg,#483acc,#536de7 70%,#21a5c5);color:white;border-radius:23px 23px 0 0;padding:26px 30px;box-shadow:0 7px 22px #5962a12a}
+.hero h1{font-size:clamp(27px,4.5vw,37px);line-height:1.15;margin:5px 0}.hero small{font-weight:700;letter-spacing:.03em}.hero p{margin:5px 0 0;opacity:.95}
+main{background:white;border-radius:0 0 23px 23px;padding:23px 29px 30px;box-shadow:0 14px 35px #4456ab20}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}nav span{background:#eef1f9;border-radius:9px;padding:9px 5px;text-align:center;font-size:12px;font-weight:700;color:#62718c}
+nav span.active{background:#e8e4ff;color:#4532bf;outline:1px solid #8175d5}nav span.done{background:#e4f7ef;color:#106c59}
+.panel{display:none}.panel.active{display:block}
+h2{font-size:23px;margin:5px 0 12px}h3{font-size:18px;margin:12px 0}
+.note{background:#f0f3ff;border:1px solid #dfe4fd;border-radius:13px;padding:13px 16px;margin:14px 0}
+.note p{margin:6px 0}.mini{font-size:14px;color:var(--muted)}.muted{color:var(--muted)}
+label{display:block;font-weight:700;margin:13px 0 7px}input,select{width:100%;font:inherit;color:var(--ink);padding:12px;border:1px solid #bdc9e5;border-radius:10px;background:white}
+.fieldrow{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer;border:1px solid transparent;border-radius:12px;padding:11px 15px;min-height:43px}
+.primary{background:var(--blue);color:white;font-weight:700}.primary:hover{background:#4935bd}
+.secondary{background:#f0f1ff;color:#3c30a3;font-weight:700}.secondary:hover{background:#e2e3ff}
+.primary:disabled,.secondary:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.tasktop{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-weight:700;font-size:13px;margin:8px 0}
+.track{height:9px;border-radius:12px;background:#e7eafb;overflow:hidden;margin:8px 0 20px}.fill{height:100%;background:linear-gradient(90deg,#6856ee,#13b1c5);transition:width .25s}
+.text-card{background:#f8faff;border:1px solid #e0e7f4;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:17px}
+.clue{background:#fff8ea;border-left:4px solid #dda75b;border-radius:7px;padding:10px 13px;margin-top:12px}
+.rows{display:grid;gap:9px}.pairrow{display:grid;grid-template-columns:minmax(130px,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px}
+.pair{font-weight:700;font-size:17px}.twobuttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.pick{background:#f2f5fb;border:1px solid #d4dced;color:var(--ink);text-align:left}
+.pick[aria-pressed="true"]{background:#e7e4ff;border:2px solid #6552e5;color:#3e2d9e;font-weight:700;padding:10px 14px}
+.options{display:grid;gap:9px;margin:11px 0}.options .pick{width:100%}.optshead{font-size:14px;font-weight:800;margin-top:14px}
+.words{font-size:18px;line-height:2.45}.word{display:inline;border:1px solid #c6d1e9;background:#fff;font-weight:700;padding:5px 10px;margin:0 3px;border-radius:9px}
+.word[aria-pressed="true"]{background:#e7e4ff;border-color:#6552e5;color:#3625ad}.status{padding:11px 14px;border-radius:10px;margin-top:15px;min-height:23px;white-space:pre-wrap}
+.status.ok{background:#e8f7ee;color:#096753}.status.bad{background:#fff2ed;color:#99392e}.status.neutral{background:#edf2ff;color:#384d98}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{border-radius:14px;background:#eff2ff;padding:15px;text-align:center}.stat strong{display:block;font-size:26px;color:var(--blue)}
+ul{padding-left:22px}li{margin:5px 0}.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}a{color:var(--blue)}
+@media(max-width:640px){main{padding:17px 15px 25px}.hero{padding:21px 19px}.fieldrow{grid-template-columns:1fr}.pairrow{grid-template-columns:1fr;gap:8px}.twobuttons{justify-content:stretch}.twobuttons .pick{flex:1}.summary{gap:6px}.stat{padding:8px 5px}.stat strong{font-size:22px}nav span{font-size:10px;padding:8px 3px}}
+</style></head><body>
+<div class="shell"><header class="hero"><small>ЯЗЫКОЗНАНИЕ · 3 КЛАСС · УРОК №14</small><h1>Слово и форма</h1><p>Лингвистическая лаборатория: проверяй гипотезы, а не угадывай окончания</p></header>
+<main>
+<nav id="stages"><span>Начало</span><span>Диагностика</span><span>Исследование</span><span>Проверка</span></nav>
+<section class="panel active" id="intro">
+<h2>Лингвистическая лаборатория</h2>
+<p>На занятии ты будешь решать спорные языковые задачи, искать доказательства и проверять выводы исследователей.</p>
+<div class="note"><strong>Разница, которую важно доказать</strong>
+<p><b>Лес — лесом</b>: речь об одном и том же лесе, изменилась форма.</p>
+<p><b>Лес — лесник</b>: появилось новое слово со своим значением.</p>
+<p>Одинаковый корень ещё не означает, что перед нами формы одного слова.</p></div>
+<div class="fieldrow"><div><label for="studentName">Имя или код ученика</label><input id="studentName" maxlength="40" autocomplete="off" placeholder="Например, Ученик 7"></div><div><label for="studentClass">Класс</label><input id="studentClass" maxlength="15" value="3А" placeholder="3А"></div></div>
+<p class="mini">Для учебного журнала используй условное имя или код, без фамилии.</p>
+<div class="actions"><button class="primary" id="begin">Начать исследование</button></div><p id="introMessage" class="muted"></p></section>
+<section class="panel" id="game">
+<div class="tasktop"><span id="phase"></span><span id="counter"></span></div><div class="track"><div class="fill" id="progress"></div></div>
+<h2 id="taskTitle"></h2><div id="taskPrompt"></div><div id="taskBody"></div>
+<div class="status neutral" id="feedback" aria-live="polite">Прочитай условие и выбери ответ.</div>
+<div class="actions"><button id="check" class="primary">Проверить</button><button id="next" class="primary" hidden>Далее</button><button id="hint" class="secondary" hidden>Подсказка</button></div>
+</section>
+<section class="panel" id="result">
+<h2>Исследование завершено</h2><p id="resultHeading"></p>
+<div class="summary"><div class="stat"><strong id="diagScore">—</strong><span>Диагностика</span></div><div class="stat"><strong id="trainScore">—</strong><span>Самостоятельно</span></div><div class="stat"><strong id="finalScore">—</strong><span>Итог</span></div></div>
+<p id="advice"></p>
+<div class="note" id="sendMessage" role="status">Отправка результата в журнал…</div>
+<div class="actions"><button class="primary" id="retrySend" hidden>Повторить отправку</button><button class="secondary" id="restart" disabled>Пройти новый вариант</button><button class="secondary" id="copy">Скопировать результат</button></div>
+<div class="links"><a href="yazykoznanie-grade3-word-and-form-teacher.html">Кабинет учителя</a><a href="index.html">Мастерская</a></div>
+</section>
+</main></div>
+<script type="module">
+import {createTrainer} from "./firebase-common.js";
+const TRAINER="yazykoznanie-grade3-word-and-form";
+const journal=createTrainer({trainer:TRAINER,grade:3,subject:"Основы языкознания",topic:"Слово и форма"});
+const $=id=>document.getElementById(id);
+const REPLAY_KEY=TRAINER+"-successful-attempts";
+const KIND={compare:"Сопоставление форм и новых слов",context:"Языковые признаки в тексте",proof:"Проверка доказательства",editor:"Поиск ошибки в рассуждении"};
+const PAIR=(title,rows,hint)=>({type:"classify",title: title, prompt:"Для каждой пары установи: это формы одного слова или разные слова?",rows:rows.map(x=>({text:x[0],right:x[1]})),hint:hint||"Если значение изменилось и назван новый предмет или признак, это уже другое слово."});
+const TEXT=(title,prompt,parts,hint)=>({type:"text",title,prompt,parts,hint:hint||"Проверь, сохранилось ли значение исходного слова, несмотря на изменение его формы."});
+const TWO=(title,prompt,options,answer,proofs,proof,hint)=>({type:"two",title,prompt,options,answer,proofs,proof,hint:hint||"Один и тот же корень — недостаточное доказательство. Сравни значение и роль слова."});
+const ONE=(title,prompt,options,answer,hint)=>({type:"single",title,prompt,options,answer,hint:hint||"Проверь правило на контрпримере, прежде чем делать общий вывод."});
+const C=(t,ok)=>({t,ok});
+const BANK={
+compare:{
+diag:[
+PAIR("Пары из дневника исследователя",[["шар — шары","form"],["шар — шарик","new"],["лес — леса","form"],["лес — лесной","new"]]),
+PAIR("Два маршрута слова",[["к дому — у дома","form"],["дом — домик","new"],["рыба — рыбу","form"],["рыба — рыбный","new"]]),
+PAIR("Проверка записей словаря",[["кот — котом","form"],["кот — котик","new"],["ученик — ученику","form"],["ученик — ученический","new"]])
+],
+easy:[
+PAIR("След одной формы",[["сад — саду","form"],["сад — садик","new"],["поле — полю","form"],["поле — полевой","new"]]),
+PAIR("Проверка без спешки",[["книга — книгу","form"],["книга — книжка","new"],["дом — дому","form"],["дом — домик","new"]]),
+PAIR("Изменилось ли название?",[["ветка — ветке","form"],["ветка — веточка","new"],["река — рекой","form"],["река — речной","new"]])
+],
+hard:[
+PAIR("Словарь не обманешь",[["город — городом","form"],["город — городской","new"],["книга — книгами","form"],["книга — книжный","new"]]),
+PAIR("Похожи, но не одинаковы",[["снег — снегом","form"],["снег — снежный","new"],["птица — птице","form"],["птица — птичка","new"]]),
+PAIR("Отдели форму от названия",[["сад — садом","form"],["сад — садовник","new"],["озеро — озёрам","form"],["озеро — озёрный","new"]])
+],
+final:[
+PAIR("Экспертиза четырёх пар",[["мост — мостом","form"],["мост — мостик","new"],["рыба — рыбу","form"],["рыба — рыбный","new"]]),
+PAIR("Проверка редактора",[["цветок — цветку","form"],["цветок — цветочек","new"],["город — городом","form"],["город — городской","new"]]),
+PAIR("Новые доказательства",[["ветка — ветке","form"],["ветка — веточка","new"],["снег — снегу","form"],["снег — снежный","new"]])
+]},
+context:{
+diag:[
+TEXT("Лесная записка","Нажми только на формы слова «лес»; родственные слова с новым значением не отмечай.",["Мы вышли из ",C("леса",true)," и направились к ",C("лесу",true),". ",C("Лесник",false)," встретил нас у ",C("лесной",false)," тропинки."]),
+TEXT("Садовые наблюдения","Найди формы слова «сад», а не другие слова той же семьи.",["Дети шли по ",C("саду",true)," к воротам ",C("сада",true),". ",C("Садовник",false)," проверял ",C("садовые",false)," инструменты."]),
+TEXT("Переход через реку","Отметь формы слова «река».",["Мы подошли к ",C("реке",true)," и увидели ",C("речной",false)," мост. Вдоль ",C("реки",true)," стояли ",C("речные",false)," указатели."])
+],
+easy:[
+TEXT("У книжной полки","Отметь формы слова «книга».",["На обложке ",C("книги",true)," был рисунок. Я положил ",C("книгу",true)," на стол рядом с ",C("книжкой",false)," и ",C("книжным",false)," шкафом."]),
+TEXT("Домашние дела","Отметь только формы слова «дом».",["Мы подошли к ",C("дому",true),". Возле ",C("дома",true)," стоял ",C("домик",false)," для птиц. Начался ",C("домашний",false)," праздник."]),
+TEXT("На лугу","Отметь формы слова «трава».",["На ",C("траве",true)," лежала роса. После дождя цвет ",C("травы",true)," изменился. У дома был ",C("травяной",false)," чай и ",C("травка",false)," в горшке."])
+],
+hard:[
+TEXT("Снег и снежные слова","Выбери формы слова «снег»; замечай значение каждого выделенного слова.",["После ",C("снега",true)," дорожка стала белой. Дети играли со ",C("снегом",true),". Рядом стоял ",C("снеговик",false)," в ",C("снежной",false)," шапке."]),
+TEXT("Вода и водные слова","Выбери формы слова «вода».",["Для опыта взяли стакан ",C("воды",true)," и смешали с ",C("водой",true)," краситель. ",C("Водяной",false)," насос стоял возле ",C("водной",false)," станции."]),
+TEXT("Птицы на станции","Выбери формы слова «птица».",["У ",C("птицы",true)," было повреждено крыло. Помощь оказали ",C("птице",true),". Рядом сидела ",C("птичка",false)," и лежало ",C("птичье",false)," перо."])
+],
+final:[
+TEXT("Городской репортаж","Отметь только формы слова «город».",["Мы вышли из ",C("города",true)," и рассказали о ",C("городе",true)," гостям. ",C("Городской",false)," автобус отвёз нас на встречу с ",C("горожанами",false),"."]),
+TEXT("Речные наблюдения","Отметь формы слова «река», не подменяя их родственными словами.",["Около ",C("реки",true)," стояла лодка. Позже мы подошли к ",C("реке",true),". ",C("Речной",false)," причал осмотрел ",C("речник",false),"."]),
+TEXT("В музее науки","Отметь формы слова «звезда».",["Модель ",C("звезды",true)," установили в зале. О ",C("звезде",true)," рассказал экскурсовод. У витрины висел ",C("звёздный",false)," атлас и ",C("звёздочка",false)," из бумаги."])
+]},
+proof:{
+diag:[
+TWO("Можно ли объединить словарные статьи?","Два слова «птица» и «птичий» предлагают считать формами одного слова. Выбери вывод и главное доказательство.",
+["Это формы одного слова","Это два разных, но родственных слова","Слова никак не связаны","Невозможно судить, даже зная значение"],1,
+["Оба слова содержат похожие буквы","Первое называет живое существо, второе — признак, связанный с ним","У слов разная длина"],1),
+TWO("Спор о слове «зима»","В предложениях «Ждали зиму» и «Любовались зимой» выделены слова «зиму» и «зимой». Какой вывод обоснован?",
+["Это два разных слова","Это две формы одного слова","Это совпадение звучания","Одно слово образовано от другого"],1,
+["Оба называют одно время года, меняется грамматическая форма","В обоих словах есть буква «з»","Второе слово длиннее первого"],0),
+TWO("Проверка записи «игра — игрок»","Можно ли считать слова «игра» и «игрок» формами одного слова?",
+["Да, одна форма длиннее","Нет, это разные слова","Да, общий корень это доказывает","Недостаточно знать значение"],1,
+["Игра называет занятие, а игрок — человека, который участвует в нём","Оба слова пишутся с буквы «и»","Во втором слове больше букв"],0)
+],
+easy:[
+TWO("Что стало со словом?","В предложениях «Вижу реку» и «Иду к реке» сравнивают «реку» и «реке».",
+["Это разные слова","Это формы слова «река»","Это два слова с разными корнями","Это синонимы"],1,
+["Оба обозначают ту же реку, изменена грамматическая форма","Оба содержат четыре буквы","Одно слово встречается чаще"],0),
+TWO("Точность вывода","В одной записке «моря», в другой «морской». Что можно доказать?",
+["Оба слова — формы «море»","«Моря» — форма «море», а «морской» — новое слово","«Моря» и «морской» не связаны","Оба слова обозначают только признак"],1,
+["«Моря» называет то же море, «морской» обозначает признак","Оба начинаются с «мор»","В одном слове шесть букв"],0),
+TWO("Кто изменился?","В фразах «К ученику подошли» и «Ученический совет собрался» сравнивают выделенные слова.",
+["Это две формы слова «ученик»","Это разные слова","Слова никак не связаны","Это два одинаковых существительных"],1,
+["«Ученический» называет признак, а «ученику» — форма существительного","У слов есть буква «ч»","Второе слово сложнее"],0)
+],
+hard:[
+TWO("Ошибочное правило","Исследователь утверждает: «Если в двух словах одинаковый корень, это формы одного слова». Что опровергает его вывод?",
+["«стол — столу»","«лес — лесник»","«окно — окном»","«мост — мостом»"],1,
+["Новый суффикс и новое значение могут образовать отдельное слово","Любые два слова с разным окончанием не связаны","Формы одного слова никогда не меняются"],0),
+TWO("Две разные проверки","Слова «садовый» и «садом» относятся к слову «сад». Какая проверка верна?",
+["Оба являются формами «сад»","Оба являются новыми словами","«Садовый» — новое слово, «садом» — форма «сад»","«Садом» — новое слово, «садовый» — форма"],2,
+["«Садовый» называет признак, а «садом» сохраняет значение предмета","В обоих словах есть «сад»","У «садом» меньше букв"],0),
+TWO("Доказательство по смыслу","Ученики рассматривают «книга — книгами» и «книга — книжный». Выбери точный вывод.",
+["Обе пары — формы одного слова","Обе пары — разные слова","Первая — формы, вторая — родственные слова","Первая — разные слова, вторая — формы"],2,
+["«Книгами» сохраняет предметное значение, «книжный» обозначает признак","У всех слов одинаковая первая буква","Слово «книжный» длиннее"],0)
+],
+final:[
+TWO("Экспертное заключение","Сравни «сосна — сосной» и «сосна — сосновый». Какое объяснение выдержит проверку?",
+["Обе пары — формы одного слова","Первая — формы, вторая — разные слова","Первая — разные слова, вторая — формы","Обе пары — разные слова"],1,
+["«Сосной» называет то же дерево, «сосновый» — признак, связанный с ним","В одном слове меньше букв","У всех слов одинаковая первая буква"],0),
+TWO("Найди доказательство","Даны «гриб — грибом» и «гриб — грибной». Что следует из значения?",
+["Оба случая — формы слова","Первый — формы, второй — новое слово","Оба случая — разные слова","Первый — новые слова, второй — формы"],1,
+["«Грибом» обозначает тот же гриб, «грибной» — признак","Слова различаются количеством букв","В парах встречается одна и та же буква"],0),
+TWO("Умный редактор","Редактор поместил «ветке» и «веточка» в одну статью слова «ветка» как его формы. Что верно?",
+["Оба слова — формы","«Ветке» — форма; «веточка» — новое слово","«Ветке» — новое слово; «веточка» — форма","Оба слова — новые"],1,
+["«Веточке» и «ветке» можно задать одинаковый вопрос","«Ветке» называет ту же ветку, «веточка» — отдельное уменьшительное название","В слове «веточка» больше букв"],1)
+]},
+editor:{
+diag:[
+ONE("Проверь обобщение","Какой вывод ученика нельзя принять?",
+["Если меняется падеж, слово может сохранить то же значение","Общий корень сам по себе не доказывает, что это одно слово","Любые однокоренные слова являются формами одного слова","Слова с разными значениями могут быть родственными"],2),
+ONE("Логическая ловушка","В каком объяснении исследователь подменил форму новым словом?",
+["«Лесу» — форма слова «лес»","«Лесной» — форма слова «лес»","«Книгу» — форма слова «книга»","«Деревом» — форма слова «дерево»"],1),
+ONE("Критика словаря","Автор придумал правило «Одинаковое начало слова означает одинаковое значение». Какой пример покажет, что правило недостаточно?",
+["«сад — садом»","«дом — дому»","«гора — городу»","«книга — книгу»"],2)
+],
+easy:[
+ONE("Редактор ищет неточность","Какая фраза неверно объясняет слово?",
+["«Саду» — форма «сад»","«Садик» — отдельное слово с уменьшительным значением","«Садовый» — форма слова «сад»","«Садом» — форма «сад»"],2),
+ONE("Ошибочный вывод","Ученик написал: «Если слово обозначает тот же предмет, оно всегда пишется одинаково». Что показывает ошибку?",
+["«лес — лесом»","«лес — лесник»","«лес — лесной»","«лес — перелесок»"],0),
+ONE("Подмена доказательства","Какое утверждение ошибочно?",
+["«Домом» — форма «дом»","«Домик» — новое слово","«Дому» — форма «дом»","«Домашний» — форма «дом»"],3)
+],
+hard:[
+ONE("Контрпример к правилу","Лингвист заявил: «Если слово стало длиннее, значит появилось новое слово». Чем опровергнуть это правило?",
+["«лес — лесник»","«книга — книгами»","«дом — домик»","«снег — снежный»"],1),
+ONE("Два признака сразу","Какое объяснение ошибочно, хотя звучит убедительно?",
+["«Столу» — форма «стол», предмет остаётся тем же","«Столик» — новое слово, название уменьшительного предмета","«Столовый» — форма «стол», потому что сохраняется корень","«Столом» — форма «стол»"],2),
+ONE("Проверка ложного доказательства","Что нельзя считать надёжным доказательством, что слова — формы одного слова?",
+["Сохраняется основное лексическое значение","Меняются только грамматические признаки","У слов есть общие буквы и похожее звучание","Можно поставить слово в разных падежах"],2)
+],
+final:[
+ONE("Разоблачи заключение","Учёный записал: «Мостик — форма слова мост, потому что мостик меньше по размеру». В чём логическая ошибка?",
+["Уменьшительное значение — это новое слово, а не падежная форма","Слова нельзя сравнивать без определения части речи","Все короткие слова — формы длинных","У слов нет общей смысловой части"],0),
+ONE("Проверка нового правила","Ученик утверждает: «Все слова с общим корнем — формы одного слова». Какое наблюдение опровергает вывод?",
+["«город — городу»","«река — рекой»","«снег — снегом»","«сад — садовый»"],3),
+ONE("Найди скрытую неточность","В каком случае школьный редактор ошибочно назвал слово новой формой исходного?",
+["«Птице» — форма «птица»","«Речка» — форма «река»","«Лесу» — форма «лес»","«Мостом» — форма «мост»"],1)
+]}}
+let attempt=0,variant=0,stage="intro",tasks=[],idx=0,selected=null,tries=0,help=0,locked=false,log=[],result=null,submitted=false,sending=false,startTime=0,studentName="",studentClass="";
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=x[i];x[i]=x[j];x[j]=t}return x};
+function choose(skill,phase,offset){const arr=BANK[skill][phase];return { ...arr[(variant+offset)%arr.length],skill:skill,phase:phase};}
+function show(id){for(const x of ["intro","game","result"])$(x).classList.toggle("active",x===id)}
+function stageNav(){const phases=["intro","diag","train","final"];const level=stage==="result"?4:phases.indexOf(stage);Array.from($("stages").children).forEach((x,i)=>{x.className=i<level?"done":i===level?"active":""})}
+function setMessage(text,kind){const e=$("feedback");e.className="status "+(kind||"neutral");e.textContent=text}
+function start(){studentName=$("studentName").value.trim().replace(/\s+/g," ");studentClass=$("studentClass").value.trim().toUpperCase().replace(/\s+/g,"");if(studentName.length<2||studentClass.length<2||studentClass.length>15){$("introMessage").textContent="Укажи условное имя и класс.";return}
+try{attempt=Number(localStorage.getItem(REPLAY_KEY)||0)}catch{attempt=0}
+variant=attempt%3;log=[];result=null;submitted=false;startTime=Date.now();stage="diag";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"diag",i));idx=0;load();}
+function nextStage(){if(stage==="diag"){stage="train";const failed=new Set(log.filter(r=>r.phase==="diag"&&!r.correct).map(r=>r.skill));tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,failed.has(skill)?"easy":"hard",i));}
+else if(stage==="train"){stage="final";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"final",i))}
+else if(stage==="final"){finish();return}
+idx=0;load();}
+let display=[];
+function load(){if(idx>=tasks.length){nextStage();return}locked=false;tries=0;help=0;selected=null;const t=tasks[idx];stageNav();show("game");$("phase").textContent=stage==="diag"?"Диагностика":stage==="train"?"Языковое исследование":"Итоговая проверка";$("counter").textContent="Задание "+(idx+1)+" из "+tasks.length;$("progress").style.width=Math.round(idx/tasks.length*100)+"%";$("taskTitle").textContent=t.title;$("taskPrompt").textContent=t.prompt;$("next").hidden=true;$("check").hidden=false;$("hint").hidden=true;setMessage(stage==="diag"?"Выбери ответ самостоятельно. Подсказок на этом этапе нет.":"Прочитай условие и проверь свой вывод.");render(t);}
+function button(text,active,onClick,cls){const b=document.createElement("button");b.type="button";b.className=cls||"pick";b.textContent=text;b.setAttribute("aria-pressed",String(!!active));b.addEventListener("click",onClick);return b}
+function render(t){const root=$("taskBody");root.replaceChildren();display=[];
+if(t.type==="classify"){selected=Array(t.rows.length).fill(null);const order=shuffle(t.rows.map((v,i)=>({...v,orig:i})));display=order;const box=document.createElement("div");box.className="rows";order.forEach((r,j)=>{const row=document.createElement("div");row.className="pairrow";const word=document.createElement("span");word.className="pair";word.textContent=r.text;const controls=document.createElement("div");controls.className="twobuttons";["form","new"].forEach((v)=>{const b=button(v==="form"?"Форма слова":"Новое слово",false,()=>{if(locked)return;selected[r.orig]=v;controls.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))},"pick");controls.append(b)});row.append(word,controls);box.append(row)});root.append(box)}
+else if(t.type==="text"){selected=new Set();const x=document.createElement("div");x.className="text-card words";let j=0;t.parts.forEach(p=>{if(typeof p==="string")x.append(document.createTextNode(p));else{const num=j++;const b=button(p.t,false,()=>{if(locked)return;selected.has(num)?selected.delete(num):selected.add(num);b.setAttribute("aria-pressed",String(selected.has(num)))},"word");display.push(p);x.append(b)}});root.append(x)}
+else if(t.type==="two"){selected={answer:null,proof:null};const head=document.createElement("div");head.className="optshead";head.textContent="1. Выбери вывод";const optionBox=document.createElement("div");optionBox.className="options";display=shuffle(t.options.map((label,i)=>({label,i})));display.forEach(o=>{const b=button(o.label,false,()=>{if(locked)return;selected.answer=o.i;optionBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});optionBox.append(b)});const ph=document.createElement("div");ph.className="optshead";ph.textContent="2. Выбери главное доказательство";const proofBox=document.createElement("div");proofBox.className="options";shuffle(t.proofs.map((label,i)=>({label,i}))).forEach(o=>{const b=button(o.label,false,()=>{if(locked)return;selected.proof=o.i;proofBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});proofBox.append(b)});root.append(head,optionBox,ph,proofBox)}
+else if(t.type==="single"){selected=null;const box=document.createElement("div");box.className="options";display=shuffle(t.options.map((label,i)=>({label,i})));display.forEach(o=>{const b=button(o.label,false,()=>{if(locked)return;selected=o.i;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});box.append(b)});root.append(box)}}
+function complete(t){if(t.type==="classify")return selected.every(x=>x!==null);if(t.type==="text")return selected.size>0;if(t.type==="two")return selected.answer!==null&&selected.proof!==null;return selected!==null;}
+function correct(t){if(t.type==="classify")return t.rows.every((r,i)=>selected[i]===r.right);if(t.type==="text"){const a=t.parts.filter(x=>typeof x!=="string");return a.every((x,i)=>selected.has(i)===x.ok)}if(t.type==="two")return selected.answer===t.answer&&selected.proof===t.proof;return selected===t.answer;}
+function answer(t){if(t.type==="classify")return t.rows.map(r=>r.text+": "+(r.right==="form"?"форма":"новое")).join("; ");if(t.type==="text")return t.parts.filter(x=>typeof x!=="string"&&x.ok).map(x=>x.t).join(", ");if(t.type==="two")return t.options[t.answer]+" — "+t.proofs[t.proof];return t.options[t.answer]}
+function response(t){if(t.type==="classify")return t.rows.map((r,i)=>r.text+": "+(selected[i]||"—")).join("; ");if(t.type==="text"){const a=t.parts.filter(x=>typeof x!=="string");return a.filter((x,i)=>selected.has(i)).map(x=>x.t).join(", ")}if(t.type==="two")return String(t.options[selected.answer]||"—")+" / "+String(t.proofs[selected.proof]||"—");return t.options[selected]||"—"}
+function record(t,right){log.push({phase:stage,skill:t.skill,task:t.title,correct:right,firstCorrect:right&&tries===0&&help===0,attempts:tries+1,hints:help,answer:response(t),correctAnswer:answer(t)});}
+function check(){if(locked)return;const t=tasks[idx];if(!complete(t)){setMessage("Ответь на все части задания.","neutral");return}const right=correct(t);
+if(stage==="train"&&!right&&tries<2){tries++;setMessage(tries===1?"Проверь вывод ещё раз. Важен смысл каждого слова, а не только одинаковые буквы.":t.hint,"bad");$("hint").hidden=false;return}
+locked=true;record(t,right);
+if(stage==="train"){setMessage(right?(tries||help?"Верно после проверки. ":"Верно! ")+("Ты обосновал ответ."):("Разбор: "+answer(t)+". "+t.hint),right?"ok":"neutral")}
+else setMessage(stage==="diag"?"Ответ записан. После диагностики будет выбран твой маршрут.":"Ответ записан. Итог узнаешь в конце.", "neutral");
+$("check").hidden=true;$("hint").hidden=true;$("next").hidden=false;$("next").textContent=idx===tasks.length-1?(stage==="final"?"Завершить":"Продолжить"):"Следующее задание";}
+function useHint(){if(stage!=="train"||locked)return;help++;setMessage(tasks[idx].hint,"neutral");$("hint").hidden=true;}
+function finish(){stage="result";show("result");stageNav();const diag=log.filter(x=>x.phase==="diag"),tr=log.filter(x=>x.phase==="train"),fin=log.filter(x=>x.phase==="final");const d=diag.filter(x=>x.correct).length,a=tr.filter(x=>x.firstCorrect).length,f=fin.filter(x=>x.correct).length;
+$("diagScore").textContent=d+"/4";$("trainScore").textContent=a+"/4";$("finalScore").textContent=f+"/4";$("resultHeading").textContent="Ученик: "+studentName+" · класс "+studentClass;
+const weak=[...new Set(log.filter(x=>x.phase==="final"&&!x.correct).map(x=>KIND[x.skill]))];$("advice").textContent=weak.length?"Стоит ещё потренировать: "+weak.join("; ")+".":"Ты умеешь обосновывать, где форма слова, а где новое слово.";
+const duration=Math.max(1,Math.round((Date.now()-startTime)/1000));
+result={studentName,studentClass,score:f,maxScore:4,solvedCount:f,totalAttempts:log.reduce((x,y)=>x+y.attempts,0),accuracy:25*f,durationSeconds:duration,mistakes:log.filter(x=>!x.correct).map(x=>({stage:x.phase,skill:x.skill,task:x.task,answer:x.answer,correctAnswer:x.correctAnswer})),mode:"adaptive",variant:variant+1,diagnosticScore:d,trainingIndependent:a,finalScore:f};
+$("restart").disabled=true;$("retrySend").hidden=true;send();}
+async function send(){if(!result||submitted||sending)return;sending=true;$("retrySend").hidden=true;$("sendMessage").textContent="Отправка результата в журнал…";try{await journal.saveResult(result);submitted=true;$("sendMessage").textContent="Результат отправлен учителю. Можно пройти новый вариант.";$("restart").disabled=false;try{localStorage.setItem(REPLAY_KEY,String(attempt+1))}catch{}}catch(e){$("sendMessage").textContent="Не удалось отправить результат. Проверь подключение к интернету и повтори отправку.";$("retrySend").hidden=false}finally{sending=false}}
+function restart(){if(!submitted)return;$("introMessage").textContent="";$("studentName").value=studentName;$("studentClass").value=studentClass;show("intro");stage="intro";stageNav();}
+function copy(){const s="Языкознание · 3 класс · Слово и форма\n"+studentName+" · "+studentClass+"\nДиагностика: "+$("diagScore").textContent+"\nСамостоятельно: "+$("trainScore").textContent+"\nИтог: "+$("finalScore").textContent;const fallback=()=>{$("sendMessage").textContent=s};navigator.clipboard?.writeText(s).then(()=>{$("sendMessage").textContent="Результат скопирован."}).catch(fallback)||fallback()}
+$("begin").addEventListener("click",start);$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});$("check").addEventListener("click",check);$("next").addEventListener("click",()=>{idx++;load()});$("hint").addEventListener("click",useHint);$("retrySend").addEventListener("click",send);$("restart").addEventListener("click",restart);$("copy").addEventListener("click",copy);window.addEventListener("beforeunload",e=>{if(result&&!submitted){e.preventDefault();e.returnValue=""}});
+stageNav();
+</script></body></html>
