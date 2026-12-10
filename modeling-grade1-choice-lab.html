@@ -8,32 +8,72 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .panel{background:white;padding:23px;border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}.panel h2{font-size:clamp(21px,3vw,27px);line-height:1.25;margin:4px 0 9px}.sub{color:var(--sub);font-size:14px}.mission{font-weight:800;font-size:clamp(18px,2.5vw,23px);margin:6px 0 13px;line-height:1.3}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.option{min-height:130px;text-align:left;border:2px solid var(--border);background:linear-gradient(180deg,#fff,#f8faff);border-radius:15px;padding:14px;transition:.15s}.option:hover{border-color:#8d83e9;transform:translateY(-1px)}.option.selected{background:#eeecff;border-color:#7366db}.option h3{margin:6px 0;font-size:19px}.option .emoji{font-size:39px;line-height:1.1}.option small{color:#56668e;font-size:13px}.option strong{font-size:20px}
 .buttons{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:18px}.btn{border:0;border-radius:13px;background:linear-gradient(110deg,#5752d4,#8671ec);padding:12px 18px;color:white;font-weight:800;min-height:48px}.btn.secondary{background:#eff1ff;color:#554ab8;border:1px solid #d9dfff}.btn:disabled{opacity:.45;cursor:default}.feedback{margin-top:13px;padding:13px 15px;border-radius:13px;background:#f2f3fe;color:#474a8a;font-weight:700}.feedback.good{background:#e9f9f3;color:#087557}.feedback.bad{background:#fff0f3;color:#ab3451}.feedback[hidden]{display:none}.instructions{margin:0 0 12px;color:#657095}.numbers{font-size:17px;font-weight:750;color:#535ad1}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#eff3ff;padding:6px 11px;border-radius:8px;color:#434e91;font-size:14px;font-weight:750}.box{padding:16px;border:1px solid #e4e8f6;border-radius:16px;background:#fafbff;margin:14px 0}.pillbtn{min-width:52px;border:1px solid #c5c8eb;background:#fff;color:#413e87;border-radius:10px;padding:7px 12px;font-weight:900;font-size:19px}.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stepper strong{min-width:28px;text-align:center;font-size:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.choice{font-weight:750;font-size:17px}.box h3{margin:0 0 7px}.pricebar{height:13px;border-radius:20px;background:#e5e7f4;overflow:hidden}.pricebar>span{display:block;height:100%;background:#766ceb;border-radius:20px}.statrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.stat{flex:1;min-width:130px;text-align:center;padding:10px;border-radius:12px;background:#eff4ff}.stat span{display:block;font-size:12px;color:#68749a}.stat b{display:block;font-size:22px;color:#454bc0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.color{font-weight:900;color:var(--violet)}.footer{color:#647196;text-align:center;font-size:12px;margin-top:15px}.center{text-align:center}.big{font-size:28px;font-weight:900;color:var(--violet)}.finish{font-size:52px;text-align:center}.subheading{font-size:13px;font-weight:900;letter-spacing:.5px;color:#7261c9;text-transform:uppercase}.mini{font-size:13px;color:#67718f}.choice-row{display:flex;gap:8px;flex-wrap:wrap}.choice-row .option{min-height:75px;flex:1;min-width:150px}.explain{border-left:4px solid #8079ea;padding:7px 12px;background:#f7f7ff;border-radius:6px}.switch{display:flex;gap:8px;flex-wrap:wrap}.switch button{border-radius:11px;border:1px solid #cfdaec;background:white;padding:11px;font-weight:800}.switch button.active{background:#ece9ff;border-color:#7164e5;color:#4e42b6}
 @media(max-width:720px){.wrap{padding:9px}.hero{padding:20px;border-radius:20px}.logo{display:none}.panel{padding:17px;border-radius:18px}.grid{grid-template-columns:1fr}.option{min-height:90px}.twocol{grid-template-columns:1fr}.tag{font-size:11px;padding:6px 9px}.row{align-items:flex-start}.mission{font-size:20px}}
+
+.taskhint{padding:13px 15px;margin:13px 0 16px;border-left:5px solid #6556da;border-radius:10px;background:#f0eeff;font-size:16px;line-height:1.5;color:#28335d}
+.taskhint b{color:#4e42bb}
+.box .emoji{font-size:36px}
+.box p{margin:7px 0}
+.box .big{font-size:25px}
+.choice-row{margin-top:12px}
+.option{min-width:0;overflow-wrap:anywhere}
+.option:focus-visible{outline:3px solid #5f55d8;outline-offset:2px}
+.option.selected{box-shadow:0 0 0 2px #6556da40}
+#budget-range{min-height:36px;cursor:pointer}
 </style></head><body><div class="wrap"><header class="hero"><div><div class="eyebrow">Математическое моделирование · 1 класс</div><h1>Лаборатория выбора</h1><p>Проверяй, какая игра подходит группе. Учитывай игроков, комплекты и условия.</p></div><div class="logo" aria-hidden="true">🎲</div></header><div class="toolbar"><span class="tag">Исследование · <span id="stage">1 / 4</span></span><div class="progress" aria-label="Выполнено заданий"><div id="bar"></div></div></div><main class="panel" id="content"><div class="subheading" id="type"></div><h2 id="title"></h2><div class="mission" id="mission"></div><div id="work"></div><div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div><div class="buttons"><button class="btn secondary" id="verify">Проверить решение</button><button class="btn" id="next" disabled>Дальше</button></div></main><div class="footer">Учебный интерактив · Все ответы проверяются на устройстве, результаты не отправляются</div></div><script>
 let step=0,passed=0,wrong=0,verified=false;
 const el=id=>document.getElementById(id);
 const feedback=(good,text)=>{const x=el('feedback');x.hidden=false;x.className='feedback '+(good?'good':'bad');x.textContent=text;if(good){verified=true;el('next').disabled=false;el('verify').disabled=true;}else{wrong++;}};
 const setStage=(n,max)=>{step=n;verified=false;el('feedback').hidden=true;el('next').disabled=true;el('verify').disabled=false;el('stage').textContent=step+1+' / '+max;el('bar').style.width=(100*step/max)+'%';el('next').textContent=step===max-1?'Завершить':'Дальше';render();};
-const finish=(max)=>{el('bar').style.width='100%';el('stage').textContent='Готово';el('content').innerHTML='<div class="finish">🏆</div><h2 class="center">Исследование завершено!</h2><p class="center">Ты проверил'+(max>4?' несколько условий и доказал выбор.':' возможные решения и нашёл подходящие.')+'</p><div class="statrow"><div class="stat"><span>Успешно</span><b>'+max+' из '+max+'</b></div><div class="stat"><span>Попыток с ошибкой</span><b>'+wrong+'</b></div></div><p class="sub center">Правильно выбирать не только ответ, но и причину выбора.</p><div class="buttons"><button class="btn" onclick="location.reload()">Пройти ещё раз</button></div>';};
+const finish=(max)=>{el('bar').style.width='100%';el('stage').textContent='Готово';el('content').innerHTML='<div class="finish">🏆</div><h2 class="center">Исследование завершено!</h2><p class="center">Ты проверил'+(max>4?' несколько условий и доказал выбор.':' возможные решения и нашёл подходящие.')+'</p><div class="statrow"><div class="stat"><span>Пройдено этапов</span><b>'+max+' из '+max+'</b></div><div class="stat"><span>Попыток с ошибкой</span><b>'+wrong+'</b></div></div><p class="sub center">Правильно выбирать не только ответ, но и причину выбора.</p><div class="buttons"><button class="btn" onclick="location.reload()">Пройти ещё раз</button></div>';};
 function init(max){el('verify').onclick=()=>check();el('next').onclick=()=>{if(step===max-1)finish(max);else setStage(step+1,max);};setStage(0,max);}
 
 
-const games=[{id:'lotto',name:'Лото',emoji:'🧩',need:2,kits:2},{id:'mosaic',name:'Мозаика',emoji:'🎨',need:4,kits:1},{id:'race',name:'Эстафета',emoji:'🎯',need:6,kits:1}];
-let picked='',lottoKits=1;
-const stages=[
- {type:'Выбери по условию',title:'Какая игра подойдёт?',mission:'Пришли 👧👧👦👦 — 4 ребёнка. Хотят играть <u>вместе, одним набором</u>. Что выбрать?',answer:'mosaic',why:'Для «Мозаики» нужны ровно 4 игрока на один комплект. У остальных игр другое число игроков.'},
- {type:'Проверяем другое условие',title:'Две пары — две игры',mission:'Пришли две пары: 👧👦 и 👧👦. Каждая пара хочет свой набор. Какую игру взять?',answer:'lotto',why:'Для «Лото» нужны по 2 игрока и имеются два комплекта: по одному на каждую пару.'},
- {type:'Меняем количество игроков',title:'Одна команда из шести',mission:'Пришли 👦👧👧👦👧👦 — 6 ребят. Все хотят играть одним комплектом. Что выбрать?',answer:'race',why:'«Эстафета» рассчитана на 6 участников в одном комплекте.'},
- {type:'Найди ошибку в решении',title:'Хватит ли одного комплекта?',mission:'На игру «Лото» пришли две пары детей. В прокате остался только <u>один комплект</u>. Смогут ли обе пары играть одновременно?',answer:'no',why:'Один комплект рассчитан только на одну пару. Для двух пар нужны два комплекта.'}
+const games=[
+ {id:'lotto',name:'Лото',emoji:'🧩',players:2,kits:2},
+ {id:'mosaic',name:'Мозаика',emoji:'🎨',players:4,kits:1},
+ {id:'race',name:'Эстафета',emoji:'🎯',players:6,kits:1}
 ];
-function gameCard(g){return '<button class="option '+(picked===g.id?'selected':'')+'" data-select="'+g.id+'"><div class="emoji">'+g.emoji+'</div><h3>'+g.name+'</h3><small>На один набор: <b>'+g.need+' чел.</b><br>Комплектов: <b>'+g.kits+'</b></small></button>';}
-function render(){const s=stages[step];picked='';el('type').textContent=s.type;el('title').textContent=s.title;el('mission').innerHTML=s.mission;let h='';
- if(step<3)h='<div class="grid">'+games.map(gameCard).join('')+'</div><p class="mini">Нажми на подходящую игру и проверь ответ.</p>';
- else h='<div class="box"><div class="emoji" style="font-size:45px">👧👦 + 👧👦 → 🧩</div><div class="chips"><span class="chip">2 ребёнка = 1 комплект</span><span class="chip">В наличии 1 комплект</span></div></div><div class="choice-row"><button class="option" data-select="yes">✅ Да, хватит</button><button class="option" data-select="no">❌ Нет, не хватит</button></div>';
- el('work').innerHTML=h+'<div class="box"><h3>Мини-исследование</h3><p class="mini">А если для двух пар изменится число комплектов «Лото»?</p><div class="stepper"><button class="pillbtn" id="minus" aria-label="Уменьшить число комплектов">−</button><strong id="count">'+lottoKits+'</strong><button class="pillbtn" id="plus" aria-label="Увеличить число комплектов">+</button><span id="kitsnote" class="mini"></span></div></div>';
- document.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{if(verified)return;picked=b.dataset.select;document.querySelectorAll('[data-select]').forEach(q=>q.classList.toggle('selected',q.dataset.select===picked));});
- el('minus').onclick=()=>{lottoKits=Math.max(0,lottoKits-1);updateKits();};el('plus').onclick=()=>{lottoKits=Math.min(3,lottoKits+1);updateKits();};updateKits();
+const stages=[
+ {kind:'choose',type:'Ситуация 1 · Выбери игру',title:'Все четверо играют вместе',mission:'В школьный клуб пришли четверо детей: 👧 👦 👧 👦. Они хотят играть <u>одним комплектом</u>. Какую игру предложишь?',answer:'mosaic',why:'Один комплект «Мозаики» рассчитан на четырёх человек.'},
+ {kind:'count',type:'Ситуация 2 · Собери заказ',title:'Две пары — сколько комплектов?',mission:'Пришли четыре ребёнка. Они разделились на две пары. Каждая пара хочет играть в «Лото» одновременно. <u>Сколько комплектов</u> нужно выдать, чтобы всем хватило и не осталось лишних?',answer:2,why:'В каждой паре по два человека, поэтому каждой паре нужен один комплект. Всего два комплекта.'},
+ {kind:'detect',type:'Ситуация 3 · Найди ошибку',title:'Проверяем планы организатора',mission:'Организатор составил три плана. <u>Какой план не получится выполнить?</u> Найди ошибочную карточку.',answer:'bad',why:'В двух комплектах «Лото» смогут играть только четыре ребёнка, а не шесть.'},
+ {kind:'repair',type:'Ситуация 4 · Исправь решение',title:'Один комплект потерялся!',mission:'Для двух пар заказали два комплекта «Лото», но в клубе остался только один. Дети хотят играть одновременно. <u>Как исправить заявку?</u>',answer:'add',why:'Нужно найти ещё один комплект «Лото», тогда каждая пара получит свою игру.'}
+];
+let selected='',sets=0;
+function card(g){return '<button class="option" data-answer="'+g.id+'"><div class="emoji">'+g.emoji+'</div><h3>'+g.name+'</h3><small>Один комплект: '+g.players+' игрока(ов)<br>В клубе: '+g.kits+' комплект(а)</small></button>';}
+function updateSets(){document.getElementById('sets-count').textContent=sets;document.getElementById('sets-info').textContent='Можно занять детей: '+Math.min(4,sets*2)+' из 4. '+(sets>2?'Есть лишний комплект.':'');}
+function render(){
+ const s=stages[step];selected='';sets=0;
+ el('type').textContent=s.type;el('title').textContent=s.title;el('mission').innerHTML=s.mission;
+ let h='';
+ if(s.kind==='choose'){
+  h='<p class="taskhint"><b>Что делать:</b> посмотри, на сколько детей рассчитан один комплект. Нажми одну игровую карточку.</p><div class="grid">'+games.map(card).join('')+'</div>';
+ }else if(s.kind==='count'){
+  h='<p class="taskhint"><b>Что делать:</b> кнопками − и + собери нужное число комплектов «Лото», затем нажми «Проверить решение».</p><div class="box"><div class="big">👧👦 &nbsp; 👧👦</div><p>Две пары. Один комплект «Лото» подходит только одной паре.</p><div class="stepper"><button class="pillbtn" id="minus" aria-label="Убрать комплект">−</button><strong id="sets-count">0</strong><button class="pillbtn" id="plus" aria-label="Добавить комплект">+</button><span>комплектов «Лото»</span></div><p class="numbers" id="sets-info"></p></div>';
+ }else if(s.kind==='detect'){
+  const plans=[
+   ['ok1','🎨 План А','4 ребёнка играют в «Мозаику» одним комплектом.'],
+   ['bad','🧩 План Б','6 детей играют в «Лото» двумя комплектами.'],
+   ['ok2','🎯 План В','6 детей играют в «Эстафету» одним комплектом.']
+  ];
+  h='<p class="taskhint"><b>Что делать:</b> в двух планах всё правильно, а в одном не хватит комплектов. Нажми на ошибочный план.</p><div class="grid">'+plans.map(p=>'<button class="option" data-answer="'+p[0]+'"><h3>'+p[1]+'</h3><p>'+p[2]+'</p></button>').join('')+'</div><p class="mini">Подсказка для проверки: один комплект «Лото» — 2 игрока; «Мозаики» — 4; «Эстафеты» — 6.</p>';
+ }else{
+  const opts=[
+   ['add','➕ Найти ещё один комплект «Лото»'],
+   ['ignore','➡️ Начать игру с одним комплектом'],
+   ['more','👥 Пригласить ещё двоих детей']
+  ];
+  h='<p class="taskhint"><b>Что делать:</b> сравни три решения и выбери то, которое позволит обеим парам играть одновременно.</p><div class="box"><b>Сейчас:</b> 👧👦 + 👧👦 и только один комплект «Лото».</div><div class="choice-row">'+opts.map(o=>'<button class="option" data-answer="'+o[0]+'"><h3>'+o[1]+'</h3></button>').join('')+'</div>';
+ }
+ el('work').innerHTML=h;
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(verified)return;selected=b.dataset.answer;document.querySelectorAll('[data-answer]').forEach(q=>q.classList.toggle('selected',q.dataset.answer===selected));});
+ if(s.kind==='count'){el('minus').onclick=()=>{sets=Math.max(0,sets-1);updateSets();};el('plus').onclick=()=>{sets=Math.min(3,sets+1);updateSets();};updateSets();}
 }
-function updateKits(){el('count').textContent=lottoKits;el('kitsnote').textContent=lottoKits>=2?'✓ Двум парам хватит комплектов.':'Для двух пар комплектов недостаточно.';}
-function check(){if(!picked){feedback(false,'Сначала выбери ответ.');return;}let right=picked===stages[step].answer;feedback(right,right?('Верно! '+stages[step].why):'Проверь число игроков на один набор и количество комплектов.');}
+function check(){
+ const s=stages[step];
+ if(s.kind==='count'){if(sets===2)feedback(true,s.why);else feedback(false,sets<2?'Посчитай пары: каждой паре нужен отдельный комплект.':'Ты взял лишние комплекты. Можно обойтись меньшим числом.');return;}
+ if(!selected){feedback(false,'Сначала нажми на выбранную карточку.');return;}
+ feedback(selected===s.answer,selected===s.answer?s.why:'Проверь, сколько детей может играть одним комплектом и сколько комплектов есть.');
+}
 init(stages.length);
 </script></body></html>
