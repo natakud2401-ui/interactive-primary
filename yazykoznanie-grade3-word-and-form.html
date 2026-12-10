@@ -230,7 +230,7 @@ function setMessage(text,kind){const e=$("feedback");e.className="status "+(kind
 function start(){studentName=$("studentName").value.trim().replace(/\s+/g," ");studentClass=$("studentClass").value.trim().toUpperCase().replace(/\s+/g,"");if(studentName.length<2||studentClass.length<2||studentClass.length>15){$("introMessage").textContent="Укажи условное имя и класс.";return}
 try{attempt=Number(localStorage.getItem(REPLAY_KEY)||0)}catch{attempt=0}
 variant=attempt%3;log=[];result=null;submitted=false;startTime=Date.now();stage="diag";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"diag",i));idx=0;load();}
-function nextStage(){if(stage==="diag"){stage="train";const failed=new Set(log.filter(r=>r.phase==="diag"&&!r.correct).map(r=>r.skill)),skills=["compare","context","proof","editor"];const first=shuffle(skills).map((skill,i)=>choose(skill,failed.has(skill)?"easy":"hard",i));const second=shuffle(skills).map((skill,i)=>choose(skill,failed.has(skill)?"easy":"hard",i+1));tasks=[...first,...second];}
+function nextStage(){if(stage==="diag"){stage="train";const failed=new Set(log.filter(r=>r.phase==="diag"&&!r.correct).map(r=>r.skill)),skills=["compare","context","proof","editor"];const first=shuffle(skills).map(skill=>choose(skill,failed.has(skill)?"easy":"hard",0));const second=shuffle(skills).map(skill=>choose(skill,failed.has(skill)?"easy":"hard",1));tasks=[...first,...second];}
 else if(stage==="train"){stage="final";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"final",i))}
 else if(stage==="final"){finish();return}
 idx=0;load();}
