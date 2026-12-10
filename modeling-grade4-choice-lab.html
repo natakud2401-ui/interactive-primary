@@ -19,7 +19,28 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .option:focus-visible{outline:3px solid #5f55d8;outline-offset:2px}
 .option.selected{box-shadow:0 0 0 2px #6556da40}
 #budget-range{min-height:36px;cursor:pointer}
-</style></head><body><div class="wrap"><header class="hero"><div><div class="eyebrow">Математическое моделирование · 4 класс</div><h1>Лаборатория выбора</h1><p>Школа выбирает контейнеры для хранения комплектов материалов. Меняй бюджет и критерии, обосновывай покупку.</p></div><div class="logo" aria-hidden="true">⚖️</div></header><div class="toolbar"><span class="tag">Исследование · <span id="stage">1 / 4</span></span><div class="progress" aria-label="Выполнено заданий"><div id="bar"></div></div></div><main class="panel" id="content"><div class="subheading" id="type"></div><h2 id="title"></h2><div class="mission" id="mission"></div><div id="work"></div><div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div><div class="buttons"><button class="btn secondary" id="verify">Проверить решение</button><button class="btn" id="next" disabled>Дальше</button></div></main><div class="footer">Учебный интерактив · Все ответы проверяются на устройстве, результаты не отправляются</div></div><script>
+
+.decision-table{border-collapse:collapse;width:100%;font-size:16px}
+.table-wrap{overflow-x:auto;border:1px solid #dfe4f4;border-radius:14px;margin-top:11px}
+.decision-table th,.decision-table td{border-bottom:1px solid #e5e9f5;padding:12px 13px;text-align:left;vertical-align:middle}
+.decision-table th{background:#eef1ff;color:#444c9a;white-space:nowrap}
+.decision-table td:not(:first-child){font-weight:700;font-variant-numeric:tabular-nums}
+.decision-table tr:last-child td{border-bottom:none}
+.decision-table tr:nth-child(even){background:#fafbff}
+.table-pick{width:100%;text-align:left;padding:10px 12px;border:1.5px solid #cbd3ed;background:white;border-radius:11px;color:#263971;font-weight:800;min-height:48px}
+.table-pick.selected{border-color:#7165dc;background:#e9e8ff;color:#4738aa}
+.order-num,.choice-dot{display:inline-grid;place-items:center;font-weight:900;min-width:24px;height:24px;border-radius:50%;color:#5c4dc9;background:#e9eaff;margin-right:6px}
+.selection-tip{font-size:14px;color:#586487}
+.options-stack{display:grid;gap:10px;margin-top:12px}
+.choice-tile{min-height:62px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:750}
+.taskhint{font-size:16px;line-height:1.55}
+.budget-tool{border:1px solid #dfe4f4;border-radius:15px;padding:17px;margin-top:18px;background:#fafbff}
+.budget-tool input{display:block;width:100%;margin:15px 0;min-height:34px;accent-color:#6556d8;cursor:pointer}
+.match-stack{display:grid;gap:12px;margin-top:15px}
+.match-row{display:grid;grid-template-columns:1fr 250px;gap:12px;align-items:center;padding:13px;border:1px solid #dde2f1;border-radius:13px;background:#fafbff}
+.match-row select{min-height:47px;background:white;border:1.5px solid #aeb9df;border-radius:9px;padding:9px;color:#27345a;font:inherit;width:100%}
+@media(max-width:650px){.decision-table{font-size:14px}.decision-table th,.decision-table td{padding:8px 6px}.table-pick{font-size:14px;padding:9px 7px}.match-row{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><header class="hero"><div><div class="eyebrow">Математическое моделирование · 4 класс</div><h1>Лаборатория выбора</h1><p>Исследуй жизненные задачи: покупки, поездки, доставка, школьные события и полезные проекты. Учись выбирать по условиям.</p></div><div class="logo" aria-hidden="true">⚖️</div></header><div class="toolbar"><span class="tag">Исследование · <span id="stage">1 / 16</span></span><div class="progress" aria-label="Выполнено заданий"><div id="bar"></div></div></div><main class="panel" id="content"><div class="subheading" id="type"></div><h2 id="title"></h2><div class="mission" id="mission"></div><div id="work"></div><div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div><div class="buttons"><button class="btn secondary" id="verify">Проверить решение</button><button class="btn" id="next" disabled>Дальше</button></div></main><div class="footer">Учебный интерактив · Все ответы проверяются на устройстве, результаты не отправляются</div></div><script>
 let step=0,passed=0,wrong=0,verified=false;
 const el=id=>document.getElementById(id);
 const feedback=(good,text)=>{const x=el('feedback');x.hidden=false;x.className='feedback '+(good?'good':'bad');x.textContent=text;if(good){verified=true;el('next').disabled=false;el('verify').disabled=true;}else{wrong++;}};
@@ -28,39 +49,139 @@ const finish=(max)=>{el('bar').style.width='100%';el('stage').textContent='Го�
 function init(max){el('verify').onclick=()=>check();el('next').onclick=()=>{if(step===max-1)finish(max);else setStage(step+1,max);};setStage(0,max);}
 
 
-const offers=[{id:'A',name:'Контейнер А',icon:'🧰',price:3200,cap:12},{id:'B',name:'Контейнер Б',icon:'📦',price:4300,cap:20},{id:'C',name:'Контейнер В',icon:'🗃️',price:5200,cap:27}];
-const stages=[
- {kind:'choose',type:'Кейс 1 · Выбери по цене',title:'Самый недорогой контейнер',mission:'Школа выбирает контейнер для хранения материалов. Бюджет — <u>5000 тенге</u>. Если главная цель — потратить как можно меньше, какой вариант выбрать?',answer:'A',budget:5000,min:0,why:'Контейнер А стоит 3200 тг — это наименьшая цена.'},
- {kind:'choose',type:'Кейс 2 · Поменяй критерий',title:'Теперь важнее вместимость',mission:'Бюджет по-прежнему <u>5000 тенге</u>, но теперь нужно разместить как можно больше комплектов. Выбери <u>самый вместительный из доступных</u> контейнеров.',answer:'B',budget:5000,min:0,why:'В контейнер В войдёт больше комплектов, но он стоит 5200 тг и не укладывается в бюджет. Контейнер Б вмещает 20.'},
- {kind:'budget',type:'Кейс 3 · Исследуй изменение',title:'Сколько денег нужно добавить?',mission:'Для выставки требуется контейнер не менее чем для <u>25 комплектов</u>. Сейчас есть 5000 тенге. Измени бюджет так, чтобы покупка стала возможной, но <u>не выделяй лишних денег</u>.',answer:5200,why:'Подходит только контейнер В на 27 комплектов. Его цена — 5200 тг, поэтому бюджет нужно увеличить ровно на 200 тг.'},
- {kind:'reason',type:'Кейс 4 · Найди ошибку',title:'Не всё решает низкая цена',mission:'Завхоз предложил контейнер А для <u>20 комплектов</u>, потому что он дешевле. Почему такой выбор ошибочен?',answer:'small',why:'Контейнер А вмещает только 12 комплектов. Низкая цена не компенсирует недостаточную вместимость.'},
- {kind:'none',type:'Кейс 5 · Проверь ограничения',title:'Бывает, что решения нет',mission:'Необходимо разместить <u>не менее 25 комплектов</u>, но бюджет снова ограничили <u>5000 тенге</u>. Какой вариант допустим?',answer:'none',budget:5000,min:25,why:'А и Б слишком малы, а В стоит 5200 тг и превышает бюджет. Ни один вариант не удовлетворяет обоим условиям.'}
+
+const tasks=[
+ {mode:'one',topic:'Школьная мастерская',type:'1 · Выбор по цене',title:'На что хватит бюджета?',mission:'Для кружка нужен один контейнер. Бюджет — 5000 тг. Сейчас важна <u>только минимальная цена</u>. Выбери самый дешёвый контейнер из доступных.',how:'Сравни цены. Вместимость пока не используется.',cols:[['price','Цена, тг']],rows:[{id:'a',name:'Контейнер А',price:3200},{id:'b',name:'Контейнер Б',price:4300},{id:'c',name:'Контейнер В',price:5200}],answer:'a',why:'Контейнер А стоит 3200 тг, он самый дешёвый и укладывается в бюджет.',hint:'Вычеркни всё, что дороже 5000 тг, затем сравни оставшиеся цены.'},
+ {mode:'one',topic:'Школьная мастерская',type:'2 · Новый критерий',title:'Теперь важна вместимость',mission:'Бюджет тот же — 5000 тг. Теперь школа хочет хранить <u>как можно больше</u> комплектов. Какой контейнер выбрать?',how:'Сначала проверь цену, затем сравни вместимость подходящих вариантов.',cols:[['price','Цена, тг'],['capacity','Вмещает комплектов']],rows:[{id:'a',name:'Контейнер А',price:3200,capacity:12},{id:'b',name:'Контейнер Б',price:4300,capacity:20},{id:'c',name:'Контейнер В',price:5200,capacity:27}],answer:'b',why:'Контейнер В слишком дорогой. Среди доступных вместительнее контейнер Б: 20 комплектов.',hint:'Самый вместительный вообще — не обязательно доступный по бюджету.'},
+ {mode:'multi',topic:'Экскурсия',type:'3 · Найди все допустимые',title:'Автобусы для класса',mission:'В поездку отправляются <u>24 человека</u>. На транспорт выделили <u>не более 18 000 тг</u>. Отметь <u>все</u> подходящие предложения.',how:'Можно выбрать несколько строк. Проверяй одновременно количество мест и стоимость.',cols:[['seats','Мест'],['price','Цена, тг']],rows:[{id:'a',name:'Автобус А',seats:20,price:14000},{id:'b',name:'Автобус Б',seats:25,price:17000},{id:'c',name:'Автобус В',seats:30,price:18000},{id:'d',name:'Автобус Г',seats:28,price:19500}],answer:['b','c'],why:'Автобусы Б и В вмещают всех участников и укладываются в бюджет.',hint:'Недостаточно проверить только цену: пересчитай места.'},
+ {mode:'one',topic:'Экскурсия',type:'4 · Оптимальный вариант',title:'Сэкономим на транспорте',mission:'Для тех же 24 человек и бюджета 18 000 тг теперь выбери <u>самый дешёвый подходящий</u> автобус.',how:'Сначала исключи неподходящие автобусы, затем сравни цену оставшихся.',cols:[['seats','Мест'],['price','Цена, тг']],rows:[{id:'a',name:'Автобус А',seats:20,price:14000},{id:'b',name:'Автобус Б',seats:25,price:17000},{id:'c',name:'Автобус В',seats:30,price:18000},{id:'d',name:'Автобус Г',seats:28,price:19500}],answer:'b',why:'Автобус Б вмещает 25 человек и стоит 17 000 тг — дешевле других допустимых.',hint:'Самый дешёвый автобус А мал для группы.'},
+ {mode:'multi',topic:'Школьная выставка',type:'5 · Проверка условий',title:'Хватит ли бумаги?',mission:'Для оформления нужно <u>не менее 18 листов</u> цветной бумаги. Бюджет — <u>1200 тг</u>. Отметь <u>все</u> допустимые упаковки.',how:'Нажми на каждую подходящую строку; нажатием можно снять отметку.',cols:[['count','Листов'],['price','Цена, тг']],rows:[{id:'a',name:'Упаковка А',count:15,price:750},{id:'b',name:'Упаковка Б',count:20,price:1100},{id:'c',name:'Упаковка В',count:25,price:1400},{id:'d',name:'Упаковка Г',count:20,price:1200}],answer:['b','d'],why:'Упаковки Б и Г содержат не менее 18 листов и стоят не дороже 1200 тг.',hint:'Проверь два условия: число листов и предел расходов.'},
+ {mode:'one',topic:'Доставка материалов',type:'6 · Таблица предложений',title:'Успеть к началу праздника',mission:'Материалы нужны <u>к 15:00</u>. Оплатить доставку можно <u>не более 900 тг</u>. Выбери <u>самую дешёвую</u> доставку, отвечающую этим условиям.',how:'Сравни время прибытия и цену каждой службы.',cols:[['arrival','Прибытие'],['price','Цена, тг']],rows:[{id:'a',name:'Курьер А',arrival:'13:30',price:1100},{id:'b',name:'Курьер Б',arrival:'14:00',price:850},{id:'c',name:'Курьер В',arrival:'16:00',price:600},{id:'d',name:'Курьер Г',arrival:'14:30',price:900}],answer:'b',why:'Курьер Б прибудет до 15:00 и стоит 850 тг. Более дешёвый курьер В приедет слишком поздно.',hint:'Вариант с самой низкой ценой может нарушать срок.'},
+ {mode:'one',topic:'Доставка материалов',type:'7 · Найди ошибку',title:'Почему совет неверен?',mission:'Организатор предлагает выбрать доставку за <u>600 тг</u> с прибытием в <u>16:00</u>. Праздник начинается в 15:00. Что он упустил?',how:'Найди объяснение, которое соответствует условию.',rows:[{id:'time',name:'Доставка опоздает к началу праздника.'},{id:'price',name:'Доставка стоит больше выделенных 900 тг.'},{id:'slow',name:'Нужно обязательно выбрать самый дорогой вариант.'}],answer:'time',why:'Цена подходит, но доставка на час опоздает. Ограничение по времени важнее экономии.',hint:'Сопоставь 16:00 и 15:00.'},
+ {mode:'stepper',topic:'Школьный сад',type:'8 · Конструктор решения',title:'Вода для полива',mission:'Для полива нужно <u>не менее 12 л</u> воды. Есть бутыли по 2 л за 300 тг и по 5 л за 650 тг. Бюджет — 1800 тг. Собери <u>самый дешёвый</u> заказ.',how:'Кнопками «+» и «−» меняй число бутылей двух видов. Следи за объёмом и суммой; выгоднее не всегда покупать больше.',answer:[1,2],why:'Одна бутыль 2 л и две по 5 л дают ровно 12 л. Стоимость 300 + 1300 = 1600 тг, это минимальные расходы.',hint:'Попробуй заменить несколько маленьких бутылей одной большой; затем проверь общий объём.'},
+ {mode:'rank',topic:'Школьный концерт',type:'9 · Упорядочи варианты',title:'Зал для 25 зрителей',mission:'Для концерта нужен зал минимум на <u>25 зрителей</u>. Все три предложения подходят. Расположи их <u>от самого дешёвого к самому дорогому</u>.',how:'Нажимай на названия залов по порядку: 1-й, затем 2-й, затем 3-й. Повторное нажатие снимает отметку.',cols:[['seats','Мест'],['price','Аренда, тг']],rows:[{id:'a',name:'Зал А',seats:26,price:1600},{id:'b',name:'Зал Б',seats:30,price:1800},{id:'c',name:'Зал В',seats:29,price:1700}],answer:['a','c','b'],why:'По возрастанию аренды: А — 1600 тг, В — 1700 тг, Б — 1800 тг.',hint:'Сравни только цены, поскольку по вместимости подходят все три.'},
+ {mode:'slider',topic:'Школьный концерт',type:'10 · Измени ограничение',title:'Нужно разместить 30 человек',mission:'Теперь на концерт придут <u>30 зрителей</u>. Изначальный бюджет — <u>3500 тг</u>. Какой <u>минимальный бюджет</u> обеспечит подходящий зал?',how:'Передвинь ползунок. Выделяй ровно столько денег, сколько необходимо, без лишнего запаса.',rows:[{id:'a',name:'Малый зал',seats:20,price:2600},{id:'b',name:'Средний зал',seats:26,price:3200},{id:'c',name:'Большой зал',seats:32,price:4000}],answer:4000,why:'На 30 зрителей подходит только большой зал на 32 места. Минимальный бюджет — 4000 тг.',hint:'Прибавлять деньги нужно только после проверки количества мест.'},
+ {mode:'one',topic:'Помощь приюту',type:'11 · Недостающие данные',title:'Можно ли купить достаточно корма?',mission:'Для приюта нужно купить <u>не менее 25 кг</u> корма. Продавец сообщил цену <u>2700 тг</u> и число упаковок в наборе — <u>5</u>, но не указал ещё один важный показатель. Какой?',how:'Выбери именно то сведение, без которого нельзя установить массу всего набора.',rows:[{id:'weight',name:'Масса корма в одной упаковке.'},{id:'color',name:'Цвет рисунка на упаковке.'},{id:'shelf',name:'Название магазина.'}],answer:'weight',why:'Без массы одной упаковки нельзя вычислить общую массу пяти упаковок.',hint:'Чтобы узнать килограммы всего набора, нужна масса его частей.'},
+ {mode:'multi',topic:'Озеленение школы',type:'12 · Отбери важные сведения',title:'Какие данные нужны?',mission:'Волонтёрам нужны <u>не менее 40 семян</u> к пятнице. Бюджет — <u>3000 тг</u>. Какие сведения о предложениях продавцов действительно нужны для выбора?',how:'Отметь все существенные сведения. Есть и отвлекающая информация.',rows:[{id:'p',name:'Цена предложения.'},{id:'n',name:'Количество семян.'},{id:'d',name:'Срок доставки.'},{id:'logo',name:'Форма логотипа магазина.'},{id:'color',name:'Цвет пакетика с семенами.'}],answer:['p','n','d'],why:'Стоимость, число семян и срок получения непосредственно связаны с тремя условиями задачи.',hint:'Сопоставь каждый пункт с бюджетом, количеством и сроком.'},
+ {mode:'match',topic:'Выбор критерия',type:'13 · Установи соответствие',title:'Что считать лучшим?',mission:'В разных жизненных ситуациях слово «лучший» означает разное. Соотнеси каждую задачу с <u>главным критерием выбора</u>.',how:'Открой выпадающий список напротив каждой ситуации и выбери критерий.',items:[{name:'Все автобусы вмещают группу. Важно сэкономить средства.',answer:'price'},{name:'Цена залов одинакова. Нужно разместить как можно больше людей.',answer:'capacity'},{name:'Все службы уложились в бюджет. Важно получить посылку раньше.',answer:'time'}],values:[['price','Самая низкая цена'],['capacity','Наибольшая вместимость'],['time','Самое раннее прибытие']],why:'Критерий определяется целью: экономия — цена, размещение людей — вместимость, срочность — время.',hint:'Подумай, какая характеристика в каждой ситуации определяет успех.'},
+ {mode:'multi',topic:'Школьная ярмарка',type:'14 · Проверь три ограничения',title:'Наборы для мастер-класса',mission:'Нужно не менее <u>25 наборов</u>, стоимость — <u>не более 7000 тг</u>, доставка — <u>не позже пятницы</u>. Отметь все подходящие предложения.',how:'Работай с таблицей: количество, цена и срок должны подходить одновременно.',cols:[['kits','Наборов'],['price','Цена, тг'],['day','Доставка']],rows:[{id:'a',name:'Поставщик А',kits:24,price:5800,day:'Четверг'},{id:'b',name:'Поставщик Б',kits:30,price:6600,day:'Пятница'},{id:'c',name:'Поставщик В',kits:28,price:6200,day:'Понедельник'},{id:'d',name:'Поставщик Г',kits:32,price:7100,day:'Четверг'},{id:'e',name:'Поставщик Д',kits:26,price:6500,day:'Четверг'}],answer:['b','e'],why:'Только поставщики Б и Д выполняют все три ограничения.',hint:'Проверь каждый вариант трижды: наборы, сумма, дата.'},
+ {mode:'one',topic:'Школьная ярмарка',type:'15 · Смена приоритета',title:'Максимум наборов',mission:'Условия прежние: не менее 25 наборов, до 7000 тг, не позже пятницы. Из <u>допустимых</u> предложений выбери то, где <u>наборов больше</u>.',how:'Сначала отсеки неподходящие строки, затем сравни количество наборов.',cols:[['kits','Наборов'],['price','Цена, тг'],['day','Доставка']],rows:[{id:'a',name:'Поставщик А',kits:24,price:5800,day:'Четверг'},{id:'b',name:'Поставщик Б',kits:30,price:6600,day:'Пятница'},{id:'c',name:'Поставщик В',kits:28,price:6200,day:'Понедельник'},{id:'d',name:'Поставщик Г',kits:32,price:7100,day:'Четверг'},{id:'e',name:'Поставщик Д',kits:26,price:6500,day:'Четверг'}],answer:'b',why:'Из допустимых поставщик Б предлагает 30 наборов — это максимум при соблюдении всех условий.',hint:'32 набора не подходят, если цена превышает бюджет.'},
+ {mode:'one',topic:'Школьная ярмарка',type:'16 · Итоговое решение',title:'А если надо сэкономить?',mission:'Условия прежние. Теперь среди <u>подходящих</u> предложений выбери <u>самое дешёвое</u>. Почему выбор отличается от предыдущего?',how:'Сравни цены допустимых поставщиков. На итоговом экране объясни, какие условия ты проверил.',cols:[['kits','Наборов'],['price','Цена, тг'],['day','Доставка']],rows:[{id:'a',name:'Поставщик А',kits:24,price:5800,day:'Четверг'},{id:'b',name:'Поставщик Б',kits:30,price:6600,day:'Пятница'},{id:'c',name:'Поставщик В',kits:28,price:6200,day:'Понедельник'},{id:'d',name:'Поставщик Г',kits:32,price:7100,day:'Четверг'},{id:'e',name:'Поставщик Д',kits:26,price:6500,day:'Четверг'}],answer:'e',why:'Поставщик Д привезёт 26 наборов в четверг за 6500 тг. Он дешевле Б на 100 тг; сменился критерий — изменился выбор.',hint:'Ищи минимальную цену только среди вариантов, которые выполняют все три условия.'}
 ];
-let picked='',budget=5000;
-function cards(showCapacity=true){return '<div class="grid">'+offers.map(o=>'<button class="option" data-pick="'+o.id+'"><div class="emoji">'+o.icon+'</div><h3>'+o.name+'</h3><p><b>'+o.price+' тг</b></p>'+(showCapacity?'<small>Вмещает '+o.cap+' комплектов</small>':'')+'</button>').join('')+'</div>';}
-function updateBudget(){el('budget-num').textContent=budget+' тг';el('extra').textContent='Дополнительно к 5000 тг: '+(budget-5000)+' тг';}
+const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
+let choice='',marked=new Set(),order=[],qSmall=0,qBig=0,sliderValue=3500;
+const ru=n=>new Intl.NumberFormat('ru-RU').format(n);
+function rowsTable(s,ranking=false){
+ let h='<div class="table-wrap"><table class="decision-table"><thead><tr><th>Предложение</th>'+(s.cols||[]).map(k=>'<th>'+k[1]+'</th>').join('')+'</tr></thead><tbody>';
+ for(const r of s.rows){h+='<tr><td><button type="button" class="table-pick" data-'+(ranking?'rank':'choice')+'="'+r.id+'"><span class="order-num">'+(ranking?(order.includes(r.id)?'№'+(order.indexOf(r.id)+1):'○'):(marked.has(r.id)||choice===r.id?'✓':'○'))+'</span> '+r.name+'</button></td>'+(s.cols||[]).map(k=>'<td>'+((typeof r[k[0]]==='number')?ru(r[k[0]]):r[k[0]])+'</td>').join('')+'</tr>';}
+ return h+'</tbody></table></div>';
+}
+function textOptions(s){return '<div class="options-stack">'+s.rows.map(r=>'<button type="button" class="option choice-tile'+(marked.has(r.id)||choice===r.id?' selected':'')+'" data-choice="'+r.id+'"><span class="choice-dot">'+(marked.has(r.id)||choice===r.id?'✓':'○')+'</span><span>'+r.name+'</span></button>').join('')+'</div>';}
+function syncSelection(){
+ document.querySelectorAll('[data-choice]').forEach(b=>{
+ const yes=(tasks[step].mode==='multi'?marked.has(b.dataset.choice):choice===b.dataset.choice);
+ b.classList.toggle('selected',yes);
+ const dot=b.querySelector('.choice-dot,.order-num');
+ if(dot)dot.textContent=yes?'✓':'○';
+ });
+}
+function syncRank(){
+ document.querySelectorAll('[data-rank]').forEach(b=>{
+ let ix=order.indexOf(b.dataset.rank);
+ b.classList.toggle('selected',ix!==-1);
+ const dot=b.querySelector('.order-num');
+ if(dot)dot.textContent=ix<0?'○':'№'+(ix+1);
+ });
+ el('rank-status').textContent=order.length?('Порядок: '+order.map(id=>tasks[step].rows.find(r=>r.id===id).name).join(' → ')):'Пока порядок не составлен.';
+}
 function render(){
- const s=stages[step];picked='';budget=5000;
- el('type').textContent=s.type;el('title').textContent=s.title;el('mission').innerHTML=s.mission;
- let h='';
- if(s.kind==='choose'){h='<p class="taskhint"><b>Что делать:</b> '+(step===0?'сравни только цены. Вместимость сейчас не имеет значения. Выбери самый дешёвый контейнер, который можно купить за 5000 тг.':'сравни вместимость и цену. Сначала исключи контейнеры дороже 5000 тг, затем выбери самый вместительный из оставшихся.')+'</p><div class="statrow"><div class="stat"><span>Бюджет</span><b>5000 тг</b></div><div class="stat"><span>Критерий</span><b>'+(step===0?'Минимальная цена':'Максимальная вместимость')+'</b></div></div>'+cards(step!==0);}
- if(s.kind==='budget'){
-  h='<p class="taskhint"><b>Что делать:</b> передвинь ползунок бюджета. Найди наименьшую сумму, при которой хватит денег на подходящий контейнер.</p><div class="grid">'+offers.map(o=>'<div class="box"><h3>'+o.name+'</h3><b class="big">'+o.price+' тг</b><p>Вмещает '+o.cap+' комплектов</p></div>').join('')+'</div><div class="box"><div class="row"><label for="budget-range"><b>Выделяем деньги:</b></label><b id="budget-num">5000 тг</b></div><input type="range" id="budget-range" min="5000" max="5500" step="100" value="5000" style="width:100%;accent-color:#6658df"><p class="numbers" id="extra"></p></div>';
+ const s=tasks[step];choice='';marked=new Set();order=[];qSmall=0;qBig=0;sliderValue=3500;
+ el('type').textContent=s.type+' · '+s.topic;
+ el('title').textContent=s.title;el('mission').innerHTML=s.mission;
+ let h='<div class="taskhint"><b>Что делать:</b> '+s.how+'</div>';
+ if(s.mode==='one'||s.mode==='multi'||s.mode==='rank'){
+   if(s.mode==='multi')h+='<p class="selection-tip">Можно отметить несколько ответов. После выбора нажми «Проверить решение».</p>';
+   h+=s.cols?rowsTable(s,s.mode==='rank'):textOptions(s);
+   if(s.mode==='rank')h+='<p class="explain" id="rank-status">Пока порядок не составлен.</p>';
  }
- if(s.kind==='reason'){
-  const reasons=[['small','Контейнер А дешевле, но для 20 комплектов он слишком мал'],['budget','Контейнер А стоит больше 5000 тенге'],['big','Контейнер А вмещает больше 20 комплектов']];
-  h='<p class="taskhint"><b>Что делать:</b> проверь слова завхоза по таблице и нажми объяснение ошибки.</p><div class="grid">'+offers.map(o=>'<div class="box"><h3>'+o.name+'</h3><p>'+o.price+' тг · '+o.cap+' комплектов</p></div>').join('')+'</div><div class="choice-row">'+reasons.map(r=>'<button class="option" data-pick="'+r[0]+'"><h3>'+r[1]+'</h3></button>').join('')+'</div>';
+ if(s.mode==='stepper'){
+   h+='<div class="grid"><div class="box"><div class="emoji">💧</div><h3>Бутыль 2 л</h3><p><b>300 тг</b> за штуку</p><div class="stepper"><button type="button" class="pillbtn" data-count="small-" aria-label="Убрать бутыль 2 литра">−</button><strong id="small-num">0</strong><button type="button" class="pillbtn" data-count="small+" aria-label="Добавить бутыль 2 литра">+</button></div></div><div class="box"><div class="emoji">💦</div><h3>Бутыль 5 л</h3><p><b>650 тг</b> за штуку</p><div class="stepper"><button type="button" class="pillbtn" data-count="big-" aria-label="Убрать бутыль 5 литров">−</button><strong id="big-num">0</strong><button type="button" class="pillbtn" data-count="big+" aria-label="Добавить бутыль 5 литров">+</button></div></div></div><div class="statrow"><div class="stat"><span>Нужно</span><b>12 л</b></div><div class="stat"><span>Собрано</span><b id="water-total">0 л</b></div><div class="stat"><span>Стоимость</span><b id="water-cost">0 тг</b></div><div class="stat"><span>Бюджет</span><b>1800 тг</b></div></div><p class="explain" id="water-note"></p>';
  }
- if(s.kind==='none'){h='<p class="taskhint"><b>Что делать:</b> сопоставь ДВА ограничения — вместимость и цену. Выбери контейнер или вариант «Ни один».</p><div class="statrow"><div class="stat"><span>Нужно не менее</span><b>25 комплектов</b></div><div class="stat"><span>Бюджет</span><b>5000 тг</b></div></div>'+cards()+'<div class="choice-row" style="margin-top:12px"><button class="option" data-pick="none"><h3>Ни один не подходит</h3></button></div>';}
+ if(s.mode==='slider'){
+   h+='<div class="table-wrap"><table class="decision-table"><thead><tr><th>Зал</th><th>Мест</th><th>Аренда, тг</th></tr></thead><tbody>'+s.rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.seats+'</td><td>'+ru(r.price)+'</td></tr>').join('')+'</tbody></table></div><div class="budget-tool"><label for="budget-slider"><b>Выделяемый бюджет: <span id="budget-label">3500 тг</span></b></label><input id="budget-slider" type="range" min="3500" max="4500" step="100" value="3500"><p id="budget-note" class="explain"></p></div>';
+ }
+ if(s.mode==='match'){
+   h+='<div class="match-stack">'+s.items.map((it,i)=>'<div class="match-row"><label for="matching-'+i+'"><b>'+(i+1)+'.</b> '+it.name+'</label><select id="matching-'+i+'" data-match="'+i+'"><option value="">Выбери критерий</option>'+s.values.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')+'</select></div>').join('')+'</div>';
+ }
  el('work').innerHTML=h;
- document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(verified)return;picked=b.dataset.pick;document.querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('selected',x.dataset.pick===picked));});
- if(s.kind==='budget'){el('budget-range').oninput=e=>{budget=+e.target.value;updateBudget();};updateBudget();}
+ document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+   if(verified)return;
+   const id=b.dataset.choice;
+   if(s.mode==='multi'){marked.has(id)?marked.delete(id):marked.add(id);}else{choice=id;}
+   syncSelection();
+ });
+ document.querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>{
+   if(verified)return;
+   const id=b.dataset.rank,ix=order.indexOf(id);
+   if(ix!==-1)order.splice(ix,1);else order.push(id);
+   syncRank();
+ });
+ document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{
+   if(verified)return;
+   const id=b.dataset.count;
+   if(id==='small+')qSmall=Math.min(8,qSmall+1);
+   if(id==='small-')qSmall=Math.max(0,qSmall-1);
+   if(id==='big+')qBig=Math.min(5,qBig+1);
+   if(id==='big-')qBig=Math.max(0,qBig-1);
+   updateWater();
+ });
+ if(s.mode==='stepper')updateWater();
+ if(s.mode==='rank')syncRank();
+ if(s.mode==='slider'){el('budget-slider').oninput=e=>{sliderValue=Number(e.target.value);updateBudget();};updateBudget();}
+}
+function updateWater(){
+ const liter=qSmall*2+qBig*5,cost=qSmall*300+qBig*650;
+ el('small-num').textContent=qSmall;el('big-num').textContent=qBig;el('water-total').textContent=liter+' л';el('water-cost').textContent=ru(cost)+' тг';
+ el('water-note').textContent=liter<12?'Объёма пока не хватает.':cost>1800?'Бюджет превышен.':('Условия по объёму и сумме соблюдены. Есть ли ещё более выгодный вариант?');
+}
+function updateBudget(){
+ el('budget-label').textContent=ru(sliderValue)+' тг';
+ el('budget-note').textContent=sliderValue<4000?'При этом бюджете зал на 30 человек пока недоступен.':'Теперь большой зал доступен. Проверь, не выделены ли лишние деньги.';
 }
 function check(){
- const s=stages[step];
- if(s.kind==='budget'){feedback(budget===5200,budget===5200?s.why:(budget<5200?'На 25 комплектов подходит только самый вместительный контейнер. Проверь его цену.':'Покупка возможна, но ты выделил больше денег, чем необходимо.'));return;}
- if(!picked){feedback(false,'Сначала выбери ответ.');return;}
- feedback(picked===s.answer,picked===s.answer?s.why:(step===0?'Проверь только цены: выбери самый дешёвый контейнер в пределах 5000 тг.':'Проверь цену и вместимость. Учитывай все ограничения в условии.'));
+ const s=tasks[step];
+ if(s.mode==='one'){
+   if(!choice){feedback(false,'Сначала выбери один вариант.');return;}
+   feedback(choice===s.answer,choice===s.answer?s.why:s.hint);return;
+ }
+ if(s.mode==='multi'){
+   if(!marked.size){feedback(false,'Отметь все подходящие варианты.');return;}
+   const right=marked.size===s.answer.length&&s.answer.every(a=>marked.has(a));
+   feedback(right,right?s.why:s.hint);return;
+ }
+ if(s.mode==='rank'){
+   if(order.length!==s.rows.length){feedback(false,'Расположи все три зала по порядку.');return;}
+   const right=order.join('|')===s.answer.join('|');
+   feedback(right,right?s.why:s.hint);return;
+ }
+ if(s.mode==='stepper'){
+   const liters=qSmall*2+qBig*5,cost=qSmall*300+qBig*650;
+   if(liters<12){feedback(false,'Воды недостаточно: требуется минимум 12 л.');return;}
+   if(cost>1800){feedback(false,'Стоимость превышает выделенные 1800 тг.');return;}
+   const right=qSmall===s.answer[0]&&qBig===s.answer[1];
+   feedback(right,right?s.why:'Условия соблюдены, но можно потратить меньше. '+s.hint);return;
+ }
+ if(s.mode==='slider'){
+   const right=sliderValue===s.answer;
+   feedback(right,right?s.why:sliderValue<s.answer?'Для 30 зрителей нужен зал большей вместимости.':'Этого бюджета хватает, но можно выделить меньше.');return;
+ }
+ if(s.mode==='match'){
+   const selects=[...document.querySelectorAll('[data-match]')];
+   if(selects.some(q=>!q.value)){feedback(false,'Выбери критерий для каждой ситуации.');return;}
+   const right=selects.every((q,i)=>q.value===s.items[i].answer);
+   feedback(right,right?s.why:s.hint);return;
+ }
 }
-init(stages.length);
+init(tasks.length);
+
 </script></body></html>
