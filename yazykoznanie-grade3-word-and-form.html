@@ -223,13 +223,46 @@ ONE("Найди скрытую неточность","В каком случае
 ]}}
 let attempt=0,variant=0,stage="intro",tasks=[],idx=0,selected=null,tries=0,help=0,locked=false,log=[],result=null,submitted=false,sending=false,startTime=0,studentName="",studentClass="";
 const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=x[i];x[i]=x[j];x[j]=t}return x};
-function choose(skill,phase,offset){const arr=BANK[skill][phase];return { ...arr[(variant+offset)%arr.length],skill:skill,phase:phase};}
+
+const EXTRA_PAIRS={form:[
+"берег — берегом","окно — окнам","стол — столами","камень — камнем","корабль — кораблём","яблоко — яблоками","пчела — пчёлами","парк — парком","луна — луной","ключ — ключами","зима — зимой","сосна — соснами","гриб — грибами","письмо — письмом","звезда — звёздами"
+],new:[
+"берег — береговой","окно — оконный","стол — столик","камень — камешек","корабль — кораблик","яблоко — яблочный","пчела — пчелиный","парк — парковый","луна — лунный","ключ — ключик","зима — зимний","сосна — сосновый","гриб — грибной","письмо — письмецо","звезда — звёздочка"]};
+let usedExtraPairs=new Set();
+function choose(skill,phase,offset){
+ const arr=BANK[skill][phase],base=arr[(variant+offset)%arr.length];
+ if(base.type!=="classify")return {...base,skill,phase};
+ const count=Math.random()<.5?1:2;
+ const kinds=count===1?[Math.random()<.5?"form":"new"]:shuffle([["form","form"],["new","new"],["form","new"]])[0];
+ const rows=base.rows.map(x=>({...x}));
+ for(const kind of kinds){
+  const excluded=new Set([...rows.map(x=>x.text),...usedExtraPairs]);
+  const pool=shuffle(EXTRA_PAIRS[kind].filter(text=>!excluded.has(text)));
+  if(!pool.length)throw new Error("Нет дополнительных примеров");
+  const text=pool[0];rows.push({text,right:kind});usedExtraPairs.add(text);
+ }
+ return {...base,rows,skill,phase};
+}
+function isPattern(seq){return seq.length>=4&&(seq.every(x=>x===seq[0])||seq.every((x,i)=>i===0||x!==seq[i-1]));}
+function mixedRowOrder(rows){
+ for(let n=0;n<150;n++){const candidate=shuffle(rows);if(!isPattern(candidate.map(r=>r.right)))return candidate;}
+ throw new Error("Ошибка перемешивания рядов");
+}
+function mixedButtonOrder(rows){
+ for(let n=0;n<150;n++){
+  const candidate=rows.map(()=>Math.random()<.5?["form","new"]:["new","form"]);
+  const key=candidate.map((opts,i)=>opts.indexOf(rows[i].right));
+  if(!isPattern(key))return candidate;
+ }
+ throw new Error("Ошибка перемешивания кнопок");
+}
+
 function show(id){for(const x of ["intro","game","result"])$(x).classList.toggle("active",x===id)}
 function stageNav(){const phases=["intro","diag","train","final"];const level=stage==="result"?4:phases.indexOf(stage);Array.from($("stages").children).forEach((x,i)=>{x.className=i<level?"done":i===level?"active":""})}
 function setMessage(text,kind){const e=$("feedback");e.className="status "+(kind||"neutral");e.textContent=text}
 function start(){studentName=$("studentName").value.trim().replace(/\s+/g," ");studentClass=$("studentClass").value.trim().toUpperCase().replace(/\s+/g,"");if(studentName.length<2||studentClass.length<2||studentClass.length>15){$("introMessage").textContent="Укажи условное имя и класс.";return}
 try{attempt=Number(localStorage.getItem(REPLAY_KEY)||0)}catch{attempt=0}
-variant=attempt%3;log=[];result=null;submitted=false;startTime=Date.now();stage="diag";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"diag",i));idx=0;load();}
+variant=attempt%3;usedExtraPairs=new Set();log=[];result=null;submitted=false;startTime=Date.now();stage="diag";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"diag",i));idx=0;load();}
 function nextStage(){if(stage==="diag"){stage="train";const failed=new Set(log.filter(r=>r.phase==="diag"&&!r.correct).map(r=>r.skill)),skills=["compare","context","proof","editor"];const first=shuffle(skills).map(skill=>choose(skill,failed.has(skill)?"easy":"hard",0));const second=shuffle(skills).map(skill=>choose(skill,failed.has(skill)?"easy":"hard",1));tasks=[...first,...second];}
 else if(stage==="train"){stage="final";tasks=shuffle(["compare","context","proof","editor"]).map((skill,i)=>choose(skill,"final",i))}
 else if(stage==="final"){finish();return}
@@ -238,7 +271,7 @@ let display=[];
 function load(){if(idx>=tasks.length){nextStage();return}locked=false;tries=0;help=0;selected=null;const t=tasks[idx];stageNav();show("game");$("phase").textContent=stage==="diag"?"Диагностика":stage==="train"?"Языковое исследование":"Итоговая проверка";$("counter").textContent="Задание "+(idx+1)+" из "+tasks.length;$("progress").style.width=Math.round(idx/tasks.length*100)+"%";$("taskTitle").textContent=t.title;$("taskPrompt").textContent=t.prompt;$("next").hidden=true;$("check").hidden=false;$("hint").hidden=true;$("method").hidden=stage!=="train";$("method").open=false;$("practiceLabel").hidden=stage!=="train";$("practiceLabel").textContent="Практика: "+(idx+1)+" из "+tasks.length;$("analysis").hidden=true;$("analysis").replaceChildren();setMessage(stage==="diag"?"Выбери ответ самостоятельно. Подсказок на этом этапе нет.":"Прочитай условие и проверь свой вывод.");render(t);}
 function button(text,active,onClick,cls){const b=document.createElement("button");b.type="button";b.className=cls||"pick";b.textContent=text;b.setAttribute("aria-pressed",String(!!active));b.addEventListener("click",onClick);return b}
 function render(t){const root=$("taskBody");root.replaceChildren();display=[];
-if(t.type==="classify"){selected=Array(t.rows.length).fill(null);const order=shuffle(t.rows.map((v,i)=>({...v,orig:i})));display=order;const box=document.createElement("div");box.className="rows";order.forEach((r,j)=>{const row=document.createElement("div");row.className="pairrow";const word=document.createElement("span");word.className="pair pair-visual";const sides=r.text.split(/\s+—\s+/);if(sides.length===2){const a=document.createElement("strong"),b=document.createElement("strong"),arrow=document.createElement("span");a.textContent=sides[0];b.textContent=sides[1];arrow.className="pair-arrow";arrow.textContent="→";word.append(a,arrow,b)}else word.textContent=r.text;const controls=document.createElement("div");controls.className="twobuttons";["form","new"].forEach((v)=>{const b=button(v==="form"?"Форма слова":"Новое слово",false,()=>{if(locked)return;selected[r.orig]=v;controls.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))},"pick");controls.append(b)});row.append(word,controls);box.append(row)});root.append(box)}
+if(t.type==="classify"){selected=Array(t.rows.length).fill(null);const order=mixedRowOrder(t.rows.map((v,i)=>({...v,orig:i}))),buttonOrders=mixedButtonOrder(order);display=order;const box=document.createElement("div");box.className="rows";order.forEach((r,j)=>{const row=document.createElement("div");row.className="pairrow";const word=document.createElement("span");word.className="pair pair-visual";const sides=r.text.split(/\s+—\s+/);if(sides.length===2){const a=document.createElement("strong"),b=document.createElement("strong"),arrow=document.createElement("span");a.textContent=sides[0];b.textContent=sides[1];arrow.className="pair-arrow";arrow.textContent="→";word.append(a,arrow,b)}else word.textContent=r.text;const controls=document.createElement("div");controls.className="twobuttons";buttonOrders[j].forEach((v)=>{const b=button(v==="form"?"Форма слова":"Новое слово",false,()=>{if(locked)return;selected[r.orig]=v;controls.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))},"pick");controls.append(b)});row.append(word,controls);box.append(row)});root.append(box)}
 else if(t.type==="text"){selected=new Set();const x=document.createElement("div");x.className="text-card words";let j=0;t.parts.forEach(p=>{if(typeof p==="string")x.append(document.createTextNode(p));else{const num=j++;const b=button(p.t,false,()=>{if(locked)return;selected.has(num)?selected.delete(num):selected.add(num);b.setAttribute("aria-pressed",String(selected.has(num)))},"word");display.push(p);x.append(b)}});root.append(x)}
 else if(t.type==="two"){selected={answer:null,proof:null};const head=document.createElement("div");head.className="optshead";head.textContent="1. Выбери вывод";const optionBox=document.createElement("div");optionBox.className="options";display=shuffle(t.options.map((label,i)=>({label,i})));display.forEach(o=>{const b=button(o.label,false,()=>{if(locked)return;selected.answer=o.i;optionBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});optionBox.append(b)});const ph=document.createElement("div");ph.className="optshead";ph.textContent="2. Выбери главное доказательство";const proofBox=document.createElement("div");proofBox.className="options";shuffle(t.proofs.map((label,i)=>({label,i}))).forEach(o=>{const b=button(o.label,false,()=>{if(locked)return;selected.proof=o.i;proofBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});proofBox.append(b)});root.append(head,optionBox,ph,proofBox)}
 else if(t.type==="single"){selected=null;const box=document.createElement("div");box.className="options";display=shuffle(t.options.map((label,i)=>({label,i})));display.forEach(o=>{const b=button(o.label,false,()=>{if(locked)return;selected=o.i;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});box.append(b)});root.append(box)}}
