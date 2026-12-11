@@ -7,7 +7,22 @@
 .multi-guide b:last-child{background:white;border:1px solid #bcb5e7;border-radius:9px;padding:5px 10px;white-space:nowrap}
 .option.check-choice .dot{font-size:22px;border-radius:6px;background:#e6e5ff;border:1px solid #c7c0ed}
 .option.check-choice.selected .dot{background:#6053cf;color:white;border-color:#6053cf}
-</style></head><body data-grade="3"><header><div><small>Математическое моделирование · 3 класс · 25–30 минут</small><h1>Лаборатория выбора</h1><p>2 задания диагностики, 5 жизненных ситуаций и 1 итоговое решение.</p></div></header><main>
+
+.chart-panel{background:#fafbff;border:1px solid #d8dff1;border-radius:17px;padding:17px;margin:15px 0 16px}
+.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chart-heading b{font-size:17px;color:#3944a0}
+.chart-heading span{font-size:13px;color:#566583}
+.chart-axis{display:flex;justify-content:space-between;color:#697591;font-size:12px;font-weight:700;padding:8px 48px 4px 80px}
+.chart-rows{display:grid;gap:12px}
+.chart-row{display:grid;grid-template-columns:65px minmax(0,1fr) 43px;align-items:center;gap:12px;min-height:38px}
+.chart-label{font-size:14px;text-align:right;color:#354467}
+.chart-track{position:relative;height:23px;border-radius:6px;background:repeating-linear-gradient(to right,#e9edfa 0,#e9edfa calc(25% - 1px),#ccd5eb calc(25% - 1px),#ccd5eb 25%);overflow:hidden}
+.chart-bar{height:100%;border-radius:6px;background:linear-gradient(90deg,#5a8ee1,#5c57ca);transition:width .18s ease;min-width:0}
+.chart-bar.chart-missing{background:linear-gradient(90deg,#27b7ac,#55c5ad)}
+.chart-value{font-weight:800;color:#36428e;font-variant-numeric:tabular-nums;font-size:14px}
+.chart-caption{font-size:12px;color:#64728b;margin:12px 0 0}
+@media(max-width:650px){.chart-panel{padding:11px}.chart-row{grid-template-columns:44px minmax(0,1fr) 40px;gap:6px}.chart-axis{padding-left:50px;padding-right:43px}.chart-label,.chart-value{font-size:12px}}
+</style></head><body data-grade="3"><header><div><small>Математическое моделирование · 3 класс · 25–30 минут</small><h1>Лаборатория выбора</h1><p>2 задания диагностики, 8 практических (включая 3 диаграммы) и 1 итоговое решение.</p></div></header><main>
 <section id="profile"><h2>Вход ученика</h2><p class="muted">Введи вымышленное имя или код без фамилии и других персональных данных.</p><label>Имя или код<input id="nickname" maxlength="40" placeholder="Например, Лучик-07" autocomplete="off"></label><label>Класс<select id="class"></select></label><p id="profileError" role="status"></p><button id="begin" class="primary" disabled>Начать</button><p id="connected" class="muted">Подключение журнала...</p></section>
 <section id="work" hidden><div class="meta"><span id="phase" class="tag"></span><span id="stage" class="tag"></span><div class="progress"><span id="progress"></span></div></div><h2 id="title"></h2><div id="question" class="question"></div><div class="hint"><b>Что делать:</b> <span id="help"></span></div><div id="area"></div><p id="feedback" class="feedback" aria-live="polite" role="status" hidden></p><div class="buttons"><button id="check" class="soft">Проверить решение</button><button id="next" class="primary" hidden>Дальше</button></div></section>
 <section id="result" hidden><h2>Исследование завершено!</h2><div class="resultgrid"><div><small>Верно с первого раза</small><b id="score"></b></div><div><small>Диагностика</small><b id="diagnosis"></b></div><div><small>Практика</small><b id="training"></b></div><div><small>Итог</small><b id="final"></b></div></div><p>В журнал отправляются результаты самостоятельных ответов и количество исправленных ошибок.</p><div class="buttons"><button id="send" class="primary">Отправить результат</button><button id="repeat" class="soft" disabled>Пройти заново</button></div><p id="status" aria-live="polite" role="status"></p></section>
