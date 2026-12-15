@@ -11,7 +11,8 @@
 
 .tea{display:flex;justify-content:center;gap:2%;padding:6px 0}.tea svg{width:14%;max-width:52px}.tea.wide{justify-content:space-between}.line:first-child button[aria-pressed=true] span{background:#168da4}.line:nth-child(2) button[aria-pressed=true] span{background:#eb9836;border-color:#9d541f}
 .strip{display:flex;gap:3px;margin:12px 0;border-radius:12px;overflow:hidden}.strip div{background:#5140bf;color:white;min-width:0;text-align:center;font-size:clamp(14px,3vw,19px);padding:12px 0;font-weight:bold}.strip div:nth-child(2){background:#007c76}.strip div:nth-child(3){background:#a44c24}.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f2f6ff;border-radius:14px;margin:9px 0;padding:8px 12px}.slot button{min-width:76px;color:#4d36bc}.slot.active{box-shadow:inset 0 0 0 2px #6251dc}.tiles{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tiles button{flex:1;min-width:58px;color:#213e75;background:#e8f3ff}.tiles button:hover{background:#d6ecff}.scheme{padding:8px 12px;background:#f6f9fc;border-radius:14px;margin-top:14px}.scheme small{color:#334973}.scheme .strip{margin:6px 0}.box table{font-variant-numeric:tabular-nums}.box p{margin:8px 0}button{touch-action:manipulation}
-</style><main><header><small>Математическое моделирование · 3 класс · Урок 4</small><h1>Представляем ситуацию схемой</h1><div id=bar></div></header><article id=app><h2>История в отрезках</h2><div class=box>Покажи части и целое полосами. Прочитай по ним историю и составь схему пути от школы до парка.</div>
+#lab{margin:16px 0}#lab small{display:block;color:#445974;margin:8px 0}.palette,.adjust{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.palette button,#tools button{padding:8px 11px;min-height:44px;font-size:16px}.palette b{min-width:30px;text-align:center}.adjust{justify-content:space-between;margin:12px 0}.rail{display:flex;align-items:stretch;min-height:36px;background:#e7edf7;border-radius:8px;overflow:hidden;margin:7px 0}.block{color:white;display:grid;place-items:center;font-weight:bold;box-shadow:inset 0 0 0 1px white;border-radius:6px;font-size:16px}.blue{background:#3352ba}.gold{background:#ad5011}.outline{margin:12px 0;padding:10px 12px;border-right:4px solid #674cc8;border-radius:14px;background:#f5f6ff;font-weight:600}.unit{background:white}.outline .unit{padding:10px}.outline .palette button:first-child{color:#334ab1;background:#ecf1ff}.track{display:grid;grid-template-columns:22px 1fr 32px;gap:5px;align-items:center;text-align:center}.cards{display:grid;gap:10px;grid-template-columns:1fr 1fr}.cards button{text-align:left;font-size:17px}.cards button[aria-pressed=true]{outline:2px solid #674cc8}.cards button[aria-pressed=true]:before{content:"✓ Выбрано";display:block;font-size:14px}#tools{margin:8px 0}.rail:empty:after{content:"";width:100%;border:2px dashed #adbcd8;border-radius:8px}button:disabled{opacity:.65}.track .block{font-size:14px;overflow:visible}.box p{margin:6px 0}.adjust button{min-width:42px} @media(max-width:630px){.cards{grid-template-columns:1fr}.palette button{padding:7px;font-size:15px}.outline{padding:6px}.unit{padding:8px}.rail{min-height:33px}.adjust .palette{gap:3px}}
+</style><main><header><small>Математическое моделирование · 3 класс · Урок 4</small><h1>Представляем ситуацию схемой</h1><div id=bar></div></header><article id=app><h2>Детали в коробках</h2><div class=box>Одинаковые синие части обозначают одно и то же количество. Оранжевый отрезок показывает, на сколько деталей в одной коробке больше, чем в другой. Собери схему, проведи два опыта и восстанови потерянное условие заказа.</div>
 <div id="entry"><label for="who">Имя или псевдоним</label>
 <input id="who" name="pupil" type="text" autocomplete="off" maxlength="24" placeholder="Например, Айя">
 <details><summary>Набрать имя кнопками</summary><div id="keys"></div></details>
@@ -20,111 +21,95 @@
 const g=3,$=id=>document.getElementById(id),app=$('app'),online=location.hostname==='natakud2401-ui.github.io',topic=document.title
 let api,qs=[],idx,ans,tries,records,start,name1,cls,attempt=0,seed=Math.floor(Math.random()*3)
 const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
-const dots=n=>'<i></i>'.repeat(n),table=a=>'<table>'+a.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>'
-let artBrush;let state,historyM,locked,opened,route
-const sum=a=>a.reduce((x,y)=>x+y,0), same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i])
-const dot=n=>'<span class="beads">'+Array.from({length:n},(_,j)=>'<i class="'+(j%10>=5?'alt':'')+'"></i>').join('')+'</span>'
-const grid=rows=>'<table>'+rows.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>'
-const pick=(title,info,q,yes,no,hint,why,extra={})=>qs.push({title,info,q,hint,why,opts:shuffle([...yes.map(t=>({t,y:true})),...no.map(t=>({t,y:false}))]),multi:yes.length>1,...extra})
-const model=(title,info,q,labels,max,valid,hint,why,extra={})=>qs.push({title,info,q,labels,max,valid,hint,why,...extra})
-const exact=(...v)=>a=>same(a,v)
-
-let active=0
-const bar=(names,vs,print=vs)=>'<div class=strip>'+names.map((t,i)=>'<div title="'+t+'" style="flex:'+Math.max(1,vs[i])+'">'+print[i]+'</div>').join('')+'</div>'
-function scaled(names,vs,max){return '<div style="width:'+(vs.includes(0)?100:100*sum(vs)/max)+'%">'+bar(names,vs,vs.map(v=>v||'?'))+'</div>'}
-function slots(t,s,q,labels,values,goal,h,w,extra={}){
-model(t,s,q,labels,Math.max(...values),exact(...goal),h,w,{tiles:shuffle([...new Set(values)]),tip:'Нажми на поле, затем выбери число. Числа можно использовать повторно.',...extra})
+let step,errors,help,variant,level,logbook,locked
+const total=a=>a.reduce((s,n)=>s+n,0),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),copy=a=>JSON.parse(JSON.stringify(a)),names=['А','Б','В']
+function bank(v,L){
+let out=[],a=[20,19,23][v],d=[8,12,10][v],b=a+d,S=a+b,h=d/2,M=a+h
+function task(type,title,info,q,initial,goal,hints,why,extra={}){out.push({type,title,info,q,initial,goal,hints,why,...extra})}
+function marks(title,info,q,yes,no,hints,why,extra={}){
+ let choices=shuffle([...yes,...no])
+ task('mark',title,info,q,choices.map(()=>0),choices.map(t=>+yes.includes(t)),hints,why,{choices,...extra})
 }
-function focusSlot(j){if(locked)return;active=j;paint()}
-function put(v){if(locked||!opened)return;state[active]=v;active=state.includes(0)?state.indexOf(0):(active+1)%state.length;$('msg').innerHTML='';paint()}
-function build(v){
-let a=12+v*2,b=5+v,n=a+b
-let s='На полке '+a+' книг о животных, а книг о космосе на '+b+' больше.'
-pick('Что означает хвостик?',s+bar(['Животные','Разница'],[a,b],[''+a,'?']),'Что обозначает второй отрезок, если вся полоса показывает книги о космосе?',['На сколько книг о космосе больше'],['Все книги о космосе','Все книги на полке','Число книг о животных'],'Второй отрезок удлиняет первый.','Книг о космосе столько же, сколько о животных, и ещё '+b+'.')
-slots('Собери полосу',s,'Заполни схему для книг о космосе.',['Столько же','Ещё','Всего о космосе'],[a,b,n,a-b,a+n],[a,b,n],'Первая часть равна числу книг о животных.','Вторая часть — разница. Получается '+a+' + '+b+' = '+n+'.')
-let m=route===2?8:14+v,d=route===0?6:3
-s='В первом альбоме '+m+' снимков. Это на '+d+' меньше, чем во втором.'
-if(route!==0)s='В первом альбоме '+m+' снимков, а во втором на '+d+' больше.'
-pick('Слова и отрезки',s,'Какая запись показывает число снимков во втором альбоме?',[m+' + '+d],[m+' − '+d,m+' × '+d,m+' + '+m],'Сначала определи, какой альбом содержит больше снимков.','Первый альбом содержит меньше снимков. Для второго удлини отрезок на '+d+'.')
-slots('Два альбома',s,'Покажи число снимков в двух альбомах вместе.',['Первый','Второй','Всего'],[m,d,m+d,m-d,2*m+d,2*m],[m,m+d,2*m+d],'Вторая часть — все снимки второго альбома, а не только разница.','Сложи '+m+' и '+(m+d)+'. Всего '+(2*m+d)+' снимков.',{talk:'Почему здесь нельзя сложить только числа из условия?'})
-let k=4+v
-s=bar(['Пачка','Пачка','Пачка'],[k,k,k])+ '<p>Все три части равны. В одной части '+k+' наклеек.</p>'
-pick('Читаем в обратную сторону',s,'Какой рассказ точно соответствует схеме?',['Три пачки, в каждой по '+k+' наклеек. Сколько всего?'],['В первой пачке '+k+' наклеек, во второй на три больше. Сколько во второй?','В трёх пачках вместе '+k+' наклеек. Сколько в одной?','В пачке '+k+' наклеек. Три подарили. Сколько осталось?'],'Что показывает одна часть? Сколько одинаковых частей?','Три одинаковые части по '+k+'. Модель описывает умножение.')
-slots('Другая упаковка','Те же '+(3*k)+' наклеек разделили поровну между тремя детьми.','Подпиши части и целое. Одно и то же число можно выбирать несколько раз.',['Алия','Миша','Дана','Всего'],[3,k,3*k,k+3],[k,k,k,3*k],'Чему равна треть общего числа?','Каждому досталось по '+k+'. Три равные части составляют '+3*k+'.')
-let r=18+v*3,part=6+v
-s='Лента длиной '+r+' см разрезана на две части. Длина короткой части '+part+' см.'
-slots('Где ошибка?',s,'Исправь схему. Длину всей ленты по ошибке записали дважды.',['Короткая','Длинная','Вся лента'],[part,r,r-part,r+part],[part,r-part,r],'Целое не может быть равно одной из частей, если обе части ненулевые.','Длинная часть равна '+r+' − '+part+' = '+(r-part)+' см.',{initial:[part,r,r]})
-pick('Одна схема — разные истории',bar(['Часть','Часть'],[part,r-part])+'Целое — '+r+'.','Выбери два рассказа, где указанные числа обозначают части одного целого.',[part+' красных и '+(r-part)+' синих бусин. Сколько всего?', 'Из '+r+' мест занято '+part+'. Сколько свободных?'],['У Алии '+part+' марок, у Даны на '+(r-part)+' больше. Сколько марок у девочек вместе?', 'На '+part+' полках по '+(r-part)+' книг. Сколько книг?'],'У целого две непересекающиеся части.','Подходят объединение бусин и разбиение мест на занятые и свободные.',{talk:'Что в каждом из двух рассказов означает целое?'})
-let x=10+v*2,y=6+v,z=4+v,L=x+y+z
-s='От школы до парка '+L+' минут пешком. До библиотеки '+x+' минут. От библиотеки до фонтана '+y+' минут. Дальше идут прямо в парк. Время остановок не учитываем.'
-pick('Схема маршрута',s,'Какие выражения находят время от фонтана до парка?',[L+' − ('+x+' + '+y+')',L+' − '+x+' − '+y],[L+' − '+y,L+' − '+x+' + '+y,x+' + '+y],'Вычти из всего пути оба пройденных участка.','Можно вычесть сумму или по очереди вычесть каждую часть.')
-let labs=['До библиотеки','До фонтана от библиотеки','От фонтана до парка','Весь путь']
-slots('Карта времени',s,'Подпиши три участка пути в порядке движения и общее время в минутах.',labs,[x,y,z,L,x+y,L-x],[x,y,z,L],'Последний участок — остаток всего времени.','Время по участкам — '+x+', '+y+' и '+z+' минут. Сумма равна '+L+'.')
-slots('Обход',s+' На участке от библиотеки до фонтана обход добавил 3 минуты.','Исправь схему маршрута с учётом обхода.',labs,[x,y,z,L,y+3,L+3,z+3],[x,y+3,z,L+3],'Удлинился один участок. Как изменится целое?','Средняя часть и весь путь увеличились на 3 минуты. Остальные части прежние.',{initial:[x,y,z,L]})
-slots('Обратный путь','Домой идут той же дорогой с обходом. Каждый участок занимает столько же времени, сколько по пути в парк.','Собери схему от парка к школе.',['До фонтана','До библиотеки от фонтана','До школы от библиотеки','Весь путь'],[x,y,z,L,y+3,L+3,z+3],[z,y+3,x,L+3],'Начни с последнего участка прямого пути.','При обратном движении части идут в обратном порядке, а сумма остаётся '+(L+3)+' мин.',{talk:'Придумай по схеме вопрос, для которого понадобятся только первые две части.'})
-
+let intro='В коробках А и Б вместе <b>'+S+' деталей</b>. В А на <b>'+d+' деталей меньше</b>, чем в Б.'
+task('blocks','Детали в коробках',intro,'Собери две полосы. Покажи, какая часть у коробок одинаковая и какой отрезок показывает разность.',[[],[]],[[0],[0,d]],['Обозначь все детали меньшей коробки одним синим блоком.','В Б должна быть копия полосы А и ещё один отрезок. Вся сумма относится к обеим полосам сразу.'],'Один синий блок означает все детали А. Такой же блок есть в Б. Полоса Б длиннее полосы А на один отрезок. Он показывает разность количеств деталей — '+d+'.',{tiles:[0,d,h,S],sum:S,ask:'Почему нельзя поставить отрезок «'+S+'» в строку Б?'})
+let wrong=[[M,M],[a+1,b+1],[a-1,b+1],[b,a]]
+marks('Четыре спорные схемы',intro,'Отметь все схемы, где общее число верно, но условие «в Б на '+d+' больше, чем в А» нарушено.',[0,2,3],[1],['Сначала проверь только сумму. Затем посмотри, какой ряд длиннее.','В одной схеме разность верна, но добавлены две лишние детали. Только её оставь без отметки.'],'В равных рядах разность равна нулю. У пары '+(a-1)+' и '+(b+1)+' разность слишком велика. В паре '+b+' и '+a+' перепутаны коробки. У пары '+(a+1)+' и '+(b+1)+' неверна сумма.',{pictures:wrong})
+let n=L===0?3:2,p=L===0?13+v:L===1?15+v:9+v,e=L===0?5+v:L===1?6:4,N=n*p+e
+task('numbers',L===0?'Двойная партия':L===1?'Проверка на другом заказе':'Сначала выровняй полосы','В двух контейнерах '+N+' деталей. '+(L===0?'В Б положили вдвое больше, чем в А, а потом добавили ещё '+e+'. После этого в двух контейнерах стало '+N+' деталей.':'В Б на '+e+' деталей больше, чем в А.'),'Настрой длину одной синей части. Одинаковые части меняются вместе.',[0],[p],['Мысленно закрой оранжевый кусочек. Сколько одинаковых частей осталось?','Вычти '+e+' из '+N+'. Раздели остаток на '+n+'.'],'Одна часть равна ('+N+' − '+e+') : '+n+' = '+p+'. В А — '+p+', в Б — '+(N-p)+'.',{labels:['Одна часть'],formula:x=>[[x[0]],Array(n-1).fill(x[0]).concat(e)],guide:L===2?'Шаг 1. Вычти из суммы разность количеств деталей. Останется '+(N-e)+' деталей. Шаг 2. Раздели их поровну между двумя синими частями.':'',ask:'Что обозначает одна синяя часть? Почему делим на '+n+'?'})
+let c=L===0?3:2,t=L===0?4+v:3+v
+task('blocks','Восстанови запись','В А лежит неизвестное число деталей. '+(L===0?'В Б на '+t+' больше, чем в А. В третьей коробке вдвое больше, чем в А.':'В Б вдвое больше, чем в А, и ещё '+t+' шт. сверх этого.'),'Построй схему без вычислений. За одну часть прими содержимое А.',Array.from({length:c},()=>[]),L===0?[[0],[0,t],[0,0]]:[[0],[0,0,t]],['Слова «вдвое больше» означают две копии.','Начни с одного синего блока в А. Для сравнения «на несколько единиц больше» нужен дополнительный отрезок с числом.'],L===0?'Полоса Б длиннее А на '+t+'. Полоса В состоит из двух копий А.':'Два синих блока обозначают удвоенное количество. Число '+t+' прибавляем к удвоенному количеству только один раз.',{tiles:[0,t,2*t,2],ask:'Придумай число для А. Сколько тогда будет в каждой из остальных коробок?'})
+task('move','Два опыта с одними коробками',intro+' Вначале в А — '+a+', в Б — '+b+'.','В первом опыте добавь в А ещё '+h+' извне. Во втором переложи столько же из Б в А. Меняй каждую пару отдельно.',[[a,b],[a,b]],[[M,b],[M,M]],['Проследи за Б. В каком опыте из неё брали детали?','Сначала нажимай «+1 в А» в первом опыте. Во втором используй «Б → А». Повтори каждое действие '+h+' раз.'],'При добавлении извне сумма стала '+(S+h)+', разность — '+h+'. При переносе сумма осталась '+S+', разность стала равна нулю. Каждый перенос сокращает разность на два.',{ask:'Почему одинаковое увеличение А даёт две разные схемы?'})
+let r=2+v
+task('numbers','Восстанови прошлое','После того как из Б в А переложили '+r+' детали, получилось поровну. Теперь в каждой коробке по '+M+'.','Восстанови полосы до переноса. Изменяй их в обратном направлении.',[M,M],[M-r,M+r],['Кто получил детали? Верни их прежнему владельцу.','Отними '+r+' от нынешнего количества в А. Столько же прибавь к Б.'],'Было '+(M-r)+' и '+(M+r)+'. Сумма не изменилась. Прежняя разность равна '+2*r+'.',{labels:['А','Б'],ask:'Почему прежняя разность больше числа переложенных деталей?'})
+marks('Какой рассказ подходит?','Две схемы показывают начало и конец работы. В каждом рассказе описаны все действия.','Выбери все рассказы, которые могли привести к такому результату.',['Из Б в А переложили '+r+' шт.','В А принесли '+r+' шт. со склада, а из Б отправили на склад '+r+' шт.'],['Из Б в А переложили '+(2*r)+' шт.','В А добавили '+r+' шт. со склада. Б не трогали.','Из А в Б переложили '+r+' шт.'],['Проверь изменение каждой полосы отдельно.','А выросла на '+r+', а Б уменьшилась на '+r+'. Схема не показывает, откуда взялись детали.'],'Один перенос и две отдельные операции дают одинаковые конечные количества. Начало и конец не определяют историю однозначно.',{before:[a,b],after:[a+r,b-r],ask:'Можно ли по этим двум схемам доказать, что детали переносили прямо из Б в А?'})
+let odd=S+1
+marks('Заказ с ошибкой','В ведомости записали '+odd+' деталей на две коробки. В Б должно быть на '+d+' больше. Детали нельзя делить.','Какие исправления по отдельности сделают заказ выполнимым? Каждое проверяй на исходной записи.',['Уменьшить общее количество на 1','Увеличить разность на 1'],['Увеличить общее количество на 2','Уменьшить разность на 2','Поменять коробки местами'],['Закрой отрезок, который показывает разность. Можно ли оставшееся разделить на две равные целые части?','Если из суммы вычесть разность, останется '+(odd-d)+'. Изменение на два не поможет получить полные пары.'],'После каждой из двух подходящих правок остаётся '+(S-d)+' деталей для двух равных частей. В исходной записи одна деталь остаётся без пары.',{pieces:[odd,d],ask:'Как распознать ошибку, не подбирая числа для коробок?'})
+let u=10+2*v,f=4+v,j=3+v,T=3*u+2*f+j
+let base='Три коробки содержат '+T+' деталей. В Б на '+f+' больше, чем в А. В коробке В на '+j+' больше, чем в Б.'
+task('blocks','Третья коробка',base,'Построй три полосы. За одну часть прими количество в А. Для каждой из двух разностей используй отдельный отрезок.',[[],[],[]],[[0],[0,f],[0,j,f]],['С чем сравнивают В — с А или с Б?','Скопируй в третью строку всю полосу Б вместе с оранжевым отрезком. Только потом удлини её.'],'Отрезок, обозначающий '+f+' шт., встречается дважды — на второй и третьей полосах. Отрезок '+j+' нужен только на третьей полосе.',{tiles:[0,f,j,f+j],sum:T,ask:'Почему нельзя вычесть из общего числа только '+f+' и '+j+'?'})
+task('numbers','Расшифруй три полосы',base,'Определи размер общей части. Проверь, получится ли нужное количество деталей.',[0],[u],['Найди сумму чисел на всех оранжевых отрезках трёх полос.','Отложи '+f+', ещё '+f+' и '+j+'. Оставшееся раздели на три.'],'Общая часть равна ('+T+' − '+f+' − '+f+' − '+j+') : 3 = '+u+'. Количества — '+[u,u+f,u+f+j].join(', ')+'.',{labels:['Общая часть'],formula:x=>[[x[0]],[x[0],f],[x[0],f,j]]})
+let R=3*(u+2)+f
+task('numbers','Потерянная строка','Новый заказ. Всего '+R+' деталей. В Б на '+f+' больше, чем в А. В каждой коробке хотя бы одна деталь. Строка про третью коробку стёрлась.','Докажи, что данных мало. Построй два разных распределения для одного заказа.',[1,1],null,['Выбери число для А. Тогда Б известна, а в третью коробку положи остаток.','Попробуй для А числа '+u+' и '+(u+1)+'. В обоих случаях отними от общего числа А и Б.'],'Например, при А = '+u+' в Б будет '+(u+f)+', в третьей коробке — '+(R-2*u-f)+'. Если добавить по одной в А и Б, из третьей коробки надо убрать две. Обе схемы подходят.',{labels:['А в первом варианте','А во втором варианте'],max:Math.floor((R-f-1)/2),min:1,twins:x=>[x,x+f,R-2*x-f],valid:x=>x[0]!==x[1]&&x.every(i=>i>=1&&R-2*i-f>0),ask:'Какое одно уточнение оставило бы только одно решение?'})
+task('numbers','Последняя проверка','Всего '+R+' деталей. В Б на '+f+' больше, чем в А. Нашлась стёртая строка — в третьей коробке столько же, сколько в А.','Разложи все детали. Остаток автоматически попадает в третью коробку. Выполни сразу оба условия.',[1,1],[u+2,u+2+f],['Сколько одинаковых частей теперь в схеме?','Вычти '+f+' из общего количества. Раздели результат на три. Чтобы узнать количество деталей в Б, прибавь '+f+' к одной равной части.'],'А и В — по '+(u+2)+'. В Б — '+(u+2+f)+'. Проверка суммы даёт '+R+', разность между Б и А равна '+f+'. Другая общая часть изменила бы сумму.',{labels:['А','Б'],min:1,rest:R,ask:'Объясни, почему после восстановления строки второго решения быть не может.'})
+return out}
+let value,baseState
+function strips(rows,max=0,abstract=false){
+ rows=rows.map(r=>Array.isArray(r)?r:[r])
+ let width=x=>abstract?(x===0?15:Math.max(5,Math.min(10,x))):x
+ let scale=Math.max(1,max,...rows.map(r=>total(r.map(width))))
+ return rows.map((r,i)=>'<div class="track"><b>'+names[i]+'</b><div class="rail">'+r.map((n,k)=>'<span class="block '+(abstract?n===0?'blue':'gold':k?'gold':'blue')+'" style="width:'+100*width(n)/scale+'%">'+(abstract&&!n?'?':!abstract&&n/scale<0.065?'':n||'')+'</span>').join('')+'</div>'+(abstract?'':'<b>'+total(r)+'</b>')+'</div>').join('')
 }
-const phases=['Разведка','Мой маршрут','Исследование','Мини-проект']
-function silence(){window.speechSynthesis?.cancel()}
-function speak(){
- if(!window.speechSynthesis){alert('В этом браузере нет озвучки');return}
- silence()
- let words=$('read')?.innerText||'Покажи части и целое полосами. Прочитай по ним историю и составь схему пути от школы до парка. Введи имя и нажми Начать.'
- if(qs[idx]?.opts&&!qs[idx].opts.some(o=>String(o.t).includes('<')))words+=' Варианты. '+qs[idx].opts.map(o=>o.t).join('. ')
- let u=new SpeechSynthesisUtterance(words+' '+($('msg')?.innerText||''));u.lang='ru-RU';u.rate=.84
- let voices=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang)),voice=voices.find(x=>/Google/i.test(x.name))||voices.find(x=>/Irina|Milena|Katya|Svetlana|Ирина/i.test(x.name))||voices[0];if(voice)u.voice=voice;speechSynthesis.speak(u)
-}
-function begin(){silence();$('foot').hidden=true;start=Date.now();qs=[];historyM=[];records=[];idx=0;route=0;build((seed+attempt++)%3);show()}
+function btn(t,code,disabled=false){return '<button type="button" '+(disabled?'disabled':'')+' onclick="'+code+'">'+t+'</button>'}
+function begin(){start=Date.now();records=[];idx=0;level=0;variant=(seed+attempt++)%3;qs=bank(variant,0);$('foot').hidden=true;show()}
 function show(){
- silence()
- if(idx===qs.length)return finish()
- if(idx===2){route=Math.min(2,records[0].errors+records[1].errors);let first=qs.slice(0,2);qs=[];build((seed+attempt-1)%3);qs.splice(0,2,...first)}
- let x=qs[idx],phase=idx<2?0:idx<4?1:idx<8?2:3
- active=0;tries=0;locked=false;opened=!x.cover;state=x.labels?[...(typeof x.initial==='function'?x.initial():x.initial||x.labels.map(()=>0))]:x.opts.map(()=>0)
- $('bar').innerHTML='<nav><b>'+phases[phase]+'</b><span>'+(idx+1)+' / '+qs.length+'</span></nav><progress max="12" value="'+idx+'"></progress>'
- app.innerHTML=(g===1?'<nav class=audio><button onclick="speak()">Слушать</button><button class=stop onclick="silence()">Остановить звук</button></nav>':'')+'<div id=read><strong>'+x.title+'</strong>'+(phase===1?'<p class=tag>'+['Задача со звёздочкой','Закрепляем на другом примере','Разберём по шагам'][route]+'</p>':'')+'<div class=box>'+x.info+'</div><div id=cover></div><h2>'+x.q+'</h2><small>'+(x.tip||(x.labels?'Меняй модель кнопками «−» и «+».':x.multi?'Отметь все подходящие варианты.':'Выбери один ответ.'))+'</small></div><div id=work></div><div id=live></div><aside id=msg role=status></aside><nav><button id=go class=primary disabled>Проверить</button><button id=reset>Сначала</button></nav>'
- let init=[...state];x.startBoard=init.slice();$('reset').onclick=()=>{active=0;state=init.slice();$('msg').innerHTML='';paint()}
- $('go').onclick=check
- if(!opened)$('cover').innerHTML='<button class=lid onclick="openBox()">'+(x.reveal||'Открыть')+'</button>'
- paint();scrollTo(0,0)
+ if(idx===12)return finish()
+ if(idx===2){level=Math.min(2,records[0].errors+records[1].errors+Number(records.some(r=>r.hint)));qs.splice(2,2,...bank(variant,level).slice(2,4))}
+ step=qs[idx];errors=0;locked=false;help=0;value=copy(step.initial);baseState=JSON.stringify(value);logbook=[]
+ let x=step
+ $('bar').innerHTML='<nav><b>'+(idx<2?'Разведка':idx<4?['Задача со звёздочкой','Закрепление','По шагам'][level]:idx<8?'Проверяем гипотезы':'Проект · Три коробки')+'</b><b>'+(idx+1)+' / 12</b></nav><progress max="12" value="'+idx+'"></progress>'
+ app.innerHTML='<h2>'+x.title+'</h2><div class=box>'+x.info+(x.before?'<p>Было</p>'+strips(x.before,x.before[1])+'<p>Стало</p>'+strips(x.after,x.before[1]):'')+(x.pieces?'<div class=outline>Всего '+x.pieces[0]+strips([[0],[0,x.pieces[1]]],0,true)+'</div>':'')+'</div><b>'+x.q+'</b>'+(x.guide?'<p>'+x.guide+'</p>':'')+'<div id=lab></div><aside id=note role=status></aside><nav><button class=primary id=go disabled>Проверить</button><div id=tools>'+btn('Подсказка','tip()')+' '+btn('Сначала','resetLab()')+'</div></nav>'
+ $('go').onclick=check;paint();scrollTo(0,0)
 }
-function openBox(){opened=true;$('cover').innerHTML=qs[idx].cover;paint()}
-function change(j,d){if(locked||!opened)return
- let x=qs[idx];if(x.labels)state[j]=Math.max(0,Math.min(x.max,state[j]+d))
- else{if(x.any&&!state[j]&&sum(state)>=x.any){$('msg').className='bad';$('msg').textContent='Кисточек на столе больше нет. Можно вернуть кисточку и передать её другому ребёнку.';return}let v=1-state[j];if(!x.multi)state.fill(0);state[j]=v}
- $('msg').innerHTML='';paint()
+function resetLab(){if(locked)return;value=copy(step.initial);$('note').innerHTML='';paint()}
+function act(i,d){
+ if(locked)return
+ let x=step,a=value
+ if(x.type==='mark')a[i]=1-a[i]
+ if(x.type==='blocks'){if(d===-1)a[i].pop();else if(a[i].length<4)a[i].push(d)}
+ if(x.type==='numbers'){let n=a[i]+d;if(n<(x.min||0)||n>(x.max||40)||x.rest&&n+a[1-i]>=x.rest)return;a[i]=n}
+ if(x.type==='move'){let [l,r]=a[i],p=[[1,0],[-1,0],[1,-1],[-1,1]][d];if(Math.min(l+p[0],r+p[1])<0||Math.max(l+p[0],r+p[1])>42)return;a[i]=[l+p[0],r+p[1]]}
+ $('note').innerHTML='';paint()
 }
 function paint(){
- let x=qs[idx];$('go').disabled=!opened||(x.labels?same(state,x.startBoard)||!!(x.tiles&&state.includes(0)):!sum(state))
- if(!opened){$('work').innerHTML='';$('live').innerHTML='';return}
- if(x.tiles){
- let parts=state.slice(0,-1), names=x.labels.slice(0,-1)
- $('work').innerHTML=x.labels.map((l,i)=>'<div class="slot '+(i===active?'active':'')+'"><b>'+l+'</b><button aria-label="'+l+' '+(state[i]||'пусто')+'" onclick="focusSlot('+i+')">'+(state[i]||'?')+'</button></div>').join('')+'<div class=tiles>'+x.tiles.map(v=>'<button onclick="put('+v+')">'+v+'</button>').join('')+'</div>'
- $('live').innerHTML=x.plain?'':'<div class=scheme><small>Части по порядку</small>'+scaled(names,parts,Math.max(sum(parts),state.at(-1)))+'<small>Целое по твоей записи</small>'+scaled(['Целое'],[state.at(-1)],Math.max(sum(parts),state.at(-1)))+'</div>'
- return
+ let x=step,a=value,h=''
+ if(x.type==='blocks'){
+ h='<small>Синий блок — одна неизвестная часть. Нажимай на блоки под каждой полосой. Длины условные.</small><div class=outline>'+(x.sum?'Всего '+x.sum+' деталей':'Конструктор')
+ a.forEach((r,i)=>{h+='<div class=unit><b>Коробка '+names[i]+'</b><div class=rail>'+r.map(n=>'<span class="block '+(n?'gold':'blue')+'" style="width:'+(n?15:24)+'%">'+(n||'?')+'</span>').join('')+'</div><div class=palette>'+x.tiles.map(n=>btn(n?'＋ '+n:'＋ часть','act('+i+','+n+')',r.length>=4)).join('')+btn('Убрать','act('+i+',-1)',!r.length)+'</div></div>'})
+ h+='</div>'
  }
-
- if(x.board){
- $('work').innerHTML=[0,1].map(r=>'<div class="line">'+(x.rows?'<b>'+x.rows[r]+'</b>':'')+'<div class="board '+(x.lamp?'lamp':'')+'">'+state.slice(5*r,5*r+5).map((v,k)=>'<button aria-label="Ряд '+(r+1)+', место '+(k+1)+'" aria-pressed="'+!!v+'" onclick="change('+(5*r+k)+','+(v?-1:1)+')"><span></span></button>').join('')+'</div></div>').join('')
- return
+ if(x.type==='mark'){h='<small>Отметь все подходящие варианты. Повторное нажатие отменяет выбор.</small><div class=cards>'+x.choices.map((t,i)=>'<button aria-pressed="'+!!a[i]+'" onclick="act('+i+')">'+(x.pictures?strips(x.pictures[t],34):t)+'</button>').join('')+'</div>'}
+ if(x.type==='numbers'){
+ let rows=x.formula?x.formula(a):x.rest?[...a,x.rest-total(a)]:a
+ if(x.twins)h=a.map((n,i)=>'<div class=unit>Вариант '+(i+1)+strips(x.twins(n),Math.max(...a.flatMap(x.twins)))+'</div>').join('')
+ else h='<div class=unit>'+strips(rows,Math.max(25,...rows.flat()))+'<small>Всего — '+total(rows.flat())+'</small></div>'
+ h+=x.labels.map((l,i)=>'<div class=adjust><b>'+l+'</b><div class=palette>'+[-5,-1,0,1,5].map(d=>d?btn((d>0?'+':'')+d,'act('+i+','+d+')',a[i]+d<(x.min||0)||a[i]+d>(x.max||40)||x.rest&&a[i]+d+a[1-i]>=x.rest):'<b>'+a[i]+'</b>').join('')+'</div></div>').join('')
  }
- $('work').className=x.cut?'strike':''
- if(!opened){$('work').innerHTML='';return}
- $('work').innerHTML=x.labels?x.labels.map((l,j)=>'<div class=unit><nav><b>'+l+'</b><div class=control>'+(x.max>=15?'<button onclick="change('+j+',-5)" '+(state[j]<5?'disabled':'')+'>−5</button>':'')+'<button aria-label="Уменьшить '+l+'" onclick="change('+j+',-1)" '+(!state[j]?'disabled':'')+'>−</button><b>'+state[j]+'</b><button aria-label="Увеличить '+l+'" onclick="change('+j+',1)" '+(state[j]>=x.max?'disabled':'')+'>+</button>'+(x.max>=15?'<button onclick="change('+j+',5)" '+(state[j]+5>x.max?'disabled':'')+'>+5</button>':'')+'</div></nav>'+(g>=3?'<div class="scale"><div style="width:'+100*state[j]/x.max+'%"></div></div>':dot(state[j]))+'</div>').join(''):'<section class="'+(x.art?'objects':x.opts.some(o=>String(o.t).length>20)?'long':'')+'">'+x.opts.map((o,j)=>'<button aria-pressed="'+!!state[j]+'" onclick="change('+j+',0)">'+o.t+(x.any&&state[j]?'<span class=given>'+artBrush()+'</span>':'')+'</button>').join('')+'</section>'
- $('live').innerHTML=x.live?x.live(state):''
+ if(x.type==='move')h=a.map((r,i)=>'<div class=unit><b>Опыт '+(i+1)+'</b>'+strips(r,42)+'<p>Всего '+total(r)+' · Разность '+Math.abs(r[1]-r[0])+'</p><div class=palette>'+['+1 в А','−1 из А','Б → А','А → Б'].map((t,j)=>btn(t,'act('+i+','+j+')')).join('')+'</div></div>').join('')+'<small>Стрелка переносит одну деталь. Кнопки +1 и −1 меняют запас за счёт склада.</small>'
+ $('lab').innerHTML=h;$('go').disabled=JSON.stringify(a)===baseState
 }
+function tip(){if(locked)return;help++;$('note').className='bad';$('note').textContent=step.hints[Math.min(1,help-1)]}
+function correct(x,a){return x.valid?x.valid(a):eq(x.type==='blocks'?a.map(r=>r.slice().sort((i,j)=>i-j)):a,x.goal)}
 function check(){
- let x=qs[idx];if(locked||!opened||$('go').disabled)return
- let ok=x.labels?x.valid(state):x.any?sum(state)===x.any:x.opts.every((o,j)=>!!state[j]===o.y)
- let msg=$('msg'),answer=x.board?'Верхний ряд '+state.slice(0,5).join('')+', нижний '+state.slice(5).join(''):x.labels?x.labels.map((l,j)=>l+' '+state[j]).join(', '):x.opts.filter((o,j)=>state[j]).map(o=>String(o.t).includes('beads')?String(o.t).split('</i>').length-1+' точек':String(o.t).replace(/<[^>]*>/g,'')).join(', ')
- if(!tries)records.push({question:x.q,answer,correct:ok,errors:0})
- if(!ok){records[idx].errors=++tries;msg.className='bad';msg.innerHTML=tries===1?x.hint:'Разберём по шагам. '+x.why+' Измени ответ и проверь ещё раз.';return}
- historyM[idx]=state.slice();locked=true;msg.className='';$('reset').hidden=true
- document.querySelectorAll('#work button').forEach(b=>b.disabled=true)
- function next(){msg.innerHTML=(tries?'Исправлено. ':'Верно! ')+x.why;$('go').textContent=idx===11?'Мой результат':'Дальше →';$('go').onclick=()=>{idx++;show()}}
- if(x.talk){msg.innerHTML='<b>Объясни своими словами.</b> '+x.talk;$('go').textContent='Сравнить с примером';$('go').onclick=next}else next()
+ if(locked||$('go').disabled)return
+ let x=step,ok=correct(x,value),msg=$('note')
+ if(!errors)records.push({question:x.q,answer:JSON.stringify(x.type==='mark'?x.choices.filter((_,i)=>value[i]):value),correct:ok&&!help,hint:!!help,errors:0})
+ if(!ok){records[idx].errors=++errors;msg.className='bad';msg.innerHTML=errors<=2?x.hints[errors-1]:x.why+' Исправь схему или выбор.';return}
+ locked=true;$('tools').hidden=true;document.querySelectorAll('#lab button').forEach(b=>b.disabled=true);msg.className=''
+ function reveal(){msg.innerHTML='<b>Проверка.</b> '+x.why;$('go').textContent=idx===11?'Мой результат':'Дальше →';$('go').onclick=()=>{idx++;show()}}
+ if(x.ask){msg.innerHTML='<b>Объясни своими словами.</b> '+x.ask;$('go').textContent='Сравнить с объяснением';$('go').onclick=reveal}else reveal()
 }
-function finish(){$('foot').hidden=false;let score=records.filter(x=>x.correct).length;$('bar').textContent='Урок завершён';app.innerHTML='<h2>С первой попытки — '+score+' из 12</h2><p>После исправлений выполнены все задания.</p>'+records.map((r,j)=>'<details><summary>'+(j+1)+'. '+qs[j].title+' · '+(r.correct?'сразу верно':'исправлено')+'</summary>'+r.question+'<p>'+qs[j].why+'</p></details>').join('')+'<aside id=status></aside><nav><button id=send class=primary>Отправить учителю</button><button id=again onclick="begin()">Новый вариант</button></nav>'
+
+function finish(){$('foot').hidden=false;let score=records.filter(x=>x.correct).length;$('bar').textContent='Урок завершён';app.innerHTML='<h2>Сразу без подсказки — '+score+' из 12</h2><p>Выполнены все 12 заданий.</p>'+records.map((r,j)=>'<details><summary>'+(j+1)+'. '+qs[j].title+' · '+(r.correct?'сразу верно':'с помощью или после исправления')+'</summary>'+r.question+'<p>'+qs[j].why+'</p></details>').join('')+'<aside id=status></aside><nav><button id=send class=primary>Отправить учителю</button><button id=again onclick="begin()">Новый вариант</button></nav>'
 $('send').hidden=!api;$('again').disabled=!!api;$('status').textContent=api?'Отправь результат учителю.':'Покажи результат учителю. В локальной версии отправка отключена.'
 $('send').onclick=async()=>{$('send').disabled=true;try{await api.saveResult({studentName:name1,studentClass:cls,score,total:12,percent:Math.round(score/12*100),answers:records,mistakesCount:records.reduce((s,r)=>s+r.errors,0),durationSeconds:Math.ceil((Date.now()-start)/1000),attemptNumber:attempt,variant:(seed+attempt-1)%3+1});$('status').textContent='Результат отправлен.';$('again').disabled=false}catch{$('status').textContent='Не удалось отправить. Проверь соединение и повтори.';$('send').disabled=false}}}
 function home(){
