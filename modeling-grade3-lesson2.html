@@ -1,0 +1,121 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Какие данные действительно нужны</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6ff;color:#19294b;font:18px/1.45 "Segoe UI",sans-serif}main{max-width:820px;margin:3vh auto;padding:12px}header,article{border-radius:24px;padding:clamp(16px,4vw,32px)}header{background:radial-gradient(circle at 96% 0%,#ffffff26 20%,transparent 20.2%),linear-gradient(115deg,#5735c7,#305adc 60%,#037f97);color:white}h1,h2,p{margin:8px 0 15px}h1{font-size:clamp(24px,4vw,34px);line-height:1.15}h2{font-size:23px;line-height:1.28}article{background:white;margin-top:14px;box-shadow:0 10px 40px #35447b10}small,label{font-weight:600;font-size:15px}button,input{font:inherit;border:2px solid #dce3f5;background:white;color:inherit;border-radius:15px;padding:12px;min-height:50px;max-width:100%}button{cursor:pointer;font-weight:600;transition:.15s}button:hover{border-color:#6451d6}button[aria-pressed=true]{background:#eceaff;border-color:#6750dc;color:#4125ae;box-shadow:inset 0 -3px #6852d7}button:disabled{cursor:default}button.primary{background:#5136cb;color:white;border-color:transparent;padding:12px 24px}button.primary:disabled{opacity:.48}input{width:100%;margin:6px 0 18px}section,.grid,.objects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.objects{grid-template-columns:repeat(auto-fit,minmax(57px,1fr));gap:5px}.objects button{padding:4px;position:relative}.objects [aria-pressed=true]:after{content:'✓';position:absolute;right:1px;top:0;background:#5136cb;color:white;border-radius:50%;width:23px;font-size:16px}svg{width:100%;max-width:78px;vertical-align:middle}.box,aside{background:#f0f5ff;padding:15px;border-radius:16px;margin:14px 0}aside{background:#ddf8ef;color:#125549}aside.bad{background:#fff3de;color:#834007}aside:empty{display:none}nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}progress{width:100%;height:12px;accent-color:#26cbaa}table{width:100%;border-collapse:collapse;font-size:clamp(14px,3vw,18px)}td,th{border:1px solid #c8d5eb;padding:6px;text-align:center}th{background:#eaf1ff}i{display:inline-block;width:15px;height:15px;background:#00877e;border-radius:5px;margin:2px}footer{text-align:center;margin:16px;color:#566382;font-size:15px}summary{cursor:pointer}details{margin:12px 0}strong{color:#4836b3} @media(max-width:520px){body{font-size:17px}main{margin:0 auto;padding:8px}.long{grid-template-columns:1fr}button{padding:10px}header{padding:16px}h2{font-size:21px}}
+#entry label{display:block;cursor:text}#entry input{display:block;width:100%;position:relative;z-index:1;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation;cursor:text;background:#fbfcff;color:#19294b;font-size:21px}#entry input:focus{outline:3px solid #a8dfea;border-color:#275eb8;background:white}#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:4px;margin:10px 0}#keys button{padding:4px;min-height:44px}#keys button:last-child{grid-column:span 2}#entry summary{color:#4836b3;font-weight:600;padding:6px 0}
+.given{display:block;position:absolute;right:0;bottom:0;width:42%;background:#fff;border-radius:50%}.pics{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pics svg{width:clamp(36px,12vw,62px)}
+.beads{display:flex;flex-wrap:wrap}.beads i{border-radius:50%;width:17px;height:17px;margin:3px}.beads .alt{background:#7652ce}.beads i:nth-child(5n){margin-right:10px}
+.unit{border:1px solid #dae2f5;padding:10px 14px;border-radius:18px;margin:9px 0}.control{display:flex;align-items:center;gap:12px}.control button{font-size:24px;line-height:1;width:48px;padding:6px;background:#f3f2ff;color:#5338bc}.control button:disabled{opacity:.45}.control b{min-width:24px;text-align:center}
+#live:not(:empty),.tag{padding:10px 14px;border-radius:12px;background:#e4f6f5;color:#11635e;font-weight:600;margin:12px 0}.tag{display:inline-block;margin:6px;font-size:15px}.audio{margin-bottom:12px}.audio button,.stop{font-size:16px;padding:9px}.stop{color:#a3322a;border-color:#f5bcb3}.lid{background:#fce4af;border-color:#dd9e24;margin-bottom:12px}#work{margin:15px 0}td,th{overflow-wrap:anywhere}#go{max-width:100%}#work button:focus-visible{outline:3px solid #297283} @media(max-width:410px){.control button{width:42px}.unit{padding:8px}td,th{padding:4px}h2{font-size:19px}}
+</style><main><header><small>Математическое моделирование · 3 класс · Урок 2</small><h1>Какие данные действительно нужны</h1><div id=bar></div></header><article id=app><h2>Кто в двух списках?</h2><div class=box>Если в двух списках встречается одно имя, сколько человек за ним стоит? Проверь разные версии и спланируй заказ значков.</div>
+<div id="entry"><label for="who">Имя или псевдоним</label>
+<input id="who" name="pupil" type="text" autocomplete="off" maxlength="24" placeholder="Например, Айя">
+<details><summary>Набрать имя кнопками</summary><div id="keys"></div></details>
+<label for="cls">Класс</label><input id="cls" type="text" maxlength="5" value="3А">
+<nav><button type="button" class="primary" id="launch">Начать</button></nav><aside id="notice" role="status"></aside></div></article><footer id=foot></footer></main><script>
+const g=3,$=id=>document.getElementById(id),app=$('app'),online=location.hostname==='natakud2401-ui.github.io',topic=document.title
+let api,qs=[],idx,ans,tries,records,start,name1,cls,attempt=0,seed=Math.floor(Math.random()*3)
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+const dots=n=>'<i></i>'.repeat(n),table=a=>'<table>'+a.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>'
+let artBrush;let state,historyM,locked,opened,route
+const sum=a=>a.reduce((x,y)=>x+y,0), same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i])
+const dot=n=>'<span class="beads">'+Array.from({length:n},(_,j)=>'<i class="'+(j%10>=5?'alt':'')+'"></i>').join('')+'</span>'
+const grid=rows=>'<table>'+rows.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>'
+const pick=(title,info,q,yes,no,hint,why,extra={})=>qs.push({title,info,q,hint,why,opts:shuffle([...yes.map(t=>({t,y:true})),...no.map(t=>({t,y:false}))]),multi:yes.length>1,...extra})
+const model=(title,info,q,labels,max,valid,hint,why,extra={})=>qs.push({title,info,q,labels,max,valid,hint,why,...extra})
+const exact=(...v)=>a=>same(a,v)
+function build(v){
+let t='Прокат коньков',a=18+v,b=7+v,c=4,s='Все числа даны в парах. Других изменений не было.'+grid([['Время','Выдали','Вернули'],['До обеда',b,c],['После обеда',5,3]])+'До открытия на полке было '+a+' пар. Вход в зал стоит 300 ₸.'
+pick(t,s,'Какие данные нужны для подсчёта остатка к обеду?',['Запас '+a,'Выдали '+b,'Вернули 4'],['Выдали 5','Вернули 3','Цена входа'],'Где заканчивается нужный период?','Возьми запас и оба изменения до обеда.')
+model('Проверь отчёт',s,'Исправь модель движения пар до обеда.',['Ушло с полки','Пришло на полку'],12,exact(b,c),'Вернуть пару означает увеличить запас.','Ушло '+b+', пришло 4. На полке '+(a-b+c)+' пар.',{initial:[b+c,0],live:x=>'На полке к обеду — '+(a-x[0]+x[1])})
+let p=route===2?5:9+v,q=route===2?2:4
+s='На стоянке '+p+' велосипедов. Взяли '+q+', вернули 2.'+(route===0?' Затем забрали ещё 3 на ремонт.':'')
+let rem=route===0?3:0
+model('Стоянка',s,'Отметь все перемещения относительно стоянки.',['Уехало','Вернулось'],12,exact(q+rem,2),'Считай каждый велосипед, который увезли со стоянки.','Уехало '+(q+rem)+', вернулось 2.',{initial:route===2?[q,0]:[0,0]})
+model('Ошибка датчика',s+' Датчик дважды записал один возврат. Из двух записей о возврате верна только одна.','Исправь модель.',['Уехало','Вернулось'],12,exact(q+rem,1),'Какая часть записи содержит повтор?','Убери один возврат. На стоянке '+(p-q-rem+1)+'.',{initial:()=>historyM[2],live:x=>'По модели осталось '+(p-x[0]+x[1])})
+a=8+v;b=6+v
+s='Посещения мастерских за один день. В каждой мастерской ребёнка считали один раз. Один квадрат — 1 ребёнок.<p>Лепка<br>'+dot(a)+'</p>Роспись<br>'+dot(b)
+pick('Два списка',s,'Какие утверждения верны?',['На лепке было на 2 ребёнка больше.','Сумма длин списков — '+(a+b)+'.'],['Разных детей точно '+(a+b)+'.','Никто не побывал в обеих мастерских.'],'Могло ли одно имя встретиться в двух списках?','Сумма записей известна. Число повторов пока неизвестно.')
+let group=['Только лепка','Обе мастерские','Только роспись'],live=x=>'Лепка — '+(x[0]+x[1])+' · Роспись — '+(x[1]+x[2])+' · Разных детей — '+sum(x)
+model('Самая маленькая группа',s,'Сохрани оба списка по длине. Сделай число разных детей как можно меньше.',group,12,exact(a-b,b,0),'Что, если каждый участник росписи был и на лепке?','В середине '+b+', только на лепке 2, только на росписи 0. Минимум — '+a+'.',{live})
+model('Самая большая группа',s,'Теперь покажи наибольшее возможное число разных детей.',group,12,exact(a,0,b),'Сколько общих имён нужно оставить?','Если пересечений нет, детей '+(a+b)+'.',{initial:()=>historyM[5],live,talk:'Почему одни и те же столбики допускают два разных ответа?'})
+model('Сверили имена',s+'<p>В обоих списках совпали ровно три имени.</p>','Обнови модель. Каждый ребёнок должен попасть только в одну группу.',group,12,exact(a-3,3,b-3),'Трое уже учтены в обоих списках.','Перенеси 3 в середину. С каждой стороны убери по 3. Всего '+(a+b-3)+' разных детей.',{initial:()=>historyM[6],live})
+let h=10+v,k=8+v
+s='Каждый участник получит один значок, даже если был в двух кружках.'+grid([['Кружок','Детей','Часов'],['Театр',h,2],['Хор',k,1]])+'Есть '+(h+k-3)+' значков.'
+pick('Заказ значков',s,'Какого одного числа не хватает, чтобы точно вычислить число участников?',['Сколько детей посещают оба кружка'],['Сколько занятий было за месяц','Сколько всего записей в двух списках','Сколько часов длится репетиция'],'Какие записи могут относиться к одному человеку?','Нужно знать число общих имён.')
+group=['Только театр','Оба кружка','Только хор'];live=x=>'Театр — '+(x[0]+x[1])+' · Хор — '+(x[1]+x[2])+' · Нужно значков — '+sum(x)
+model('Проверка запаса',s+' В оба кружка ходят двое.','Распредели детей по группам.',group,14,exact(h-2,2,k-2),'Сначала заполни середину.','Вычти по два из каждого списка. Нужно '+(h+k-2)+' значков. Не хватает одного.',{live})
+model('Когда хватит?',s+' Представь другой состав кружков с тем же числом записей.','Найди самое маленькое число общих участников, при котором хватит значков.',group,14,exact(h-3,3,k-3),'Каждое совпадение экономит один значок.','Сумма длин списков на 3 больше запаса. Нужны хотя бы три совпадения.',{initial:()=>historyM[9],live})
+model('Проверка гипотезы',s+' Ученик уверен, что значков всегда хватит, если хотя бы один ребёнок посещает оба кружка.','Построй любой пример, который опровергает его слова. Сохрани размеры кружков.',group,14,x=>x[0]+x[1]===h&&x[1]+x[2]===k&&x[1]>=1&&sum(x)>h+k-3,'Нужен хотя бы один общий участник и нехватка значков.','При одном общем участнике нужно '+(h+k-1)+' значков. При двух тоже не хватит. Оба примера подходят.',{live,talk:'Почему одного примера достаточно для опровержения слова «всегда»?'})
+
+}
+const phases=['Разведка','Мой маршрут','Исследование','Мини-проект']
+function silence(){window.speechSynthesis?.cancel()}
+function speak(){
+ if(!window.speechSynthesis){alert('В этом браузере нет озвучки');return}
+ silence()
+ let words=$('read')?.innerText||'Покажи нужные предметы. Считай каждый только один раз. Введи имя и нажми Начать.'
+ let u=new SpeechSynthesisUtterance(words+' '+($('msg')?.innerText||''));u.lang='ru-RU';u.rate=.84
+ let voices=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang)),voice=voices.find(x=>/Google/i.test(x.name))||voices.find(x=>/Irina|Milena|Katya|Svetlana|Ирина/i.test(x.name))||voices[0];if(voice)u.voice=voice;speechSynthesis.speak(u)
+}
+function begin(){silence();$('foot').hidden=true;start=Date.now();qs=[];historyM=[];records=[];idx=0;route=0;build((seed+attempt++)%3);show()}
+function show(){
+ silence()
+ if(idx===qs.length)return finish()
+ if(idx===2){route=Math.min(2,records[0].errors+records[1].errors);let first=qs.slice(0,2);qs=[];build((seed+attempt-1)%3);qs.splice(0,2,...first)}
+ let x=qs[idx],phase=idx<2?0:idx<4?1:idx<8?2:3
+ tries=0;locked=false;opened=!x.cover;state=x.labels?[...(typeof x.initial==='function'?x.initial():x.initial||x.labels.map(()=>0))]:x.opts.map(()=>0)
+ $('bar').innerHTML='<nav><b>'+phases[phase]+'</b><span>'+(idx+1)+' / '+qs.length+'</span></nav><progress max="12" value="'+idx+'"></progress>'
+ app.innerHTML=(g===1?'<nav class=audio><button onclick="speak()">Слушать</button><button class=stop onclick="silence()">Остановить звук</button></nav>':'')+'<div id=read><strong>'+x.title+'</strong>'+(phase===1?'<p class=tag>'+['Задача со звёздочкой','Закрепляем на другом примере','Разберём по шагам'][route]+'</p>':'')+'<div class=box>'+x.info+'</div><div id=cover></div><h2>'+x.q+'</h2><small>'+(x.tip||(x.labels?'Меняй модель кнопками «−» и «+».':x.multi?'Отметь все подходящие варианты.':'Выбери один ответ.'))+'</small></div><div id=work></div><div id=live></div><aside id=msg role=status></aside><nav><button id=go class=primary disabled>Проверить</button><button id=reset>Сначала</button></nav>'
+ let init=[...state];$('reset').onclick=()=>{state=init.slice();$('msg').innerHTML='';paint()}
+ $('go').onclick=check
+ if(!opened)$('cover').innerHTML='<button class=lid onclick="openBox()">Открыть коробку</button>'
+ paint();scrollTo(0,0)
+}
+function openBox(){opened=true;$('cover').innerHTML=qs[idx].cover;paint()}
+function change(j,d){if(locked||!opened)return
+ let x=qs[idx];if(x.labels)state[j]=Math.max(0,Math.min(x.max,state[j]+d))
+ else{if(x.any&&!state[j]&&sum(state)>=x.any){$('msg').className='bad';$('msg').textContent='Кисточек на столе больше нет. Можно вернуть кисточку и передать её другому ребёнку.';return}let v=1-state[j];if(!x.multi)state.fill(0);state[j]=v}
+ $('msg').innerHTML='';paint()
+}
+function paint(){
+ let x=qs[idx];$('go').disabled=!opened||(!x.labels&&!sum(state))
+ if(!opened){$('work').innerHTML='';return}
+ $('work').innerHTML=x.labels?x.labels.map((l,j)=>'<div class=unit><nav><b>'+l+'</b><div class=control><button aria-label="Уменьшить '+l+'" onclick="change('+j+',-1)" '+(!state[j]?'disabled':'')+'>−</button><b>'+state[j]+'</b><button aria-label="Увеличить '+l+'" onclick="change('+j+',1)" '+(state[j]>=x.max?'disabled':'')+'>+</button></div></nav>'+dot(state[j])+'</div>').join(''):'<section class="'+(x.art?'objects':x.opts.some(o=>String(o.t).length>20)?'long':'')+'">'+x.opts.map((o,j)=>'<button aria-pressed="'+!!state[j]+'" onclick="change('+j+',0)">'+o.t+(x.any&&state[j]?'<span class=given>'+artBrush()+'</span>':'')+'</button>').join('')+'</section>'
+ $('live').innerHTML=x.live?x.live(state):''
+}
+function check(){
+ let x=qs[idx];if(locked||!opened)return
+ let ok=x.labels?x.valid(state):x.any?sum(state)===x.any:x.opts.every((o,j)=>!!state[j]===o.y)
+ let msg=$('msg'),answer=x.labels?x.labels.map((l,j)=>l+' '+state[j]).join(', '):x.opts.filter((o,j)=>state[j]).map(o=>String(o.t).replace(/<[^>]*>/g,'')).join(', ')
+ if(!tries)records.push({question:x.q,answer,correct:ok,errors:0})
+ if(!ok){records[idx].errors=++tries;msg.className='bad';msg.innerHTML=tries===1?x.hint:'Разберём по шагам. '+x.why+' Измени ответ и проверь ещё раз.';return}
+ historyM[idx]=state.slice();locked=true;msg.className='';$('reset').hidden=true
+ document.querySelectorAll('#work button').forEach(b=>b.disabled=true)
+ function next(){msg.innerHTML=(tries?'Исправлено. ':'Верно! ')+x.why;$('go').textContent=idx===11?'Мой результат':'Дальше →';$('go').onclick=()=>{idx++;show()}}
+ if(x.talk){msg.innerHTML='<b>Объясни своими словами.</b> '+x.talk;$('go').textContent='Сравнить с примером';$('go').onclick=next}else next()
+}
+function finish(){$('foot').hidden=false;let score=records.filter(x=>x.correct).length;$('bar').textContent='Урок завершён';app.innerHTML='<h2>С первой попытки — '+score+' из 12</h2><p>После исправлений выполнены все задания.</p>'+records.map((r,j)=>'<details><summary>'+(j+1)+'. '+qs[j].title+' · '+(r.correct?'сразу верно':'исправлено')+'</summary>'+r.question+'<p>'+qs[j].why+'</p></details>').join('')+'<aside id=status></aside><nav><button id=send class=primary>Отправить учителю</button><button id=again onclick="begin()">Новый вариант</button></nav>'
+$('send').hidden=!api;$('again').disabled=!!api;$('status').textContent=api?'Отправь результат учителю.':'Покажи результат учителю. В локальной версии отправка отключена.'
+$('send').onclick=async()=>{$('send').disabled=true;try{await api.saveResult({studentName:name1,studentClass:cls,score,total:12,percent:Math.round(score/12*100),answers:records,mistakesCount:records.reduce((s,r)=>s+r.errors,0),durationSeconds:Math.ceil((Date.now()-start)/1000),attemptNumber:attempt,variant:(seed+attempt-1)%3+1});$('status').textContent='Результат отправлен.';$('again').disabled=false}catch{$('status').textContent='Не удалось отправить. Проверь соединение и повтори.';$('send').disabled=false}}}
+function home(){
+const pupil=$('who'),group=$('cls')
+for(const key of 'АӘБВГҒДЕЁЖЗИЙКҚЛМНҢОӨПРСТУҰҮФХҺЦЧШЩЪЫІЬЭЮЯ-'.split('').concat(['Пробел','Стереть'])){
+ const b=document.createElement('button');b.type='button';b.textContent=key
+ b.onclick=()=>{const v=pupil.value;pupil.value=key==='Стереть'?v.slice(0,-1):(v+(key==='Пробел'?' ':/[ -]$/.test(v)||!v?key:key.toLowerCase())).slice(0,24)}
+ $('keys').appendChild(b)
+}
+
+function launch(){
+name1=pupil.value.trim();cls=group.value.trim().toUpperCase()
+if(online&&!name1){$('notice').textContent='Введи имя или набери его кнопками.';pupil.focus();return}
+if(!cls.startsWith(String(g))){$('notice').textContent='Укажи класс, например 3А.';group.focus();return}
+begin()
+}
+$('launch').onclick=launch
+for(const field of [pupil,group])field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();launch()}}
+}
+async function init(){home();if(!online)return
+try{let {createTrainer}=await import('./firebase-common.js');api=createTrainer({trainer:'modeling-lesson2-grade'+g,grade:g,subject:'Математическое моделирование',topic});$('foot').innerHTML='<button onclick="teacher()">Учителю</button>'}catch{$('foot').textContent='Журнал недоступен. Можно выполнить задания на этом устройстве.'}}
+function teacher(){app.innerHTML='<form><input type=email required placeholder="Электронная почта"><input type=password required placeholder="Пароль"><button>Войти</button></form><div id=res></div>';$('foot').innerHTML='<button onclick="location.reload()">Назад</button>';document.querySelector('form').onsubmit=async e=>{e.preventDefault();try{await api.loginTeacher(e.target[0].value,e.target[1].value);e.target.remove();$('foot').innerHTML='<button onclick="api.logoutTeacher().then(()=>location.reload())">Выйти</button>';api.watchResults(a=>{$('res').innerHTML=table([['Класс','Имя','Верно сразу','Ошибки'],...a.map(r=>[r.studentClass,r.studentName,r.score+'/12',r.mistakesCount].map(s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')))])},()=>$('res').textContent='Ошибка чтения журнала.')}catch{$('res').textContent='Не удалось войти.'}}}
+init()
+</script></html>
