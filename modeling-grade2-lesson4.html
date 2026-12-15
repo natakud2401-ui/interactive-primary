@@ -1,0 +1,147 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Недостающие данные</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6ff;color:#19294b;font:18px/1.45 "Segoe UI",sans-serif}main{max-width:820px;margin:3vh auto;padding:12px}header,article{border-radius:24px;padding:clamp(16px,4vw,32px)}header{background:radial-gradient(circle at 96% 0%,#ffffff26 20%,transparent 20.2%),linear-gradient(115deg,#5735c7,#305adc 60%,#037f97);color:white}h1,h2,p{margin:8px 0 15px}h1{font-size:clamp(24px,4vw,34px);line-height:1.15}h2{font-size:23px;line-height:1.28}article{background:white;margin-top:14px;box-shadow:0 10px 40px #35447b10}small,label{font-weight:600;font-size:15px}button,input{font:inherit;border:2px solid #dce3f5;background:white;color:inherit;border-radius:15px;padding:12px;min-height:50px;max-width:100%}button{cursor:pointer;font-weight:600;transition:.15s}button:hover{border-color:#6451d6}button[aria-pressed=true]{background:#eceaff;border-color:#6750dc;color:#4125ae;box-shadow:inset 0 -3px #6852d7}button:disabled{cursor:default}button.primary{background:#5136cb;color:white;border-color:transparent;padding:12px 24px}button.primary:disabled{opacity:.48}input{width:100%;margin:6px 0 18px}section,.grid,.objects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.objects{grid-template-columns:repeat(auto-fit,minmax(57px,1fr));gap:5px}.objects button{padding:4px;position:relative}.objects [aria-pressed=true]:after{content:'✓';position:absolute;right:1px;top:0;background:#5136cb;color:white;border-radius:50%;width:23px;font-size:16px}svg{width:100%;max-width:78px;vertical-align:middle}.box,aside{background:#f0f5ff;padding:15px;border-radius:16px;margin:14px 0}aside{background:#ddf8ef;color:#125549}aside.bad{background:#fff3de;color:#834007}aside:empty{display:none}nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}progress{width:100%;height:12px;accent-color:#26cbaa}table{width:100%;border-collapse:collapse;font-size:clamp(14px,3vw,18px)}td,th{border:1px solid #c8d5eb;padding:6px;text-align:center}th{background:#eaf1ff}i{display:inline-block;width:15px;height:15px;background:#00877e;border-radius:5px;margin:2px}footer{text-align:center;margin:16px;color:#566382;font-size:15px}summary{cursor:pointer}details{margin:12px 0}strong{color:#4836b3} @media(max-width:520px){body{font-size:17px}main{margin:0 auto;padding:8px}.long{grid-template-columns:1fr}button{padding:10px}header{padding:16px}h2{font-size:21px}}
+#entry label{display:block;cursor:text}#entry input{display:block;width:100%;position:relative;z-index:1;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation;cursor:text;background:#fbfcff;color:#19294b;font-size:21px}#entry input:focus{outline:3px solid #a8dfea;border-color:#275eb8;background:white}#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:4px;margin:10px 0}#keys button{padding:4px;min-height:44px}#keys button:last-child{grid-column:span 2}#entry summary{color:#4836b3;font-weight:600;padding:6px 0}
+.given{display:block;position:absolute;right:0;bottom:0;width:42%;background:#fff;border-radius:50%}.pics{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pics svg{width:clamp(36px,12vw,62px)}
+.beads{display:flex;flex-wrap:wrap}.beads i{border-radius:50%;width:17px;height:17px;margin:3px}.beads .alt{background:#7652ce}.beads i:nth-child(5n){margin-right:10px}
+.unit{border:1px solid #dae2f5;padding:10px 14px;border-radius:18px;margin:9px 0}.control{display:flex;align-items:center;gap:12px}.control button{font-size:24px;line-height:1;width:48px;padding:6px;background:#f3f2ff;color:#5338bc}.control button:disabled{opacity:.45}.control b{min-width:24px;text-align:center}
+#live:not(:empty),.tag{padding:10px 14px;border-radius:12px;background:#e4f6f5;color:#11635e;font-weight:600;margin:12px 0}.tag{display:inline-block;margin:6px;font-size:15px}.audio{margin-bottom:12px}.audio button,.stop{font-size:16px;padding:9px}.stop{color:#a3322a;border-color:#f5bcb3}.lid{background:#fce4af;border-color:#dd9e24;margin-bottom:12px}#work{margin:15px 0}td,th{overflow-wrap:anywhere}#go{max-width:100%}#work button:focus-visible{outline:3px solid #297283} @media(max-width:410px){.control button{width:42px}.unit{padding:8px}td,th{padding:4px}h2{font-size:19px}}
+
+.scale{height:14px;border-radius:8px;background:#e8edf9;margin-top:10px;overflow:hidden}.scale div{height:100%;background:linear-gradient(90deg,#3168df,#098f89)}.control{gap:6px;flex-wrap:wrap}.control button{font-size:18px}.board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px;border-radius:15px;background:#eaf0fb}.line{margin:10px 0}.board button{min-width:0;padding:0;display:grid;place-items:center;min-height:46px;height:clamp(46px,9vw,77px)}.board button span{width:clamp(21px,5vw,37px);aspect-ratio:1;border-radius:50%;border:2px dashed #9dacc6}.board [aria-pressed=true] span{background:#087e8a;border:2px solid #06656c}.lamp{background:#172643}.lamp button{background:#233854;border-color:#415579}.lamp [aria-pressed=true]{background:#374663;border-color:#ffc94c;box-shadow:none}.lamp [aria-pressed=true] span{background:#ffdb62;border-color:#fff9ba;box-shadow:0 0 14px #ffb52e}.strike [aria-pressed=true]{text-decoration:line-through 2px;background:#ffefec;border-color:#b54636;color:#833226;box-shadow:none}.beads{justify-content:flex-start}.long button{text-align:left}.box table{margin:12px 0}.unit .beads{max-width:235px}button.primary:focus-visible{outline:4px solid #20bdc4}
+
+.tea{display:flex;justify-content:center;gap:2%;padding:6px 0}.tea svg{width:14%;max-width:52px}.tea.wide{justify-content:space-between}.line:first-child button[aria-pressed=true] span{background:#168da4}.line:nth-child(2) button[aria-pressed=true] span{background:#eb9836;border-color:#9d541f}
+.strip{display:flex;gap:3px;margin:12px 0;border-radius:12px;overflow:hidden}.strip div{background:#5140bf;color:white;min-width:0;text-align:center;font-size:clamp(14px,3vw,19px);padding:12px 0;font-weight:bold}.strip div:nth-child(2){background:#007c76}.strip div:nth-child(3){background:#a44c24}.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f2f6ff;border-radius:14px;margin:9px 0;padding:8px 12px}.slot button{min-width:76px;color:#4d36bc}.slot.active{box-shadow:inset 0 0 0 2px #6251dc}.tiles{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tiles button{flex:1;min-width:58px;color:#213e75;background:#e8f3ff}.tiles button:hover{background:#d6ecff}.scheme{padding:8px 12px;background:#f6f9fc;border-radius:14px;margin-top:14px}.scheme small{color:#334973}.scheme .strip{margin:6px 0}.box table{font-variant-numeric:tabular-nums}.box p{margin:8px 0}button{touch-action:manipulation}
+</style><main><header><small>Математическое моделирование · 2 класс · Урок 4</small><h1>Недостающие данные</h1><div id=bar></div></header><article id=app><h2>Что нужно спросить?</h2><div class=box>Если данных мало, найди нужный вопрос. Открывай записки, проверяй догадки и подготовь мастерскую масок.</div>
+<div id="entry"><label for="who">Имя или псевдоним</label>
+<input id="who" name="pupil" type="text" autocomplete="off" maxlength="24" placeholder="Например, Айя">
+<details><summary>Набрать имя кнопками</summary><div id="keys"></div></details>
+<label for="cls">Класс</label><input id="cls" type="text" maxlength="5" value="2А">
+<nav><button type="button" class="primary" id="launch">Начать</button></nav><aside id="notice" role="status"></aside></div></article><footer id=foot></footer></main><script>
+const g=2,$=id=>document.getElementById(id),app=$('app'),online=location.hostname==='natakud2401-ui.github.io',topic=document.title
+let api,qs=[],idx,ans,tries,records,start,name1,cls,attempt=0,seed=Math.floor(Math.random()*3)
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+const dots=n=>'<i></i>'.repeat(n),table=a=>'<table>'+a.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>'
+let artBrush;let state,historyM,locked,opened,route
+const sum=a=>a.reduce((x,y)=>x+y,0), same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i])
+const dot=n=>'<span class="beads">'+Array.from({length:n},(_,j)=>'<i class="'+(j%10>=5?'alt':'')+'"></i>').join('')+'</span>'
+const grid=rows=>'<table>'+rows.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>'
+const pick=(title,info,q,yes,no,hint,why,extra={})=>qs.push({title,info,q,hint,why,opts:shuffle([...yes.map(t=>({t,y:true})),...no.map(t=>({t,y:false}))]),multi:yes.length>1,...extra})
+const model=(title,info,q,labels,max,valid,hint,why,extra={})=>qs.push({title,info,q,labels,max,valid,hint,why,...extra})
+const exact=(...v)=>a=>same(a,v)
+
+let active=0
+const bar=(names,vs,print=vs)=>'<div class=strip>'+names.map((t,i)=>'<div title="'+t+'" style="flex:'+Math.max(1,vs[i])+'">'+print[i]+'</div>').join('')+'</div>'
+function scaled(names,vs,max){return '<div style="width:'+(vs.includes(0)?100:100*sum(vs)/max)+'%">'+bar(names,vs,vs.map(v=>v||'?'))+'</div>'}
+function slots(t,s,q,labels,values,goal,h,w,extra={}){
+model(t,s,q,labels,Math.max(...values),exact(...goal),h,w,{tiles:shuffle([...new Set(values)]),tip:'Нажми на поле, затем выбери число. Числа можно использовать повторно.',...extra})
+}
+function focusSlot(j){if(locked)return;active=j;paint()}
+function put(v){if(locked||!opened)return;state[active]=v;active=state.includes(0)?state.indexOf(0):(active+1)%state.length;$('msg').innerHTML='';paint()}
+function build(v){
+let n=9+v,s='Для игры нужно '+n+' фишек. Часть фишек уже лежит в мешочке.'
+pick('Мешочек с фишками',s,'Какой вопрос поможет точно узнать, сколько фишек добавить?',['Сколько фишек уже в мешочке?'],['Сколько детей будет играть?','Сколько фишек помещается в мешочке?','Сколько красных фишек в мешочке?'],'Нужен размер всей имеющейся части.','Из нужного количества вычитают то, что уже есть.')
+model('Открой мешочек',s,'Покажи, сколько фишек есть и сколько нужно добавить.',['Уже есть','Добавить'],12,exact(4+v,5),'Один значок означает одну фишку.','В мешочке '+(4+v)+'. До '+n+' не хватает пяти.',{cover:'В мешочке'+dot(4+v),reveal:'Заглянуть в мешочек',live:x=>'Всего после добавления — '+sum(x)})
+let a=route===2?6:10+v,b=route===0?4:2
+s='В пенале '+a+' карандашей. Часть из них цветные, остальные простые. Есть оба вида.'
+pick('Уточни условие',s,'Какие сведения по отдельности позволят узнать число цветных карандашей?',['Сколько простых','Сколько цветных карандашей на рисунке, если на нём показаны все цветные карандаши'],['Сколько заточено','Сколько карандашей поместится ещё'],'Если известна одна часть и целое, можно найти вторую. Проверь, какой вид карандашей показан полностью.','Можно вычесть простые из общего числа или пересчитать все цветные на рисунке.')
+model('Ответ из записки',s,'Восстанови обе части.',['Цветные','Простые'],12,exact(a-b,b),'Отметь известную часть. Добавь вторую до общего числа.','Простых — '+b+'. Цветных — '+(a-b)+'.',{cover:route===0?'Простые разложены в две пары. Одиночных нет.':'Простых карандашей два.',reveal:'Прочитать записку',initial:route===2?[1,2]:[0,0],live:x=>'В пенале — '+sum(x)})
+let total=8+v,labels=['Красные','Синие'],live=x=>'Флажков — '+sum(x)
+s='На гирлянде '+total+' флажков. Есть и красные, и синие.'
+model('Версия А',s,'Покажи возможную гирлянду, где красных больше.',labels,10,x=>sum(x)===total&&x[0]>x[1]&&x[1]>0,'Пусть синий будет один.','Например, красных '+(total-1)+', синий один.',{live})
+model('Версия Б',s,'Может ли синих быть больше? Покажи такой пример.',labels,10,x=>sum(x)===total&&x[1]>x[0]&&x[0]>0,'Поменяй количества местами.','Например, один красный, остальные синие. Оба примера подходят к условию.',{initial:()=>historyM[4],live,talk:'Почему по общему числу нельзя определить, какой цвет встречается чаще?'})
+pick('Письмо художника',s+' Художник сообщил, что красных больше.','Хватает ли теперь данных, чтобы точно назвать число красных?',['Нет, подходят разные числа'],['Да, синий обязательно один','Да, красных ровно на один больше'],'Сравни случаи с одним и двумя синими.','И с одним, и с двумя синими красных будет больше. Ответ не единственный.')
+model('Последняя подсказка',s,'Исправь модель по точным сведениям.',labels,10,exact(total-3,3),'Сначала поставь три синих.','Синих три, остальные '+(total-3)+' — красные.',{cover:'На гирлянде ровно три синих флажка.',reveal:'Открыть письмо',live})
+let kids=11+v,have=6+v
+s='В мастерской '+kids+' детей. Каждый делает одну маску. На маску нужна одна резинка. В ящике и в пакете уже есть резинки.'
+pick('Мастерская масок',s,'Какие две записи надо запросить, чтобы узнать, сколько резинок ещё нужно?',['Сколько резинок в ящике','Сколько резинок в пакете'],['Сколько цветов у масок','Сколько детей за первым столом','Сколько стоит резинка'],'Ищем весь запас в двух местах.','Учитываем оба места хранения.')
+model('Проверь запас',s+' В ящике '+have+' резинок.','Покажи, сколько резинок уже есть в каждом месте и сколько не хватает.',['В ящике','В пакете','Не хватает'],13,exact(have,2,3),'Сложи оба запаса. Сравни с числом детей.','В пакете две. Вместе '+(have+2)+'. Нужно ещё три.',{cover:'В пакете'+dot(2),reveal:'Открыть пакет',live:x=>'С учётом недостающих — '+sum(x)})
+pick('Перед покупкой','Не хватает трёх резинок. В магазине резинки продают только пачками. Все пачки одинаковые.','Чего не хватает, чтобы найти наименьшее число пачек для покупки?',['Сколько резинок в одной пачке'],['Сколько стоит пачка','Сколько масок сделали вчера','Сколько резинок было в ящике'],'Цена нужна для расчёта денег. Здесь считают пачки.','Нужно знать, сколько резинок продают вместе.')
+let pack=2+v,count=Math.ceil(3/pack)
+model('Покупка','Не хватает трёх резинок. Пачки нельзя делить.','Выбери как можно меньше пачек. Покажи, сколько резинок останется после работы.',['Пачки','Лишние резинки'],5,exact(count,count*pack-3),'Добавляй по пачке, пока не получишь хотя бы три резинки.','Пачек — '+count+'. Резинок в них — '+count*pack+'. Останется '+(count*pack-3)+'.',{cover:'Одна пачка'+dot(pack),reveal:'Посмотреть упаковку',live:x=>'Куплено резинок — '+x[0]*pack,talk:'Почему нельзя купить на одну пачку меньше?'})
+
+}
+const phases=['Разведка','Мой маршрут','Исследование','Мини-проект']
+function silence(){window.speechSynthesis?.cancel()}
+function speak(){
+ if(!window.speechSynthesis){alert('В этом браузере нет озвучки');return}
+ silence()
+ let words=$('read')?.innerText||'Если данных мало, найди нужный вопрос. Открывай записки, проверяй догадки и подготовь мастерскую масок. Введи имя и нажми Начать.'
+ if(qs[idx]?.opts&&!qs[idx].opts.some(o=>String(o.t).includes('<')))words+=' Варианты. '+qs[idx].opts.map(o=>o.t).join('. ')
+ let u=new SpeechSynthesisUtterance(words+' '+($('msg')?.innerText||''));u.lang='ru-RU';u.rate=.84
+ let voices=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang)),voice=voices.find(x=>/Google/i.test(x.name))||voices.find(x=>/Irina|Milena|Katya|Svetlana|Ирина/i.test(x.name))||voices[0];if(voice)u.voice=voice;speechSynthesis.speak(u)
+}
+function begin(){silence();$('foot').hidden=true;start=Date.now();qs=[];historyM=[];records=[];idx=0;route=0;build((seed+attempt++)%3);show()}
+function show(){
+ silence()
+ if(idx===qs.length)return finish()
+ if(idx===2){route=Math.min(2,records[0].errors+records[1].errors);let first=qs.slice(0,2);qs=[];build((seed+attempt-1)%3);qs.splice(0,2,...first)}
+ let x=qs[idx],phase=idx<2?0:idx<4?1:idx<8?2:3
+ active=0;tries=0;locked=false;opened=!x.cover;state=x.labels?[...(typeof x.initial==='function'?x.initial():x.initial||x.labels.map(()=>0))]:x.opts.map(()=>0)
+ $('bar').innerHTML='<nav><b>'+phases[phase]+'</b><span>'+(idx+1)+' / '+qs.length+'</span></nav><progress max="12" value="'+idx+'"></progress>'
+ app.innerHTML=(g===1?'<nav class=audio><button onclick="speak()">Слушать</button><button class=stop onclick="silence()">Остановить звук</button></nav>':'')+'<div id=read><strong>'+x.title+'</strong>'+(phase===1?'<p class=tag>'+['Задача со звёздочкой','Закрепляем на другом примере','Разберём по шагам'][route]+'</p>':'')+'<div class=box>'+x.info+'</div><div id=cover></div><h2>'+x.q+'</h2><small>'+(x.tip||(x.labels?'Меняй модель кнопками «−» и «+».':x.multi?'Отметь все подходящие варианты.':'Выбери один ответ.'))+'</small></div><div id=work></div><div id=live></div><aside id=msg role=status></aside><nav><button id=go class=primary disabled>Проверить</button><button id=reset>Сначала</button></nav>'
+ let init=[...state];x.startBoard=init.slice();$('reset').onclick=()=>{active=0;state=init.slice();$('msg').innerHTML='';paint()}
+ $('go').onclick=check
+ if(!opened)$('cover').innerHTML='<button class=lid onclick="openBox()">'+(x.reveal||'Открыть')+'</button>'
+ paint();scrollTo(0,0)
+}
+function openBox(){opened=true;$('cover').innerHTML=qs[idx].cover;paint()}
+function change(j,d){if(locked||!opened)return
+ let x=qs[idx];if(x.labels)state[j]=Math.max(0,Math.min(x.max,state[j]+d))
+ else{if(x.any&&!state[j]&&sum(state)>=x.any){$('msg').className='bad';$('msg').textContent='Кисточек на столе больше нет. Можно вернуть кисточку и передать её другому ребёнку.';return}let v=1-state[j];if(!x.multi)state.fill(0);state[j]=v}
+ $('msg').innerHTML='';paint()
+}
+function paint(){
+ let x=qs[idx];$('go').disabled=!opened||(x.labels?same(state,x.startBoard)||!!(x.tiles&&state.includes(0)):!sum(state))
+ if(!opened){$('work').innerHTML='';$('live').innerHTML='';return}
+ if(x.tiles){
+ let parts=state.slice(0,-1), names=x.labels.slice(0,-1)
+ $('work').innerHTML=x.labels.map((l,i)=>'<div class="slot '+(i===active?'active':'')+'"><b>'+l+'</b><button aria-label="'+l+' '+(state[i]||'пусто')+'" onclick="focusSlot('+i+')">'+(state[i]||'?')+'</button></div>').join('')+'<div class=tiles>'+x.tiles.map(v=>'<button onclick="put('+v+')">'+v+'</button>').join('')+'</div>'
+ $('live').innerHTML=x.plain?'':'<div class=scheme><small>Части по порядку</small>'+scaled(names,parts,Math.max(sum(parts),state.at(-1)))+'<small>Целое по твоей записи</small>'+scaled(['Целое'],[state.at(-1)],Math.max(sum(parts),state.at(-1)))+'</div>'
+ return
+ }
+
+ if(x.board){
+ $('work').innerHTML=[0,1].map(r=>'<div class="line">'+(x.rows?'<b>'+x.rows[r]+'</b>':'')+'<div class="board '+(x.lamp?'lamp':'')+'">'+state.slice(5*r,5*r+5).map((v,k)=>'<button aria-label="Ряд '+(r+1)+', место '+(k+1)+'" aria-pressed="'+!!v+'" onclick="change('+(5*r+k)+','+(v?-1:1)+')"><span></span></button>').join('')+'</div></div>').join('')
+ return
+ }
+ $('work').className=x.cut?'strike':''
+ if(!opened){$('work').innerHTML='';return}
+ $('work').innerHTML=x.labels?x.labels.map((l,j)=>'<div class=unit><nav><b>'+l+'</b><div class=control>'+(x.max>=15?'<button onclick="change('+j+',-5)" '+(state[j]<5?'disabled':'')+'>−5</button>':'')+'<button aria-label="Уменьшить '+l+'" onclick="change('+j+',-1)" '+(!state[j]?'disabled':'')+'>−</button><b>'+state[j]+'</b><button aria-label="Увеличить '+l+'" onclick="change('+j+',1)" '+(state[j]>=x.max?'disabled':'')+'>+</button>'+(x.max>=15?'<button onclick="change('+j+',5)" '+(state[j]+5>x.max?'disabled':'')+'>+5</button>':'')+'</div></nav>'+(g>=3?'<div class="scale"><div style="width:'+100*state[j]/x.max+'%"></div></div>':dot(state[j]))+'</div>').join(''):'<section class="'+(x.art?'objects':x.opts.some(o=>String(o.t).length>20)?'long':'')+'">'+x.opts.map((o,j)=>'<button aria-pressed="'+!!state[j]+'" onclick="change('+j+',0)">'+o.t+(x.any&&state[j]?'<span class=given>'+artBrush()+'</span>':'')+'</button>').join('')+'</section>'
+ $('live').innerHTML=x.live?x.live(state):''
+}
+function check(){
+ let x=qs[idx];if(locked||!opened||$('go').disabled)return
+ let ok=x.labels?x.valid(state):x.any?sum(state)===x.any:x.opts.every((o,j)=>!!state[j]===o.y)
+ let msg=$('msg'),answer=x.board?'Верхний ряд '+state.slice(0,5).join('')+', нижний '+state.slice(5).join(''):x.labels?x.labels.map((l,j)=>l+' '+state[j]).join(', '):x.opts.filter((o,j)=>state[j]).map(o=>String(o.t).includes('beads')?String(o.t).split('</i>').length-1+' точек':String(o.t).replace(/<[^>]*>/g,'')).join(', ')
+ if(!tries)records.push({question:x.q,answer,correct:ok,errors:0})
+ if(!ok){records[idx].errors=++tries;msg.className='bad';msg.innerHTML=tries===1?x.hint:'Разберём по шагам. '+x.why+' Измени ответ и проверь ещё раз.';return}
+ historyM[idx]=state.slice();locked=true;msg.className='';$('reset').hidden=true
+ document.querySelectorAll('#work button').forEach(b=>b.disabled=true)
+ function next(){msg.innerHTML=(tries?'Исправлено. ':'Верно! ')+x.why;$('go').textContent=idx===11?'Мой результат':'Дальше →';$('go').onclick=()=>{idx++;show()}}
+ if(x.talk){msg.innerHTML='<b>Объясни своими словами.</b> '+x.talk;$('go').textContent='Сравнить с примером';$('go').onclick=next}else next()
+}
+function finish(){$('foot').hidden=false;let score=records.filter(x=>x.correct).length;$('bar').textContent='Урок завершён';app.innerHTML='<h2>С первой попытки — '+score+' из 12</h2><p>После исправлений выполнены все задания.</p>'+records.map((r,j)=>'<details><summary>'+(j+1)+'. '+qs[j].title+' · '+(r.correct?'сразу верно':'исправлено')+'</summary>'+r.question+'<p>'+qs[j].why+'</p></details>').join('')+'<aside id=status></aside><nav><button id=send class=primary>Отправить учителю</button><button id=again onclick="begin()">Новый вариант</button></nav>'
+$('send').hidden=!api;$('again').disabled=!!api;$('status').textContent=api?'Отправь результат учителю.':'Покажи результат учителю. В локальной версии отправка отключена.'
+$('send').onclick=async()=>{$('send').disabled=true;try{await api.saveResult({studentName:name1,studentClass:cls,score,total:12,percent:Math.round(score/12*100),answers:records,mistakesCount:records.reduce((s,r)=>s+r.errors,0),durationSeconds:Math.ceil((Date.now()-start)/1000),attemptNumber:attempt,variant:(seed+attempt-1)%3+1});$('status').textContent='Результат отправлен.';$('again').disabled=false}catch{$('status').textContent='Не удалось отправить. Проверь соединение и повтори.';$('send').disabled=false}}}
+function home(){
+const pupil=$('who'),group=$('cls')
+for(const key of 'АӘБВГҒДЕЁЖЗИЙКҚЛМНҢОӨПРСТУҰҮФХҺЦЧШЩЪЫІЬЭЮЯ-'.split('').concat(['Пробел','Стереть'])){
+ const b=document.createElement('button');b.type='button';b.textContent=key
+ b.onclick=()=>{const v=pupil.value;pupil.value=key==='Стереть'?v.slice(0,-1):(v+(key==='Пробел'?' ':/[ -]$/.test(v)||!v?key:key.toLowerCase())).slice(0,24)}
+ $('keys').appendChild(b)
+}
+
+function launch(){
+name1=pupil.value.trim();cls=group.value.trim().toUpperCase()
+if(online&&!name1){$('notice').textContent='Введи имя или набери его кнопками.';pupil.focus();return}
+if(!cls.startsWith(String(g))){$('notice').textContent='Укажи класс, например 2А.';group.focus();return}
+begin()
+}
+$('launch').onclick=launch
+for(const field of [pupil,group])field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();launch()}}
+}
+async function init(){home();if(!online)return
+try{let {createTrainer}=await import('./firebase-common.js');api=createTrainer({trainer:'modeling-lesson4-grade'+g,grade:g,subject:'Математическое моделирование',topic});$('foot').innerHTML='<button onclick="teacher()">Учителю</button>'}catch{$('foot').textContent='Журнал недоступен. Можно выполнить задания на этом устройстве.'}}
+function teacher(){app.innerHTML='<form><input type=email required placeholder="Электронная почта"><input type=password required placeholder="Пароль"><button>Войти</button></form><div id=res></div>';$('foot').innerHTML='<button onclick="location.reload()">Назад</button>';document.querySelector('form').onsubmit=async e=>{e.preventDefault();try{await api.loginTeacher(e.target[0].value,e.target[1].value);e.target.remove();$('foot').innerHTML='<button onclick="api.logoutTeacher().then(()=>location.reload())">Выйти</button>';api.watchResults(a=>{$('res').innerHTML=table([['Класс','Имя','Верно сразу','Ошибки'],...a.map(r=>[r.studentClass,r.studentName,r.score+'/12',r.mistakesCount].map(s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')))])},()=>$('res').textContent='Ошибка чтения журнала.')}catch{$('res').textContent='Не удалось войти.'}}}
+init()
+</script></html>
