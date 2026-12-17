@@ -37,14 +37,14 @@ export function initLesson(cfg){
  function begin(){studentName=user.value.trim().replace(/\s+/g," ");studentClass=clazz.value.trim().toUpperCase().replace(/\s+/g,"");
   if(studentName.length<2||studentClass.length<2){startMsg.textContent="Введи условный код и класс.";return}
   try{attempt=Number(localStorage.getItem(storageKey)||0)||0}catch{attempt=0}
-  report=null;submitted=false;records=[];startTime=Date.now();stage="diag";tasks=shuffle(cfg.skills).map((x,i)=>taskFor(x.id,"diag",i));idx=0;load();
+  report=null;submitted=false;records=[];startTime=Date.now();stage="diag";tasks=shuffle(cfg.skills).map(x=>taskFor(x.id,"diag",0));idx=0;load();
  }
  function advance(){if(stage==="diag"){
    stage="practice";const weak=new Set(records.filter(r=>r.stage==="diag"&&!r.correct).map(r=>r.skill));
-   const set1=shuffle(cfg.skills).map((x,i)=>taskFor(x.id,weak.has(x.id)?"practiceHelp":"practice",i));
-   const set2=shuffle(cfg.skills).map((x,i)=>taskFor(x.id,weak.has(x.id)?"practiceHelp":"practice",i+1));
+   const set1=shuffle(cfg.skills).map(x=>taskFor(x.id,weak.has(x.id)?"practiceHelp":"practice",0));
+   const set2=shuffle(cfg.skills).map(x=>taskFor(x.id,weak.has(x.id)?"practiceHelp":"practice",1));
    tasks=[...set1,...set2];
-  }else if(stage==="practice"){stage="final";tasks=shuffle(cfg.skills).map((x,i)=>taskFor(x.id,"final",i))}
+  }else if(stage==="practice"){stage="final";tasks=shuffle(cfg.skills).map(x=>taskFor(x.id,"final",0))}
   else if(stage==="final"){finish();return}
   idx=0;load();
  }
