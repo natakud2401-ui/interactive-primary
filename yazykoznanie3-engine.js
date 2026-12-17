@@ -18,7 +18,7 @@ export function initLesson(cfg){
  const visual=el("div","visual");for(const v of cfg.visual){const card=el("div","visualcard");append(card,el("span",null,v.label),el("strong",null,v.example),el("p",null,v.explain));visual.append(card)}intro.append(visual,el("div","note",cfg.intro));
  const fields=el("div","inputs"),f1=el("label",null,"Имя или условный код"),f2=el("label",null,"Класс");
  const user=el("input"),clazz=el("input");user.maxLength=40;user.placeholder="Например, Ученик 7";user.autocomplete="off";clazz.maxLength=15;clazz.value="3А";clazz.placeholder="3А";f1.append(user);f2.append(clazz);fields.append(f1,f2);intro.append(fields,el("p","muted","Используй условный код без фамилии. Для каждого прохождения будет создана отдельная запись."));
- const startMsg=el("p","muted","");intro.append(append(el("div","actions"),button("Начать диагностику",begin)),startMsg);
+ const startMsg=el("p","muted",""),teacherQuick=el("a",null,"Учителю — открыть журнал");teacherQuick.href=cfg.teacherUrl;intro.append(append(el("div","actions"),button("Начать диагностику",begin)),startMsg,teacherQuick);
  const info=el("div","progress-info"),phaseText=el("span"),taskCount=el("span");info.append(phaseText,taskCount);
  const track=el("div","track"),fill=el("div","fill");track.append(fill);
  const title=el("h2"),prompt=el("p","lead"),source=el("div","source"),body=el("div"),status=el("div","status"),explanation=el("div","explain");
