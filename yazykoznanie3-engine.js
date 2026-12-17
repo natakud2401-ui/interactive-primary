@@ -14,7 +14,7 @@ export function initLesson(cfg){
  append(header,el("small",null,"ЯЗЫКОЗНАНИЕ · 3 КЛАСС · УРОК №"+cfg.number),el("h1",null,cfg.title),el("p",null,cfg.objective));
  const bar=el("div","steps");["Начало","Диагностика","Исследование","Проверка"].forEach(t=>bar.append(el("span",null,t)));
  const intro=el("section","view on"),game=el("section","view"),res=el("section","view");main.append(bar,intro,game,res);wrap.append(header,main);host.replaceChildren(wrap);
- append(intro,el("h2",null,"Языковая лаборатория"),el("p","lead","Сравни примеры, проверь гипотезы и обоснуй решение. Готовые ответы не подсказаны расположением кнопок."));
+ append(intro,el("h2",null,"Языковая лаборатория"),el("p","lead","Сравни примеры, проверь гипотезы и обоснуй решение."));
  const visual=el("div","visual");for(const v of cfg.visual){const card=el("div","visualcard");append(card,el("span",null,v.label),el("strong",null,v.example),el("p",null,v.explain));visual.append(card)}intro.append(visual,el("div","note",cfg.intro));
  const fields=el("div","inputs"),f1=el("label",null,"Имя или условный код"),f2=el("label",null,"Класс");
  const user=el("input"),clazz=el("input");user.maxLength=40;user.placeholder="Например, Ученик 7";user.autocomplete="off";clazz.maxLength=15;clazz.value="3А";clazz.placeholder="3А";f1.append(user);f2.append(clazz);fields.append(f1,f2);intro.append(fields,el("p","muted","Используй условный код без фамилии. Для каждого прохождения будет создана отдельная запись."));
@@ -78,7 +78,7 @@ export function initLesson(cfg){
     grp.append(opts);body.append(grp);
    }
   }else if(q.type==="sequence"){
-   chosen=shuffle(q.parts.map((text,i)=>({text,i})));
+   chosen=shuffle(q.parts.map((text,i)=>({text,i})));if(chosen.every((x,i)=>x.i===i))chosen.reverse();
    const redraw=()=>{body.replaceChildren();chosen.forEach((o,i)=>{const row=el("div","seqrow"),b1=button("↑",()=>move(i,-1),"btn secondary"),b2=button("↓",()=>move(i,1),"btn secondary");b1.disabled=i===0;b2.disabled=i===chosen.length-1;row.append(el("span",null,o.text),append(el("div",null),b1,b2));body.append(row)})};
    const move=(i,d)=>{if(locked)return;[chosen[i],chosen[i+d]]=[chosen[i+d],chosen[i]];redraw()};redraw();
   }else throw Error("Неподдерживаемое задание "+q.type);
