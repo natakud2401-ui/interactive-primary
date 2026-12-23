@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Lab — Prepositions of Place</title>
+<style>
+:root{--ink:#17314c;--muted:#60778d;--violet:#6548dc;--blue:#2575eb;--line:#dce5f2;--bg:#f0f6ff;--green:#147d55;--red:#aa432c;--shadow:0 18px 60px #304a8520}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);font-size:17px;min-height:100vh}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #f5ab35;outline-offset:3px}button:disabled{cursor:default;opacity:.7}
+header{background:linear-gradient(115deg,#3826a8,#6652dc 57%,#2386ec);color:white;padding:26px max(18px,calc((100vw - 970px)/2)) 32px;border-radius:0 0 30px 30px}
+.brand{font-weight:750;letter-spacing:.07em;font-size:13px;opacity:.85;text-transform:uppercase}h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.04em}header p{margin:0;opacity:.92;font-size:16px}main{max-width:1000px;margin:auto;padding:20px 14px 35px}.card{background:white;padding:clamp(17px,3vw,30px);border:1px solid #e4ebf7;border-radius:24px;box-shadow:var(--shadow);margin-bottom:18px}h2{font-size:clamp(23px,4vw,30px);line-height:1.12;margin:0 0 10px;letter-spacing:-.025em}h3{font-size:19px;margin:8px 0}.muted{color:var(--muted);font-size:15px;line-height:1.5}.guide-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.guide-tile{border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;background:#fff}.guide-word{font-weight:800;color:#3929a8;font-size:19px;line-height:1.15;margin-top:6px}.guide-translation{font-size:13px;color:var(--muted);margin-top:4px}.field{display:flex;flex-direction:column;gap:6px;margin:15px 0}.field label{font-weight:700;font-size:15px}.field input{border:1.5px solid #cbd9eb;border-radius:12px;padding:13px;max-width:430px;width:100%;background:#fbfdff;color:var(--ink)}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:750;min-height:48px;display:inline-flex;justify-content:center;align-items:center;gap:8px}.primary{background:linear-gradient(110deg,#6044db,#287dec);color:#fff;box-shadow:0 6px 15px #5358da29}.secondary{background:#eaf0ff;color:#493bb5}.outline{background:white;color:#4d48a2;border:1px solid #c8d5eb}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.actions .primary{margin-left:auto}.progress-panel{display:flex;gap:14px;align-items:center;margin-bottom:14px}.progress-panel>div:first-child{flex:1}.progress-track{height:10px;background:#e0e9f8;border-radius:20px;overflow:hidden;margin-top:7px}.progress-fill{background:linear-gradient(90deg,#6d4ce3,#2f83ee);height:100%;border-radius:20px;transition:width .3s}.status-num{font-size:15px;font-weight:750;color:var(--violet)}.stage{display:inline-block;padding:5px 10px;border-radius:8px;background:#edf0ff;color:#4b39bc;font-weight:750;font-size:13px;margin-bottom:12px}.question-text{font-size:clamp(23px,4.5vw,34px);font-weight:760;line-height:1.25;letter-spacing:-.02em;margin:10px 0 16px}.blank{display:inline-block;min-width:74px;border-bottom:3px solid #8269e7;color:#6044c8;text-align:center}.question-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}.scene-large{width:100%;max-width:440px;margin:auto}.prompt-label{font-weight:650;font-size:16px;color:#415e79}.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{min-height:59px;border:1.6px solid #cdd9eb;background:#fff;border-radius:14px;padding:13px 10px;color:var(--ink);font-weight:740;font-size:19px;text-align:left;transition:background .15s,border .15s;position:relative;overflow-wrap:anywhere}.option:hover:not(:disabled){border-color:#6553db;background:#f7f5ff}.option.selected{border-color:#7256de;background:#eee9ff;color:#4d34b9;box-shadow:0 0 0 1px #7256de}.option.good{border-color:#48a981;background:#e4f7ee;color:#126240;opacity:1}.option.bad{border-color:#da846c;background:#fff2ed;color:#993d27;opacity:1}.option:disabled:not(.good):not(.bad){opacity:.65}.sentence-options{grid-template-columns:1fr}.sentence-options .option{font-size:18px}.pictures{grid-template-columns:repeat(3,minmax(0,1fr))}.pictures .option{padding:7px;text-align:center}.pic-label{display:block;font-size:14px;color:#526c88;margin:5px 0}.feedback{padding:12px 14px;border-radius:12px;margin:14px 0 0;line-height:1.45;font-size:16px;background:#f0f4ff;color:#3f4b78}.feedback[hidden]{display:none}.feedback.ok{background:#e6f7ee;color:#146244}.feedback.wait{background:#fff4dc;color:#855411}.feedback.no{background:#fff0e9;color:#943c26}.word-bank{display:flex;flex-wrap:wrap;gap:9px;padding:11px 0}.word-bank button,.build-zone button{font-weight:700;border-radius:10px;border:1.5px solid #c2d1e9;background:#f8fbff;color:var(--ink);padding:11px 13px;font-size:18px;min-height:44px}.word-bank button:disabled{opacity:.22}.build-zone{min-height:72px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#f2f0ff;border:1.5px dashed #b1a0ed;border-radius:14px;padding:12px}.build-zone button{background:white;color:#4f37b9;border-color:#c9bdf6}.empty-text{color:#74829e;font-size:15px}.result-number{font-size:clamp(40px,8vw,70px);font-weight:800;color:var(--violet);line-height:1.05}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.result-box{background:#f3f6ff;border:1px solid #dfe7f5;border-radius:16px;padding:14px}.result-box strong{display:block;font-size:27px}.result-box span{font-size:13px;color:var(--muted)}.skill-row{display:grid;grid-template-columns:1fr 70px;gap:10px;border-bottom:1px solid #e5ecf6;padding:10px 0;font-size:15px}.skill-row strong{text-align:right}.scene{--floor:#edf0dc;position:relative;isolation:isolate;aspect-ratio: 16/10;width:100%;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#e1f3fd 0%,#eef8ff 73%,var(--floor) 73%,#f4eddf 100%);border:1px solid #d3e5f3;container-type:inline-size}.scene:before{content:"";position:absolute;top:14%;left:8%;width:16%;height:20%;border:2px solid #c5e4f2;border-radius:4px;background:#f8fdff;box-shadow:inset 0 0 0 3px #e1f1f9;opacity:.9;z-index:0}.scene:after{content:"";position:absolute;width:60%;height:10%;top:85%;left:20%;background:#c4bc9c;opacity:.14;border-radius:50%;z-index:0}
+.prop{position:absolute;transform:translateX(-50%);z-index:3}.table-prop{width:46%;height:44%;top:44%;left:50%}.table-top{position:absolute;top:0;width:100%;height:16%;border-radius:5px;background:#b97639;border:1px solid #9b572b;box-shadow:inset 0 4px #e6af6e,0 2px 0 #8f572c}.table-leg{position:absolute;top:14%;width:10%;height:85%;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#bb8048,#dca76e);border:1px solid #99612e}.table-leg.one{left:11%}.table-leg.two{right:11%}.box-prop{width:33%;height:32%;left:50%;top:55%}.box-back{position:absolute;inset:0 4% 31%;background:#e4b466;border:1px solid #a86e34;border-radius:5px 5px 0 0;z-index:1}.box-hole{position:absolute;left:4%;right:4%;height:35%;top:0;background:#87582b;border:1px solid #8b5827;border-radius:5px;z-index:2}.box-front{position:absolute;left:0;right:0;bottom:0;top:29%;background:linear-gradient(135deg,#efc17a,#d99948);border:1px solid #a47031;border-radius:2px 2px 5px 5px;z-index:5;box-shadow:inset 0 3px #ffe2a9}.box-front:before{content:"";position:absolute;left:40%;top:0;width:20%;height:32%;background:#f6db9c;border-left:1px solid #cf9e59;border-right:1px solid #cf9e59}.two .box-prop{width:26%}.two .box-prop:first-of-type{left:22%}.two .box-prop:nth-of-type(2){left:78%}.object{width:18%;aspect-ratio:1;position:absolute;transform:translate(-50%,-100%);z-index:7;filter:drop-shadow(0 2px 1px #23365224)}.ball{border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 0 2%,#f8e183 6%,#fbc344 21%,#f99735 80%);border:1.5px solid #c36a29;overflow:hidden}.ball:before{content:"";position:absolute;width:118%;height:56%;left:-9%;top:18%;border-top:3px solid #d45443;border-bottom:3px solid #d45443;transform:rotate(47deg);border-radius:48%;background:#ea715d40}.apple{border:1.5px solid #b42c3a;background:radial-gradient(circle at 32% 22%,#ffb097,#ef5862 30%,#d63b46 85%);border-radius:46% 49% 40% 45%;height:26%;aspect-ratio:auto;width:16%}.apple:before{content:"";position:absolute;height:17%;width:7%;background:#80522b;top:-12%;left:51%;transform:rotate(14deg);border-radius:2px}.apple:after{content:"";position:absolute;top:-10%;left:53%;width:35%;height:18%;background:#5aa259;border-radius:90% 0 90% 0;transform:rotate(-16deg)}.book{width:23%;aspect-ratio:auto;height:12%;border-radius:3px;background:#457cc9;border:1px solid #27528b;box-shadow:inset 0 -6px #faf4dc,inset 0 -7px #3465ac}.book:before{content:"";position:absolute;top:12%;left:10%;width:20%;height:45%;border-radius:2px;background:#dceaff}.pencil{width:20%;aspect-ratio:auto;height:7%;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#f8dc62 0 30%,#eba833 30% 70%,#edc44d 70%);border:1px solid #c98f2c}.pencil:before{content:"";position:absolute;right:-20%;top:-1px;width:20%;height:calc(100% + 2px);background:linear-gradient(90deg,#eac595 65%,#384255 65%);clip-path:polygon(0 0,100% 50%,0 100%)}.pencil:after{content:"";position:absolute;left:0;top:0;bottom:0;width:18%;background:#e98293;border-right:2px solid #c6c6ca;border-radius:3px 0 0 3px}.prop.back-reference{z-index:5}.object.behind{z-index:2}.object.in-box{z-index:4}.box-prop.inside{isolation:auto;z-index:auto;transform:none;margin-left:-16.5%}.box-prop.inside .box-front{z-index:6}.box-prop.inside .box-hole{z-index:3}.box-prop.inside .box-back{z-index:2}.vocab{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.vocab span{font-size:13px;border-radius:20px;background:#e8f3fe;color:#305d84;padding:5px 9px}.teacher-note{font-size:13px;color:#72849a;margin:10px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:720px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.question-wrap{grid-template-columns:1fr;gap:13px}.scene-large{max-width:340px}.question-text{margin:7px 0 12px}.option{font-size:17px}.pictures .option{padding:5px}.pictures{gap:6px}.pic-label{font-size:12px}.card{border-radius:19px}.result-grid{gap:6px}.result-box{padding:9px}.result-box strong{font-size:23px}.result-box span{font-size:12px}}@media(max-width:420px){.actions>.btn{flex:1}.actions .primary{margin-left:0}.progress-panel .outline{padding:10px 12px;font-size:14px}.guide-tile{padding:8px}.card{padding:16px}.pictures{grid-template-columns:repeat(2,minmax(0,1fr))}.pictures .option:last-child{grid-column:1 / -1;width:50%;justify-self:center}}
+
+.teacher-wrap{max-width:1000px;margin:auto;padding:0 14px 24px}.teacher-wrap summary,.send-panel summary{cursor:pointer;font-weight:750;color:#4f3cb9}.teacher-wrap input,.send-panel input{display:block;width:100%;max-width:420px;margin:6px 0 12px;border:1.5px solid #cbd9eb;border-radius:12px;padding:11px;color:var(--ink)}.teacher-wrap table{width:100%;border-collapse:collapse;font-size:14px;min-width:490px}.teacher-wrap th,.teacher-wrap td{border-bottom:1px solid var(--line);padding:9px;text-align:left}.send-panel{margin-top:22px;background:#f5f7ff;border:1px solid #dce4f4;border-radius:14px;padding:14px}
+</style>
+</head>
+<body>
+<header><div class="brand">English Lab · Grade 4</div><h1>Prepositions of Place</h1><p>Предлоги места · второй год обучения</p></header>
+<main id="app"></main>
+<div class="teacher-wrap"><details class="card" id="teacher"><summary>Режим учителя (тестовые результаты)</summary><div id="teacher-login" style="margin-top:14px"><label for="teacher-email">Электронная почта</label><input id="teacher-email" type="email" autocomplete="username"><label for="teacher-password">Пароль</label><input id="teacher-password" type="password" autocomplete="current-password"><button type="button" class="btn secondary" id="teacher-enter">Войти</button></div><div id="teacher-results" hidden><div class="actions"><button type="button" class="btn secondary" id="teacher-logout">Выйти</button></div><div id="teacher-rows" style="overflow:auto;margin-top:12px"></div></div><p id="teacher-message" class="muted" role="status"></p></details></div>
+<script>
+"use strict";
+const app=document.getElementById("app");
+const PREPS={
+  "in":{ru:"в",hint:"Предмет находится внутри."},
+  "on":{ru:"на",hint:"Предмет касается верхней поверхности."},
+  "under":{ru:"под",hint:"Предмет ниже другого предмета, под ним."},
+  "next to":{ru:"рядом с",hint:"Предмет сбоку, рядом."},
+  "behind":{ru:"за",hint:"Один предмет частично закрывает другой: он позади."},
+  "in front of":{ru:"перед",hint:"Предмет расположен спереди и частично закрывает другой."},
+  "between":{ru:"между",hint:"Предмет находится посередине двух других."},
+  "above":{ru:"над",hint:"Предмет находится выше, но не касается поверхности."}
+};
+const ORDER=Object.keys(PREPS);
+const nounRu={ball:"мяч",apple:"яблоко",book:"книга",pencil:"карандаш",box:"коробка",boxes:"коробки",table:"стол"};
+const E=(s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const S=(p,obj="ball",ref)=>({p,obj,ref:ref||(p==="between"?"boxes":(["in","behind","in front of","next to"].includes(p)?"box":"table"))});
+const sent=(s,p=s.p)=>"The "+s.obj+" is "+p+" the "+s.ref+".";
+const box=(left=50,mode="")=>'<div class="prop box-prop '+mode+'" style="left:'+left+'%"><div class="box-back"></div><div class="box-hole"></div><div class="box-front"></div></div>';
+function scene(s,showAlt=false){
+ const {p,obj,ref}=s;let x=50,y=87,z="",props="";
+ if(ref==="table"){
+  props='<div class="prop table-prop"><div class="table-leg one"></div><div class="table-leg two"></div><div class="table-top"></div></div>';
+  if(p==="on")y=44;
+  if(p==="under")y=87;
+  if(p==="above")y=35;
+  if(p==="next to"){x=85;y=88;}
+ }else if(ref==="boxes"){props=box(23)+box(77);x=50;y=87;}
+ else{
+  if(p==="in"){props=box(50,"inside");y=69;z="in-box";}
+  else if(p==="behind"){props=box(50,"back-reference");x=60;y=63;z="behind";}
+  else if(p==="in front of"){props=box(50);x=46;y=93;}
+  else if(p==="next to"){props=box(46);x=78;y=88;}
+  else if(p==="on"){props=box(50);y=55;}
+  else if(p==="above"){props=box(50);y=36;}
+  else{props=box(50);y=87;}
+ }
+ return '<div class="scene '+(ref==="boxes"?"two":"")+'" role="img" aria-label="'+(showAlt?E(sent(s)):"Расположение предметов")+'">'+props+'<div class="object '+obj+' '+z+'" style="left:'+x+'%;top:'+y+'%"></div></div>';
+}
+const guide=()=>ORDER.map(p=>'<div class="guide-tile">'+scene(S(p),true)+'<div class="guide-word">'+p+'</div><div class="guide-translation">'+PREPS[p].ru+'</div></div>').join("");
+const gap=(s,opts)=>({type:"gap",scene:s,opts,correct:s.p});
+const pic=(s,others)=>({type:"picture",scene:s,opts:[s,...others],correct:s.p});
+const build=s=>({type:"build",scene:s,correct:s.p});
+const read=(s,otherPreps)=>({type:"read",scene:s,opts:[s.p,...otherPreps],correct:s.p});
+const base=[
+ gap(S("in","apple"),["on","under","next to"]),
+ gap(S("on","book"),["above","under","next to"]),
+ gap(S("under","ball"),["on","above","next to"]),
+ gap(S("next to","pencil","box"),["in","behind","in front of"]),
+ gap(S("between","ball"),["next to","behind","in front of"]),
+ gap(S("behind","ball"),["in","next to","in front of"]),
+ gap(S("in front of","apple"),["behind","in","next to"]),
+ gap(S("above","ball"),["on","under","next to"]),
+ pic(S("in","ball"),[S("next to","ball"),S("in front of","ball")]),
+ pic(S("above","apple"),[S("on","apple"),S("under","apple")]),
+ pic(S("behind","ball"),[S("in front of","ball"),S("next to","ball")]),
+ pic(S("between","apple"),[S("next to","apple"),S("in front of","apple")]),
+ build(S("on","pencil","table")),
+ build(S("under","book","table")),
+ build(S("next to","apple","table")),
+ build(S("in front of","ball","box")),
+ read(S("in","ball"),["next to","behind","in front of"]),
+ read(S("above","book"),["on","under","next to"]),
+ read(S("between","pencil"),["next to","behind","in front of"]),
+ read(S("behind","apple"),["in","next to","in front of"])
+];
+base.forEach(q=>{if(q.type==="gap")q.opts=[q.correct,...q.opts]});
+const STAGES={gap:"1 · Look and choose",picture:"2 · Read and find",build:"3 · Make a sentence",read:"4 · Read and check"};
+const STAGE_RU={gap:"Посмотри на рисунок и выбери предлог.",picture:"Прочитай предложение и выбери подходящую картинку.",build:"Составь предложение по рисунку. Нажимай на слова в нужном порядке.",read:"Выбери предложение, которое точно описывает рисунок."};
+let startedAt=Date.now();
+let name="",questions=[],index=0,selected=null,attempts=0,locked=false,assisted=false,history=[],words=[],picked=[],reviewOpen=false,feedback=null;
+function start(){
+ name=document.getElementById("student").value.trim();startedAt=Date.now();
+ questions=["gap","picture","build","read"].flatMap(type=>shuffle(base.filter(q=>q.type===type)).map(q=>({...q,opts:q.opts?shuffle(q.opts):null})));
+ index=0;history=[];resetQuestion();renderQuestion();
+}
+function resetQuestion(){selected=null;attempts=0;locked=false;assisted=false;picked=[];feedback=null;reviewOpen=false;const q=questions[index];if(q&&q.type==="build"){words=shuffle(["The",q.scene.obj,"is",q.scene.p,"the",q.scene.ref])}}
+function showHome(){
+ app.innerHTML='<section class="card"><div class="guide-top"><div><h2>Let’s learn!</h2><div class="muted">Рассмотри картинки и запомни предлоги.</div></div></div><div class="guide-grid">'+guide()+'</div><h3>Words to know</h3><div class="vocab">'+Object.entries(nounRu).map(([a,b])=>'<span>'+a+' — '+b+'</span>').join("")+'</div><div class="field"><label for="student">Фамилия и имя (необязательно, только для локального результата)</label><input id="student" autocomplete="off" placeholder="Фамилия и имя" value="'+E(name)+'"></div><p class="teacher-note">20 заданий. При ошибке будет подсказка и возможность попробовать ещё раз.</p><div class="actions"><button class="btn primary" id="start">Start · Начать</button></div></section>';
+ document.getElementById("start").onclick=start;
+}
+function vocab(s){return '<div class="vocab"><span>'+s.obj+' — '+nounRu[s.obj]+'</span><span>'+s.ref+' — '+nounRu[s.ref]+'</span></div>'}
+function renderQuestion(){
+ const q=questions[index],s=q.scene;
+ const progress=Math.round(index/questions.length*100);
+ let body="", prompt="";
+ if(q.type==="gap"){
+  prompt='The '+s.obj+' is <span class="blank">?</span> the '+s.ref+'.';
+  body='<div class="question-wrap"><div class="scene-large">'+scene(s)+'</div><div><div class="option-grid">'+q.opts.map(v=>option(q,v,v)).join("")+'</div>'+vocab(s)+'</div></div>';
+ }else if(q.type==="picture"){
+  prompt=sent(s);
+  body='<div class="option-grid pictures">'+q.opts.map((v,i)=>option(q,v.p,scene(v)+'<span class="pic-label">Picture '+(i+1)+'</span>')).join("")+'</div>'+vocab(s);
+ }else if(q.type==="read"){
+  prompt="Which sentence is correct?";
+  body='<div class="question-wrap"><div class="scene-large">'+scene(s)+'</div><div><div class="option-grid sentence-options">'+q.opts.map(v=>option(q,v,E(sent(s,v)))).join("")+'</div>'+vocab(s)+'</div></div>';
+ }else{
+  prompt="Make a sentence.";
+  body='<div class="question-wrap"><div class="scene-large">'+scene(s)+'</div><div><div class="build-zone" id="build-zone">'+(picked.length?picked.map((pos,i)=>'<button type="button" data-remove="'+i+'" '+(locked?'disabled':'')+'>'+E(words[pos])+'</button>').join("")+' <span>.</span>':'<span class="empty-text">Нажимай на слова ниже</span>')+'</div><div class="word-bank">'+words.map((w,i)=>'<button type="button" data-word="'+i+'" '+(picked.includes(i)||locked?'disabled':'')+'>'+E(w)+'</button>').join("")+'</div>'+vocab(s)+'</div></div>';
+ }
+ app.innerHTML='<div class="progress-panel"><div><div class="status-num">Question '+(index+1)+' / '+questions.length+'</div><div class="progress-track" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="20" aria-valuenow="'+index+'"><div class="progress-fill" style="width:'+progress+'%"></div></div></div><button class="btn outline" id="help">Предлоги</button></div><section class="card" id="review" '+(!reviewOpen?'hidden':'')+'><h3>Prepositions of place</h3><div class="guide-grid">'+guide()+'</div><button class="btn secondary" id="closehelp">Продолжить</button></section><section class="card"><span class="stage">'+STAGES[q.type]+'</span><div class="prompt-label">'+STAGE_RU[q.type]+'</div><div class="question-text">'+prompt+'</div>'+body+'<div class="feedback '+(feedback?feedback.cls:"")+'" role="status" '+(!feedback?'hidden':'')+'>'+(feedback?feedback.text:"")+'</div><div class="actions">'+(q.type==="build"&&!locked?'<button class="btn secondary" id="clear" '+(!picked.length?'disabled':'')+'>Очистить</button>':'')+(locked?'<button class="btn primary" id="next">'+(index+1===questions.length?'See my result · Итог':'Next · Дальше')+'</button>':'<button class="btn primary" id="check" '+((q.type==="build"?picked.length!==words.length:selected===null)?'disabled':'')+'>Check · Проверить</button>')+'</div></section>';
+ document.getElementById("help").onclick=()=>{if(!locked){assisted=true;}reviewOpen=!reviewOpen;renderQuestion()};
+ document.getElementById("closehelp").onclick=()=>{reviewOpen=false;renderQuestion()};
+ app.querySelectorAll("[data-choice]").forEach(el=>{el.onclick=()=>{if(!locked){selected=el.dataset.choice;renderQuestion()}}});
+ app.querySelectorAll("[data-word]").forEach(el=>{el.onclick=()=>{picked.push(Number(el.dataset.word));renderQuestion()}});
+ app.querySelectorAll("[data-remove]").forEach(el=>{el.onclick=()=>{picked.splice(Number(el.dataset.remove),1);renderQuestion()}});
+ const clear=document.getElementById("clear");if(clear)clear.onclick=()=>{picked=[];renderQuestion()};
+ const check=document.getElementById("check");if(check)check.onclick=checkQuestion;
+ const next=document.getElementById("next");if(next)next.onclick=()=>{index++;if(index>=questions.length)showResult();else{resetQuestion();renderQuestion();window.scrollTo({top:0,behavior:"smooth"})}};
+}
+function option(q,value,content){const classes=["option"];if(selected===value)classes.push("selected");if(locked&&q.correct===value)classes.push("good");if(locked&&selected===value&&selected!==q.correct)classes.push("bad");return '<button class="'+classes.join(" ")+'" type="button" data-choice="'+E(value)+'" aria-pressed="'+(selected===value)+'" '+(locked?'disabled':'')+'>'+content+'</button>'}
+function checkQuestion(){
+ const q=questions[index],s=q.scene;attempts++;
+ const assembled=picked.map(i=>words[i]).join(" ")+".";
+ const ok=q.type==="build"?assembled===sent(s):selected===q.correct;
+ if(ok){
+  locked=true;feedback={cls:"ok",text:"Well done! "+E(sent(s))+" — "+PREPS[s.p].ru+"."};
+  history.push({p:q.correct,type:q.type,status:attempts===1&&!assisted?"independent":"assisted",attempts,errors:attempts-1,hint:assisted});
+ }else if(attempts===1){
+  assisted=true;
+  const hint=q.type==="build"?"Начни с The "+s.obj+" is. Затем поставь предлог и название предмета.":q.type==="picture"?"Подумай: "+PREPS[s.p].hint:PREPS[s.p].hint;
+  feedback={cls:"wait",text:"Try again! "+E(hint)};
+  selected=null;
+  if(q.type==="build")picked=[];
+ }else{
+  locked=true;feedback={cls:"no",text:"Correct answer: "+E(sent(s))+" — "+PREPS[s.p].ru+"."};
+  history.push({p:q.correct,type:q.type,status:"review",attempts,errors:attempts,hint:assisted});
+ }
+ renderQuestion();
+}
+function showResult(){
+ const counts={independent:0,assisted:0,review:0};history.forEach(h=>counts[h.status]++);
+ const percent=Math.round(counts.independent/history.length*100);
+ const byPrep=ORDER.map(p=>{const a=history.filter(h=>h.p===p);return {p,total:a.length,ind:a.filter(h=>h.status==="independent").length}});
+ const resultText="English — Prepositions of Place, 4 класс\n"+(name?"Ученик: "+name+"\n":"")+"Самостоятельно: "+counts.independent+" из "+history.length+" ("+percent+"%)\nС помощью: "+counts.assisted+"\nТребуется повторение: "+counts.review+"\n"+byPrep.map(r=>r.p+": "+r.ind+"/"+r.total).join("\n");
+ app.innerHTML='<section class="card"><span class="stage">My result</span><h2>Great work!</h2>'+(name?'<p>'+E(name)+'</p>':'')+'<div class="result-number">'+counts.independent+' / '+history.length+'</div><p class="muted">Выполнено самостоятельно с первой попытки.</p><div class="result-grid"><div class="result-box"><strong>'+counts.independent+'</strong><span>Самостоятельно</span></div><div class="result-box"><strong>'+counts.assisted+'</strong><span>С помощью</span></div><div class="result-box"><strong>'+counts.review+'</strong><span>На повторение</span></div></div><h3>Предлоги</h3><p class="muted">Количество самостоятельных ответов по каждому предлогу.</p>'+byPrep.map(r=>'<div class="skill-row"><span>'+r.p+' — '+PREPS[r.p].ru+'</span><strong>'+r.ind+' / '+r.total+'</strong></div>').join("")+'<div class="actions"><button class="btn secondary" id="copy">Скопировать результат</button><button class="btn primary" id="restart">Try again · Ещё раз</button></div><div id="copied" class="muted" role="status"></div><details class="send-panel" open><summary>Отправить результат учителю (тестовый режим)</summary><p class="muted">Для тестового режима введи вымышленные фамилию и имя. Настоящие данные учеников не отправляй.</p><label for="test-student">Фамилия и имя</label><input id="test-student" maxlength="40" placeholder="Фамилия Имя" autocomplete="off" autocapitalize="words"><button type="button" class="btn primary" id="send-result">Отправить результат</button><p id="send-message" class="muted" role="status"></p></details></section>';
+ document.getElementById("restart").onclick=()=>{name="";showHome();window.scrollTo({top:0,behavior:"smooth"})};
+ document.getElementById("send-result").onclick=async()=>{
+ const f=document.getElementById("test-student"),msg=document.getElementById("send-message"),button=document.getElementById("send-result");
+ const testName=f.value.trim();
+ if(!testName||testName.length>40||testName.split(/\s+/).length<2){msg.textContent="Введи вымышленные фамилию и имя (до 40 символов).";f.focus();return}
+ button.disabled=true;msg.textContent="Отправляем…";
+ const record={studentName:testName,studentClass:"4-тест",score:counts.independent,maxScore:history.length,accuracy:percent,solvedCount:history.length,durationSeconds:Math.max(1,Math.round((Date.now()-startedAt)/1000)),totalAttempts:history.reduce((a,r)=>a+r.attempts,0),mode:"laboratory",answers:history.map((r,i)=>({number:i+1,answer:r.p+" · "+STAGES[r.type],correct:r.status==="independent",errors:r.errors,hint:r.hint})),mistakes:history.filter(r=>r.status!=="independent").map(r=>({title:r.p,errors:r.errors,hint:r.hint}))};
+ try{await (await getTrainer()).saveResult(record);msg.textContent="Тестовый результат сохранён."}catch(e){msg.textContent="Не удалось отправить. Проверь подключение или скопируй результат.";button.disabled=false}
+ };
+ document.getElementById("copy").onclick=async()=>{
+  const output=document.getElementById("copied");
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(resultText)}else{const el=document.createElement("textarea");el.value=resultText;document.body.appendChild(el);el.select();const success=document.execCommand("copy");el.remove();if(!success)throw Error("copy unavailable")}output.textContent="Результат скопирован."}
+  catch(e){output.innerHTML='<label for="manual-result">Выдели и скопируй результат:</label><textarea id="manual-result" readonly style="width:100%;min-height:180px;padding:10px;margin-top:8px;"></textarea>';const el=document.getElementById("manual-result");el.value=resultText;el.focus();el.select()}
+ };
+}
+
+let trainer=null;
+async function getTrainer(){
+ if(!trainer){const mod=await import("./firebase-common.js");trainer=mod.createTrainer({trainer:"english-grade4-prepositions-place",grade:4,subject:"Английский язык",topic:"Prepositions of Place"})}
+ return trainer;
+}
+const $=id=>document.getElementById(id);
+$("teacher-enter").onclick=async()=>{
+ const button=$("teacher-enter"), msg=$("teacher-message");button.disabled=true;msg.textContent="Подключаемся…";
+ try{
+  const t=await getTrainer();await t.loginTeacher($("teacher-email").value,$("teacher-password").value);$("teacher-password").value="";
+  $("teacher-login").hidden=true;$("teacher-results").hidden=false;msg.textContent="";
+  t.watchResults(rows=>{
+   const table=document.createElement("table"),head=document.createElement("tr");
+   ["Фамилия и имя (тест)","Самостоятельно","Выполнено","Дата"].forEach(v=>{const th=document.createElement("th");th.textContent=v;head.appendChild(th)});table.appendChild(head);
+   rows.forEach(r=>{const tr=document.createElement("tr");[r.studentName,r.score+"/"+r.maxScore,(r.solvedCount??0)+"/"+r.maxScore,r.dateFormatted].forEach(v=>{const td=document.createElement("td");td.textContent=String(v??"");tr.appendChild(td)});table.appendChild(tr)});
+   $("teacher-rows").replaceChildren(table);msg.textContent=rows.length?"":"Тестовых результатов пока нет.";
+  },()=>{msg.textContent="Не удалось получить результаты."});
+ }catch(e){msg.textContent="Не удалось войти. Проверь данные и подключение к Firebase."}finally{button.disabled=false}
+};
+$("teacher-logout").onclick=async()=>{try{await trainer.logoutTeacher();$("teacher-results").hidden=true;$("teacher-login").hidden=false;$("teacher-rows").replaceChildren();$("teacher-message").textContent=""}catch(e){$("teacher-message").textContent="Не удалось выйти."}};
+
+showHome();
+</script>
+</body></html>
